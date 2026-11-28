@@ -11,7 +11,7 @@ Claude Code:
 /plugin install otto@otto
 ```
 
-The directory connector (the MCP server) and the plugin bundle are two submissions. Both are listed in [SUBMISSIONS.md](https://github.com/ottowebmaster/otto/blob/main/SUBMISSIONS.md).
+See the [Otto project hub](https://github.com/ottowebmaster/otto).
 
 MCP URL: `https://otto.islaintel.com/api/mcp`
 
