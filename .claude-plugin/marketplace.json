@@ -1,0 +1,16 @@
+{
+  "name": "otto",
+  "description": "Otto: the connector plus 38 content skills.",
+  "owner": {
+    "name": "Otto Webmaster",
+    "email": "otto@islaintel.com",
+    "url": "https://ottowebmaster.com"
+  },
+  "plugins": [
+    {
+      "name": "otto",
+      "source": "./",
+      "description": "Connect Otto and use the 38 content skills."
+    }
+  ]
+}
