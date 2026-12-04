@@ -1,14 +1,12 @@
-# Filling dashboard.html
+# Visual report data format
 
-`dashboard.html` (next to this file) is the finished design. To show results visually:
+Build the report yourself from the JSON schema below (HTML artifact on claude.ai, markdown tables in chat, or a one-off HTML file the user saves outside this plugin). This folder does not ship an HTML template file.
 
-1. Copy `dashboard.html`. Don't edit the HTML: the browser tab title comes from `meta.title`, and the layout already handles phones. Replace **only** the JSON inside `<script id="otto-data" type="application/json">`. Don't change the HTML, CSS, script or the Otto mark.
-2. Leave out anything you don't have. Every section hides itself when its key is missing or empty, so never fill gaps with zeros.
-3. Where to show it:
-   - **claude.ai / Claude desktop**: create an HTML artifact with the filled file.
-   - **Claude Code / Cowork**: save it as `social-data/reports/<name>.html` and open it in the browser.
-   - **ChatGPT**: a canvas with the filled HTML, or the HTML file to download.
-   - **Chat mode** (the user asked for chat): don't use the dashboard; give the same content as short tables.
+1. Structure the payload as JSON matching the schema below. Leave out keys you do not have; empty sections stay hidden in your layout.
+2. Where to show it:
+   - **claude.ai / Claude desktop**: HTML artifact or markdown summary.
+   - **Claude Code / Cowork**: optional file under the user's project (for example social-data/reports/) if their environment allows it.
+   - **Chat mode**: short tables in chat instead of a visual layout.
 
 ## The JSON
 

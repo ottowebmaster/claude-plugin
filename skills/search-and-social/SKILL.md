@@ -25,7 +25,7 @@ Then:
 - `gsc_search_analytics` dimensions `["query"]`, rowLimit 500. Keep `clicks, impressions, ctr, position`.
 - `gsc_search_analytics` dimensions `["query","page"]`, rowLimit 500: which page Google shows for each query.
 - `gsc_search_analytics` dimensions `["page"]`: which pages earn search traffic.
-- Question and comparison queries: dimensions `["query"]` with `dimensionFilterGroups` `[{filters:[{dimension:"query", operator:"includingRegex", expression:"(^| )(how|what|why|when|can|does|is|should|best|vs|cost|price)( |$)"}]}]`.
+- Question and comparison queries: dimensions `["query"]` with `dimensionFilterGroups` using a regex on `query` that matches common question or comparison words (how, what, why, when, can, does, is, should, best, vs, cost, price) at the start of the query or after a space.
 - Optional: `type: "video"` or `"image"` to see searches where the site appears in video or image results.
 
 **What people search (local)**
@@ -88,7 +88,7 @@ From the GA4 pull:
 
 ## 6. Output
 
-**Visual (default):** fill `dashboard.html` in this folder (format in `dashboard-data.md`). `kpis` (platform `all`): Google clicks, clicks on brand queries (the step 2 bucket), sessions from Organic Social and from Organic Search. `blocks`: a wide `table` of what people search (query, impressions, clicks, position, and a `pill` column "Posted about?" with covered / missing), `cards` for the posts to make (tag Take or Adapt, meta = the query and its numbers), `bars` of site visits by source, and a `list` of words for captions and titles. Show it as an artifact (claude.ai / Claude desktop), save and open it as `social-data/reports/search-and-social-<YYYY-MM-DD>.html` (Claude Code / Cowork), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual report from the JSON in `dashboard-data.md`. `kpis` (platform `all`): Google clicks, clicks on brand queries (the step 2 bucket), sessions from Organic Social and from Organic Search. `blocks`: a wide `table` of what people search (query, impressions, clicks, position, and a `pill` column "Posted about?" with covered / missing), `cards` for the posts to make (tag Take or Adapt, meta = the query and its numbers), `bars` of site visits by source, and a `list` of words for captions and titles. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 
 ```

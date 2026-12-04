@@ -1,6 +1,7 @@
 ---
 name: utm-builder
-description: Build tracked links for your posts and campaigns with one lowercase naming scheme, one link per platform and post, a running log file, and a check in GA4 through Otto (sessionSource / sessionCampaignName) that the tags actually arrive. Use when asked to "make UTM links", "tag my links", "track which post sent traffic", "set up tracking for this campaign", or "are my UTMs working".
+description: >-
+  Build tracked links for your posts and campaigns with one lowercase naming scheme, one link per platform and post, a running log file, and a check in GA4 through Otto that campaign source and name tags arrive. Use when asked to make UTM links, tag links, track which post sent traffic, set up campaign tracking, or verify UTMs.
 license: MIT
 ---
 
@@ -71,7 +72,7 @@ Also look at untagged social rows (`facebook.com`, `m.facebook.com`, `ig`, `l.in
 
 ## 5. Output
 
-Default is visual: an artifact (claude.ai / Claude desktop), an HTML file opened in the browser (Claude Code / Cowork), or a canvas (ChatGPT), with each link in a copyable field. Also print the full links as plain text in chat so they can be copied without opening anything. If settings say `output: chat` or the user asks for chat, give the markdown below in chat only.
+Default is visual: an artifact (claude.ai / Claude desktop), a user-saved HTML report in Claude Code / Cowork when file writes are allowed, or a canvas (ChatGPT), with each link in a copyable field. Also print the full links as plain text in chat so they can be copied without opening anything. If settings say `output: chat` or the user asks for chat, give the markdown below in chat only.
 
 ```
 ## UTM links: <campaign>

@@ -1,10 +1,9 @@
-# Filling reel-breakdown.html
+# Reel breakdown visual data format
 
-`reel-breakdown.html` (next to this file) is the finished design. To show a breakdown:
+Build the breakdown page yourself from the JSON schema below (HTML artifact on claude.ai, markdown in chat, or a one-off HTML file the user saves outside this plugin). This folder does not ship an HTML template file.
 
-1. Copy it. Replace **only** the JSON inside `<script id="otto-data" type="application/json">`. Don't edit the HTML: the tab title comes from `meta.title`. Keep the Otto mark.
-2. Leave out what you don't have; every section hides itself when its data is missing.
-3. Show it as an artifact (claude.ai / Claude desktop), save and open it as `social-data/reports/breakdown-<slug>.html` (Claude Code / Cowork), or a canvas (ChatGPT). Chat mode: give the same content as text instead.
+1. Structure the payload as JSON matching the schema below. Leave out keys you do not have.
+2. Show it as an artifact (claude.ai / Claude desktop), a user-saved report file in Claude Code / Cowork when allowed, or markdown in chat.
 
 **Frames.** One frame per shot (from the middle of the shot) and the hook frames at 0, 0.5, 1, 2 and 3 s, as JPEG data URIs: about 200 px wide for shots, 240 px for hook frames, quality around 75 (ffmpeg `-vf scale=200:-2 -q:v 6`). Keep the whole file under ~1 MB; with 20+ shots, drop to 160 px. No frames available (screenshots only): use the screenshots as hook frames and leave `frame` off the shots; the timeline still shows the text.
 

@@ -76,7 +76,7 @@ Then hand the caption to `caption-writer` (goal + keywords).
 
 ## 5. Design the slides in code
 
-Use `slide-template.html` in this folder: one HTML file that renders N slides from a JSON block. Fill the JSON (brand colours, fonts, slides); don't redesign the layout. The small Otto mark sits in the template preview only, never on the exported slides.
+Build slides in code (HTML/CSS in an artifact): one page or exportable layout that renders N slides from a JSON block you define (brand colours, fonts, slides). Do not rely on a bundled template file in this folder. The small Otto mark may appear in the preview only, never on exported slides.
 
 **Style presets** (pick one as the base, mix where the slide job calls for it):
 
@@ -115,7 +115,7 @@ Goal: <save / send / comment / follow / link>   Search phrase used: <query or "n
 | N | Ask | ... | ... | ... |
 
 Preset: <base preset> | Brand: <colours, fonts> | Photos: <user-supplied / none>
-Files: slides.html, slide-01.png ... slide-NN.png
+Files: slide-01.png ... slide-NN.png (plus an optional artifact while designing)
 Caption: hand to caption-writer (goal, keywords above)
 Next check: saves and shares per 1,000 reach at day 3 and day 7 vs your carousel median
 ```

@@ -58,7 +58,7 @@ Check only yesterday's posts and the ones that turned 3 days old today (older po
 
 ## 5. Show it
 
-- **Visual (default)**: fill `dashboard.html` in this folder following `dashboard-data.md`: `meta.title` "Daily pulse", one-day window, KPIs for the rolling 7 days, `posts` = yesterday's posts plus the ones that turned 3 days old today, `notes` = flags and "For today" (one remix, one topic to rest) with `notesTitle` "Flags and today". Use `status_label` "Taking off" / "On track" / "Stalled" / "Early read". No `plan`, `groups` or `decisions`. Artifact in claude.ai / Claude desktop; `social-data/reports/pulse-<YYYY-MM-DD>.html` opened in the browser in Claude Code / Cowork; canvas in ChatGPT.
+- **Visual (default)**: build a visual report from the JSON in `dashboard-data.md`: `meta.title` "Daily pulse", one-day window, KPIs for the rolling 7 days, `posts` = yesterday's posts plus the ones that turned 3 days old today, `notes` = flags and "For today" (one remix, one topic to rest) with `notesTitle` "Flags and today". Use `status_label` "Taking off" / "On track" / "Stalled" / "Early read". No `plan`, `groups` or `decisions`. Artifact in claude.ai / Claude desktop; `social-data/reports/pulse-<YYYY-MM-DD>.html` opened in the browser in Claude Code / Cowork; canvas in ChatGPT.
 - **Chat**: under 25 lines.
 
 ```markdown

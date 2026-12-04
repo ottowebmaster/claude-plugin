@@ -81,7 +81,7 @@ A gap that fails test 3 goes in "not yet" with what proof it would need.
 
 ## 3. Output
 
-Default is visual: an artifact (claude.ai / Claude desktop), an HTML file opened in the browser (Claude Code / Cowork), or a canvas (ChatGPT), built in code with the sections below. If settings say `output: chat` or the user asks for chat, give the same content as markdown in chat.
+Default is visual: an artifact (claude.ai / Claude desktop), a user-saved HTML report in Claude Code / Cowork when file writes are allowed, or a canvas (ChatGPT), built in code with the sections below. If settings say `output: chat` or the user asks for chat, give the same content as markdown in chat.
 
 ```markdown
 # Competitor watch: <business> vs <rivals> (<date>)

@@ -59,7 +59,7 @@ For each "needs permission" item, draft a short, polite ask the user can send th
 
 ## 3. Output
 
-Default is visual: an artifact (claude.ai / Claude desktop), an HTML file opened in the browser (Claude Code / Cowork), or a canvas (ChatGPT), built in code with the sections below. If settings say `output: chat` or the user asks for chat, give the same content as markdown in chat.
+Default is visual: an artifact (claude.ai / Claude desktop), a user-saved HTML report in Claude Code / Cowork when file writes are allowed, or a canvas (ChatGPT), built in code with the sections below. If settings say `output: chat` or the user asks for chat, give the same content as markdown in chat.
 
 Show the bank, then in a working folder save it to `brand/proof.md` after the user says yes (append; keep earlier entries). Without a folder, give the markdown for the user to keep.
 

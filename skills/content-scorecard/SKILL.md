@@ -1,6 +1,7 @@
 ---
 name: content-scorecard
-description: Audit your recent posts (by default the last 30 days, or a longer range or post count you choose) on the Otto-connected platforms in scope (Instagram, Facebook, LinkedIn, YouTube), judged against your own median, to find which traits earn their keep and which are dead weight, ending in stop/keep/test lists, the next five posts, and an updated brand/winners.md. Use when asked to "audit my content", "which of my posts are working", "what should I quit posting", or "what should I double down on".
+description: >-
+  Audit your recent posts (by default the last 30 days, or a longer range or post count you choose) on the Otto-connected platforms in scope (Instagram, Facebook, LinkedIn, YouTube), judged against your own median, to find which traits earn their keep and which are dead weight, ending in stop, keep, and test lists, the next five posts, and an updated brand winners file. Use when asked to audit content, see which posts work, what to quit posting, or what to double down on.
 license: MIT
 ---
 
@@ -63,7 +64,7 @@ Show a dated section with the top 5 posts by the deciding metric (link, platform
 
 ## 6. Output
 
-Default is visual: fill `dashboard.html` in this folder (instructions in `dashboard-data.md`: lead with total views for the window (vs the window before, `vsLabel`) as a KPI, put the posts in `posts`, traits in `groups` with their `multiple` vs median and a `call` mapped from the read (keep → `winner`, no clear effect → `keep`, stop → `retire`, test and too few to tell → `too few`), stop/keep/test in `plan` and the next five posts in `plan.next`) and show it as an artifact (claude.ai / Claude desktop), an HTML file opened in the browser (Claude Code / Cowork), or a canvas (ChatGPT). If settings say `output: chat` or the user asks for chat, give the same content as markdown in chat.
+Default is visual: build a report from the JSON in `dashboard-data.md` (lead with total views for the window vs the prior window as a KPI, posts in `posts`, traits in `groups` with multiples vs median, stop/keep/test in `plan`, next five posts in `plan.next`) and show it as an artifact (claude.ai / Claude desktop), a user-saved report in Claude Code / Cowork when file writes are allowed, or a canvas (ChatGPT). If settings say `output: chat` or the user asks for chat, give the same content as markdown in chat.
 
 ```
 ## Content scorecard: <business>, <first post date> to <last post date>

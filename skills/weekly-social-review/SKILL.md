@@ -64,7 +64,7 @@ Then decide, one variable at a time:
 
 Run `reel-diagnosis` logic on **every** reel in the window (not just the best and worst), so each post carries its own `diagnosis` (steps, verdict, evidence, one change). Then:
 
-- **Visual (default)**: fill `dashboard.html` in this folder, following `dashboard-data.md`. Platforms in `meta.platforms` = the scope only. Show it as an artifact (claude.ai / Claude desktop), save and open it as `social-data/reports/<YYYY>-W<ISO week of the window's last day>.html` (Claude Code / Cowork), or a canvas (ChatGPT).
+- **Visual (default)**: build a visual report from the JSON in `dashboard-data.md`. Platforms in `meta.platforms` = the scope only. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT).
 - **Chat**: the `report-template.md` file next to this SKILL.md, as markdown. Also saved as `social-data/reports/<...>.md` when there's a folder.
 
 Rules for either:

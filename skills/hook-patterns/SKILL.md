@@ -82,7 +82,7 @@ Check each remix against `brand/voice.md`. Flag any claim that needs a fact the 
 
 ## 6. Output
 
-**Visual (default):** fill `dashboard.html` in this folder (format in `dashboard-data.md`). `kpis`: hooks analysed, median skip rate, how many are proven. `blocks`: `bars` of patterns by median reach (top, `dim: true` for patterns with fewer than 5 hooks), a `table` of proven hooks and one of failed hooks (hook, pattern, reach, skip with `fmt: pct`), and `cards` for the remixes (tag Proven or Test, meta = the hook it came from, body = what the skeleton keeps). Show it as an artifact (claude.ai / Claude desktop), save and open it as `social-data/reports/hook-patterns-<YYYY-MM-DD>.html` (Claude Code / Cowork), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual report from the JSON in `dashboard-data.md` (structure documented there). Show it as an artifact on claude.ai, markdown tables in chat, or a canvas on ChatGPT. Write the verdict last. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 
 ```

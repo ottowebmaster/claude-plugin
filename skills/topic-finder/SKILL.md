@@ -69,7 +69,7 @@ Rank by score, then by search volume. Score 1 topics go to "untested ideas". A t
 
 ## 3. Output
 
-**Visual (default):** fill `dashboard.html` in this folder (format in `dashboard-data.md`). `blocks`: a `stats` block (topics scored, sources used), a wide `table` of ranked topics (topic, score, the signals that fired, and a `pill` column Take / Adapt / Skip), then `cards` for the top 5 with their evidence, and a `list` of sources that were unavailable. Show it as an artifact (claude.ai / Claude desktop), save and open it as `social-data/reports/topic-finder-<YYYY-MM-DD>.html` (Claude Code / Cowork), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual report from the JSON in `dashboard-data.md`. `blocks`: a `stats` block (topics scored, sources used), a wide `table` of ranked topics (topic, score, the signals that fired, and a `pill` column Take / Adapt / Skip), then `cards` for the top 5 with their evidence, and a `list` of sources that were unavailable. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 
 ```markdown

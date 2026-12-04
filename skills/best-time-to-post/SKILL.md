@@ -55,7 +55,7 @@ Also check two things that often matter more than the hour: **gaps** (did reach 
 
 ## 5. Output
 
-**Visual (default):** fill `dashboard.html` in this folder (format in `dashboard-data.md`). `kpis`: posts analysed, timezone, best slot and weakest slot (each with its median and hours). `blocks`: a `heatmap` of median reach by day (rows) and time slot (columns), in the user's timezone, `null` where nothing was posted, `showValues: true`; `bars` by slot with the post count in each note; a `list` with the schedule to hold for 4 weeks. Show it as an artifact (claude.ai / Claude desktop), save and open it as `social-data/reports/best-time-to-post-<YYYY-MM-DD>.html` (Claude Code / Cowork), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual report from the JSON in `dashboard-data.md` (structure documented there). Show it as an artifact on claude.ai, markdown tables in chat, or a canvas on ChatGPT. Write the verdict last. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 
 ```
