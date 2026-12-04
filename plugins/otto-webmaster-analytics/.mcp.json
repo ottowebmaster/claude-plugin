@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "otto-webmaster-analytics": {
+      "type": "http",
+      "url": "https://otto.islaintel.com/api/mcp"
+    }
+  }
+}

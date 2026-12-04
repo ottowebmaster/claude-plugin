@@ -1,0 +1,21 @@
+{
+  "name": "otto-webmaster-analytics",
+  "displayName": "Otto Webmaster Analytics",
+  "version": "0.2.0",
+  "description": "Review social performance with Otto Webmaster: daily and weekly reports, hooks, comments, reel diagnosis, and posting-time analysis.",
+  "author": {
+    "name": "Otto Webmaster",
+    "url": "https://ottowebmaster.com"
+  },
+  "license": "MIT",
+  "homepage": "https://ottowebmaster.com",
+  "repository": "https://github.com/ottowebmaster/claude-plugin",
+  "privacyPolicyUrl": "https://ottowebmaster.com/legal/privacy-policy",
+  "keywords": [
+    "otto-webmaster",
+    "analytics",
+    "marketing",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json"
+}
