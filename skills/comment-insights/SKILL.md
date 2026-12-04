@@ -76,7 +76,7 @@ Rank by: confirmed > recurring > emerging, then by count.
 
 ## 3. Output
 
-**Visual (default):** fill `dashboard.html` in this folder (format in `dashboard-data.md`). `kpis`: comments read per source in scope, meaningful comments, clusters found. `blocks`: `bars` of clusters by count (note = recurring / emerging), `cards` for the top clusters (tag Recurring, Emerging or Confirmed; evidence = 2-3 verbatim phrases), and a `list` of FAQ drafts or post ideas. Show it as an artifact (claude.ai / Claude desktop), save and open it as `social-data/reports/comment-insights-<YYYY-MM-DD>.html` (Claude Code / Cowork), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual report from the JSON in `dashboard-data.md`. `kpis`: comments read per source in scope, meaningful comments, clusters found. `blocks`: `bars` of clusters by count (note = recurring / emerging), `cards` for the top clusters (tag Recurring, Emerging or Confirmed; evidence = 2-3 verbatim phrases), and a `list` of FAQ drafts or post ideas. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 
 ```markdown

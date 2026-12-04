@@ -1,6 +1,7 @@
 ---
 name: brand-brain
-description: Build and keep a plain `brand/` folder (settings, voice, audience, offer, facts, winners) that every Otto content skill reads, seeded from your real Instagram numbers, comments and website copy pulled through the Otto MCP, and updated when you wrap up a session. Works with a folder (Claude Code, Cowork, desktop) or without one (claude.ai, ChatGPT) via downloadable files and a short brand card. Use when someone says "set up my brand", "learn my business", "remember this", "wrap up", "save what we learned", or before the first time they use a creation skill.
+description: >-
+  Build and keep a plain brand folder (settings, voice, audience, offer, facts, winners) that every Otto content skill reads, seeded from your real Instagram numbers, comments and website copy pulled through the Otto MCP, and updated when you wrap up a session. Works with a project folder (Claude Code, Cowork, desktop) or without one (claude.ai, ChatGPT) via downloadable files and a short brand card. Use when someone asks to set up their brand, learn their business, remember context, wrap up a session, or save what was learned, or before the first creation skill run.
 license: MIT
 ---
 
@@ -99,7 +100,7 @@ Every creation skill (`viral-reel-planner`, `hook-writer`, `reel-script`, `capti
 
 ## Output (setup)
 
-Default is visual: a one-page summary as an artifact (claude.ai / desktop), an HTML file opened in the browser (Claude Code / Cowork) or a canvas (ChatGPT), unless settings or the user say chat. The summary covers:
+Default is visual: a one-page summary as an artifact (claude.ai / desktop), a user-saved HTML report in Claude Code / Cowork when file writes are allowed or a canvas (ChatGPT), unless settings or the user say chat. The summary covers:
 
 ```
 Brand brain saved in brand/ (6 files)   | no folder: 6 files to download + brand card (2,310 chars)

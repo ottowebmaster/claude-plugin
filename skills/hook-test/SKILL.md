@@ -68,7 +68,7 @@ One pair is one data point. A win becomes a rule only after the same direction s
 
 ## Output (score)
 
-**Visual (default):** fill `dashboard.html` in this folder (format in `dashboard-data.md`). `kpis`: the deciding metric for A and for B, the minimum sample, and days since posting. `posts`: the two reels. `blocks`: a `table` comparing both arms on every metric, and `cards` with the result (tag Winner, Inconclusive or No difference) and what to do next. Show it as an artifact (claude.ai / Claude desktop), save and open it as `social-data/reports/hook-test-<YYYY-MM-DD>.html` (Claude Code / Cowork), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual report from the JSON in `dashboard-data.md`. `kpis`: the deciding metric for A and for B, the minimum sample, and days since posting. `posts`: the two reels. `blocks`: a `table` comparing both arms on every metric, and `cards` with the result (tag Winner, Inconclusive or No difference) and what to do next. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 
 ```

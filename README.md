@@ -14,14 +14,14 @@ In a Claude Code session:
 
 ```
 /plugin marketplace add ottowebmaster/claude-plugin
-/plugin install otto@otto
+/plugin install otto-webmaster@otto-webmaster
 ```
 
 From a shell with Claude Code installed:
 
 ```bash
 claude plugin marketplace add ottowebmaster/claude-plugin
-claude plugin install otto@otto
+claude plugin install otto-webmaster@otto-webmaster
 ```
 
 ### Claude on the web (plugin directory)

@@ -63,7 +63,7 @@ For each take or adapt: the angle that makes it yours, a hook (pattern from `hoo
 
 ## 4. Output
 
-**Visual (default):** fill `dashboard.html` in this folder (format in `dashboard-data.md`). `blocks`: a `stats` block (signals checked, how many trends passed), `cards`, one per trend (tag Take, Adapt or Skip; meta = the signals behind it; body = why it fits or doesn't; evidence = one number per line), a `table` of rising search queries (query, previous window, this window, change), and a `list` of what to watch next. Show it as an artifact (claude.ai / Claude desktop), save and open it as `social-data/reports/trend-radar-<YYYY-MM-DD>.html` (Claude Code / Cowork), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual report from the JSON in `dashboard-data.md`. `blocks`: a `stats` block (signals checked, how many trends passed), `cards`, one per trend (tag Take, Adapt or Skip; meta = the signals behind it; body = why it fits or doesn't; evidence = one number per line), a `table` of rising search queries (query, previous window, this window, change), and a `list` of what to watch next. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 
 ```

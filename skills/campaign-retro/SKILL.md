@@ -72,7 +72,7 @@ Include what flopped and what couldn't be measured.
 
 ## 5. Output
 
-**Visual (default):** fill `dashboard.html` in this folder (format in `dashboard-data.md`). `kpis`: the campaign window vs the same-length baseline (reach, site visits, follows, key events; spend and cost per result only if ads data was included). `daily`: sessions or reach per day across both windows. `posts`: the campaign's posts with their status. `blocks`: a `table` of traffic by source / UTM campaign (sessions, engaged sessions, key events), and a `list` of tracking fixes. `plan`: keep (repeat), change, stop. Show it as an artifact (claude.ai / Claude desktop), save and open it as `social-data/reports/campaign-retro-<YYYY-MM-DD>.html` (Claude Code / Cowork), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual report from the JSON in `dashboard-data.md`. `kpis`: the campaign window vs the same-length baseline (reach, site visits, follows, key events; spend and cost per result only if ads data was included). `daily`: sessions or reach per day across both windows. `posts`: the campaign's posts with their status. `blocks`: a `table` of traffic by source / UTM campaign (sessions, engaged sessions, key events), and a `list` of tracking fixes. `plan`: keep (repeat), change, stop. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 
 ```

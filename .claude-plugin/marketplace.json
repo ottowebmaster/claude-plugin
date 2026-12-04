@@ -1,5 +1,5 @@
 {
-  "name": "otto",
+  "name": "otto-webmaster",
   "description": "Otto Webmaster: hosted MCP connector plus 38 content skills for social and search.",
   "owner": {
     "name": "Otto Webmaster",
@@ -8,7 +8,7 @@
   },
   "plugins": [
     {
-      "name": "otto",
+      "name": "otto-webmaster",
       "source": "./",
       "description": "Connect Otto Webmaster and use 38 content skills grounded in your connected marketing data.",
       "category": "marketing"
