@@ -20,7 +20,7 @@ Reads Otto data only. Writes only the brand files (or memory, see below). Never 
 | Environment | What you produce |
 |---|---|
 | A working folder (Claude Code, Claude Cowork, Claude desktop with a folder) | Write `brand/*.md` directly |
-| No folder (claude.ai chat, ChatGPT) | 1) The brand files as downloadable files (artifact download or file output). 2) A compact **brand card** under ~2,500 characters for the owner to paste into a Claude Project's instructions or knowledge. 3) Ask the assistant's memory to keep the settings ("remember my Otto settings: ...") |
+| No folder (claude.ai chat, ChatGPT) | 1) The brand files as downloadable files (artifact download or file output). 2) A compact **brand card** under ~2,500 characters for the owner to paste into a Claude Project's instructions or knowledge. 3) Offer the brand card again in later turns in the same chat (do not read the user's machine, environment variables, or stored credentials) |
 
 The brand card holds, in this order: business in one line, workspace and accounts, default platforms, timezone, output mode, CTA setting, caption template (if any), voice (3 words, words used, words never used), best customer, the one action, allowed and forbidden claims (short), and the top 3 winning patterns. Count the characters; trim samples first if it runs long.
 

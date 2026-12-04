@@ -1,7 +1,7 @@
 {
   "name": "otto-webmaster-research",
   "displayName": "Otto Webmaster Research",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Research audiences, topics, search demand, and competitors with Otto Webmaster, then run the full content-engine workflow.",
   "author": {
     "name": "Otto Webmaster",
@@ -11,6 +11,9 @@
   "homepage": "https://ottowebmaster.com",
   "repository": "https://github.com/ottowebmaster/claude-plugin",
   "privacyPolicyUrl": "https://ottowebmaster.com/legal/privacy-policy",
+  "documentationUrl": "https://ottowebmaster.com/introduction/mcp/claude",
+  "supportUrl": "https://ottowebmaster.com",
+  "termsOfServiceUrl": "https://ottowebmaster.com/legal/terms",
   "keywords": [
     "otto-webmaster",
     "research",
