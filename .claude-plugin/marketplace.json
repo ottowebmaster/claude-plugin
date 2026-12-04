@@ -1,6 +1,6 @@
 {
   "name": "otto",
-  "description": "Otto: the connector plus 38 content skills.",
+  "description": "Otto Webmaster: hosted MCP connector plus 38 content skills for social and search.",
   "owner": {
     "name": "Otto Webmaster",
     "email": "otto@islaintel.com",
@@ -10,7 +10,8 @@
     {
       "name": "otto",
       "source": "./",
-      "description": "Connect Otto and use the 38 content skills."
+      "description": "Connect Otto Webmaster and use 38 content skills grounded in your connected marketing data.",
+      "category": "marketing"
     }
   ]
 }

@@ -1,17 +1,24 @@
 {
   "name": "otto",
+  "displayName": "Otto Webmaster",
   "version": "0.1.0",
-  "description": "Otto reads the Instagram, Facebook, YouTube, LinkedIn, ads, and site numbers you connect, and 38 skills turn those numbers into the next post. You sign in in the browser. Free to install. The hosted Otto service is Starter or Pro.",
+  "description": "Otto Webmaster reads the Instagram, Facebook, YouTube, LinkedIn, ads, and site numbers you connect, and 38 skills turn those numbers into the next post. You sign in in the browser. Free to install. The hosted Otto Webmaster service is Starter or Pro.",
   "author": {
     "name": "Otto Webmaster",
+    "email": "otto@islaintel.com",
     "url": "https://ottowebmaster.com"
   },
   "license": "MIT",
   "homepage": "https://ottowebmaster.com",
   "repository": "https://github.com/ottowebmaster/claude-plugin",
-  "category": "marketing",
+  "documentationUrl": "https://ottowebmaster.com/introduction/mcp/claude",
+  "supportUrl": "https://ottowebmaster.com",
+  "privacyPolicyUrl": "https://ottowebmaster.com/legal/privacy-policy",
+  "termsOfServiceUrl": "https://ottowebmaster.com/legal/terms",
+  "icon": "./assets/logo-512.png",
   "keywords": [
     "otto",
+    "otto webmaster",
     "marketing",
     "social media",
     "instagram",
@@ -19,5 +26,12 @@
     "analytics",
     "mcp"
   ],
+  "network": {
+    "hosts": [
+      "otto.islaintel.com",
+      "ottowebmaster.com"
+    ]
+  },
+  "skills": "./skills/",
   "mcpServers": "./mcp.json"
 }
