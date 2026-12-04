@@ -1,19 +1,63 @@
-# Otto for Claude
+# Otto Webmaster for Claude
 
-Claude plugin for the hosted Otto connector and the 38 content skills. The marketplace name is `otto`. The skills-only pack stays [ottowebmaster/otto-content-skills](https://github.com/ottowebmaster/otto-content-skills).
+Claude plugin for the hosted Otto Webmaster MCP connector and 38 content skills. Install from Anthropic's plugin directory (after approval) or from this marketplace. The skills-only pack stays at [ottowebmaster/otto-content-skills](https://github.com/ottowebmaster/otto-content-skills).
 
-[Otto](https://ottowebmaster.com) · [Connect an agent](https://ottowebmaster.com/mcp) · [Claude setup](https://ottowebmaster.com/introduction/mcp/claude) · [ChatGPT setup](https://ottowebmaster.com/introduction/mcp/chatgpt) · [Cursor setup](https://ottowebmaster.com/introduction/mcp/cursor) · [Privacy](https://ottowebmaster.com/legal/privacy-policy) · [Terms](https://ottowebmaster.com/legal/terms)
+[Otto Webmaster](https://ottowebmaster.com) · [Connect an agent](https://ottowebmaster.com/mcp) · [Claude setup](https://ottowebmaster.com/introduction/mcp/claude) · [ChatGPT setup](https://ottowebmaster.com/introduction/mcp/chatgpt) · [Cursor setup](https://ottowebmaster.com/introduction/mcp/cursor) · [Privacy](https://ottowebmaster.com/legal/privacy-policy) · [Terms](https://ottowebmaster.com/legal/terms)
 
-Claude Code:
+This repo pairs with the **Otto Webmaster** remote MCP connector already submitted to Anthropic's connector directory at `https://otto.islaintel.com/api/mcp`. The plugin bundles that connector configuration plus the same 38 skills shipped for Cursor and the [Otto project hub](https://github.com/ottowebmaster/otto).
+
+## Install
+
+### Claude Code (marketplace)
+
+In a Claude Code session:
 
 ```
 /plugin marketplace add ottowebmaster/claude-plugin
 /plugin install otto@otto
 ```
 
-See the [Otto project hub](https://github.com/ottowebmaster/otto).
+From a shell with Claude Code installed:
 
-MCP URL: `https://otto.islaintel.com/api/mcp`
+```bash
+claude plugin marketplace add ottowebmaster/claude-plugin
+claude plugin install otto@otto
+```
+
+### Claude on the web (plugin directory)
+
+After Otto Webmaster is approved in the directory, add it from [claude.ai](https://claude.ai) under Settings → Plugins. Account sync loads the same plugin in Claude Code as `@synced`.
+
+### MCP only (no skills)
+
+To connect only the MCP server without this plugin bundle, follow [Claude setup](https://ottowebmaster.com/introduction/mcp/claude) or add the remote server URL `https://otto.islaintel.com/api/mcp` in your client's MCP settings.
+
+## Authentication
+
+Otto Webmaster uses **OAuth in the browser**. There are no API keys, passwords, or tokens in this repository.
+
+1. Enable the plugin (or add the MCP server).
+2. When Claude connects to Otto, complete sign-in in the browser and pick your workspace organization.
+3. If you are not a workspace admin, an admin may need to approve the connection in [Otto Webmaster](https://ottowebmaster.com).
+
+Conversation context and tool calls are sent over HTTPS to `https://otto.islaintel.com/api/mcp` as your signed-in user. Otto exposes read-oriented analytics and content tools; destructive actions (publishing, ad spend, deletes) require your confirmation in chat.
+
+**Reviewers:** use OAuth, sign in, select the test org, and approve as an admin. Then call a read tool such as `otto_health`. IslaIntel provisions the test org; no password belongs in this repo.
+
+## Example prompts
+
+These prompts are read-only starting points. Otto loads live data only after OAuth succeeds.
+
+- How did my Instagram and Facebook posts perform in the last 7 days?
+- Which landing pages gained or lost traffic in the last 28 days?
+- Run **weekly-social-review** for the platforms I have connected.
+- What should I post next based on my Search Console queries and recent breakout posts?
+- Give me a **daily-pulse** summary for yesterday.
+- Which of my YouTube videos performed best in the last 28 days, and why?
+- Compare my Meta ad account performance for the last 7 days versus the prior 7 days.
+- What are people asking in comments on my recent posts? Use **comment-insights**.
+
+Write operations (scheduling posts, publishing, budget changes) always need your explicit approval before Otto runs them.
 
 ## Skills
 
@@ -58,19 +102,16 @@ MCP URL: `https://otto.islaintel.com/api/mcp`
 | `viral-reel-planner` | Plan a short-form video (Instagram Reel, YouTube Short; TikTok from what you paste) backwards from the one result you want, building the hook checklist from your own winners and losers pulled through the Otto MCP (skip rate, watch time, shares, saves) |
 | `weekly-social-review` | Weekly social media performance review across the platforms you choose (Instagram, Facebook, LinkedIn, YouTube), measured against your own baseline, ending in a short keep/change/test/stop plan for next week |
 
-The same 38 folders are in this repo under `skills/`. The skills-only pack, with the Claude installer, stays at [ottowebmaster/otto-content-skills](https://github.com/ottowebmaster/otto-content-skills).
+The same 38 folders live under `skills/` in this repo.
 
-## Data
+## Data and hosting
 
-This repo holds instructions and the address of Otto's MCP server. It has no tokens. When you use it, your agent sends the conversation to `https://otto.islaintel.com/api/mcp` over HTTPS, signed in as you.
+This repository holds skill instructions and the address of Otto's MCP server. It contains **no secrets or tokens**. When you use the plugin, your agent sends conversation and tool traffic to `https://otto.islaintel.com/api/mcp` over HTTPS, authenticated as you via OAuth.
 
-The plugin is free to install. It talks to the hosted [Otto](https://ottowebmaster.com) service (Starter or Pro). Setup for each agent is on [Connect an agent](https://ottowebmaster.com/mcp).
+The plugin is free to install. It talks to the hosted [Otto Webmaster](https://ottowebmaster.com) service (Starter or Pro plans). Per-client setup details are on [Connect an agent](https://ottowebmaster.com/mcp).
 
-[Privacy](https://ottowebmaster.com/legal/privacy-policy) · [Terms](https://ottowebmaster.com/legal/terms) · Support: [otto@islaintel.com](mailto:otto@islaintel.com)
-
-Reviewers: use OAuth, sign in, pick the org, and approve as an admin. Then call a read such as `otto_health`. No password belongs in this repo. IslaIntel will provision the test org.
+**Support:** [otto@islaintel.com](mailto:otto@islaintel.com) · **Privacy:** [Privacy policy](https://ottowebmaster.com/legal/privacy-policy) · **Terms:** [Terms of service](https://ottowebmaster.com/legal/terms)
 
 ## License
 
-[MIT](LICENSE) for the skills. The Otto name, logo, and mascot are not covered by that license. See [NOTICE](NOTICE).
-
+[MIT](LICENSE) for the skills. The Otto Webmaster name, logo, and mascot are not covered by that license. See [NOTICE](NOTICE).
