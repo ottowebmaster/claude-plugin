@@ -52,7 +52,7 @@ Create one recurring task per posting time (e.g. daily at 9:00, 12:00, 16:00), o
 
 | Environment | Works? |
 |---|---|
-| Claude desktop / Cowork scheduled tasks | Best fit: reads local files. The app and computer must be on at post time |
+| Claude desktop / Cowork scheduled tasks | Best fit when queue media lives in the user's project folder they chose in Cowork. The app must be on at post time; do not read host credentials or paths outside that project |
 | Claude Code scheduled cloud agents | Only if the files are reachable from the cloud (local files aren't). Prefer desktop |
 | ChatGPT tasks | No local files: only for items whose media is already in the Otto library (mediaId filled). The fingerprint then holds the caption hash and the approved mediaIds; post only if both still match |
 

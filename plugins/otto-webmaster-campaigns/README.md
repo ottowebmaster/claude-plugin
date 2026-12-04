@@ -24,4 +24,11 @@ OAuth in the browser via the bundled MCP server (`https://otto.islaintel.com/api
 
 Shared Otto rules: `otto-rules.md` at the plugin root.
 
-[Privacy](https://ottowebmaster.com/legal/privacy-policy) · [Terms](https://ottowebmaster.com/legal/terms) · Support: [otto@islaintel.com](mailto:otto@islaintel.com)
+## Support and legal
+
+- [Documentation](https://ottowebmaster.com/introduction/mcp/claude)
+- Support: [https://ottowebmaster.com](https://ottowebmaster.com)
+- [Privacy policy](https://ottowebmaster.com/legal/privacy-policy)
+- [Terms of service](https://ottowebmaster.com/legal/terms)
+
+Account questions: otto@islaintel.com
