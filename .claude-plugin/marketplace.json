@@ -1,16 +1,33 @@
 {
   "name": "otto-webmaster",
-  "description": "Otto Webmaster: hosted MCP connector plus 38 content skills for social and search.",
+  "description": "Otto Webmaster: four Claude plugin packs sharing one MCP connector and 38 content skills.",
   "owner": {
     "name": "Otto Webmaster",
-    "email": "otto@islaintel.com",
     "url": "https://ottowebmaster.com"
   },
   "plugins": [
     {
-      "name": "otto-webmaster",
-      "source": "./",
-      "description": "Connect Otto Webmaster and use 38 content skills grounded in your connected marketing data.",
+      "name": "otto-webmaster-social",
+      "source": "./plugins/otto-webmaster-social",
+      "description": "Create and publish social content: captions, carousels, reels, LinkedIn, posting plans.",
+      "category": "marketing"
+    },
+    {
+      "name": "otto-webmaster-analytics",
+      "source": "./plugins/otto-webmaster-analytics",
+      "description": "Reviews, diagnostics, hooks, comments, and posting-time analysis.",
+      "category": "marketing"
+    },
+    {
+      "name": "otto-webmaster-research",
+      "source": "./plugins/otto-webmaster-research",
+      "description": "Audience, topics, search demand, competitors, and the content-engine workflow.",
+      "category": "marketing"
+    },
+    {
+      "name": "otto-webmaster-campaigns",
+      "source": "./plugins/otto-webmaster-campaigns",
+      "description": "Campaign briefs, retros, creator collabs, and UTM tracking.",
       "category": "marketing"
     }
   ]
