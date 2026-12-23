@@ -1,41 +1,38 @@
 # Otto Webmaster Analytics
 
-Claude plugin pack for **Otto Webmaster Analytics**, part of the [Otto Webmaster](https://ottowebmaster.com) marketplace (`ottowebmaster/claude-plugin`).
+Claude plugin pack for **Otto Webmaster Analytics**, part of the Otto Webmaster marketplace (repository ottowebmaster/claude-plugin).
 
-**Plugin id:** `otto-webmaster-analytics` · **Directory path:** `plugins/otto-webmaster-analytics`
+**Plugin id:** otto-webmaster-analytics · **Directory path:** plugins/otto-webmaster-analytics
 
-## Install (Claude Code)
+## Install
 
-```
-/plugin marketplace add ottowebmaster/claude-plugin
-/plugin install otto-webmaster-analytics@otto-webmaster
-```
+In Claude Code, add the Otto Webmaster marketplace from this repository, then install the analytics pack by id. Full steps are in the [Claude connector guide](https://ottowebmaster.com/introduction/mcp/claude), which matches the documentation link on the directory listing.
 
 ## Authentication
 
-OAuth in the browser via the bundled MCP server (`https://otto.islaintel.com/api/mcp`). No API keys in this repository.
+Sign in in the browser when Claude connects to Otto Webmaster. The pack ships a connector definition for OAuth; it does not store API keys or tokens in the repository.
 
 ## Skills in this pack
 
-- `daily-pulse`
-- `weekly-social-review`
-- `content-scorecard`
-- `reel-diagnosis`
-- `reel-breakdown`
-- `hook-patterns`
-- `hook-test`
-- `best-time-to-post`
-- `comment-insights`
-- `comment-to-lead`
-- `profile-check`
-- `social-proof-finder`
+- daily-pulse
+- weekly-social-review
+- content-scorecard
+- reel-diagnosis
+- reel-breakdown
+- hook-patterns
+- hook-test
+- best-time-to-post
+- comment-insights
+- comment-to-lead
+- profile-check
+- social-proof-finder
 
-Shared Otto rules: `otto-rules.md` at the plugin root.
+Shared Otto rules: otto-rules.md at the plugin root.
 
 ## Support and legal
 
 - [Documentation](https://ottowebmaster.com/introduction/mcp/claude)
-- Support: [https://ottowebmaster.com](https://ottowebmaster.com)
+- Support: [Otto Webmaster](https://ottowebmaster.com)
 - [Privacy policy](https://ottowebmaster.com/legal/privacy-policy)
 - [Terms of service](https://ottowebmaster.com/legal/terms)
 

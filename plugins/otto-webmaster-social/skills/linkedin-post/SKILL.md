@@ -53,7 +53,7 @@ One clear finding is enough ("Your three best page posts were firsthand stories 
 4. **Body.** Situation → what was decided and why → what happened (or "too early to know") → the takeaway the reader can use. Short paragraphs, one idea each. Include one limit or trade-off; it makes the rest believable.
 5. **Ending.** End on a question only when the author plans to reply to answers. Otherwise a plain next step from `brand/offer.md` (or none). One link at most; mention that some authors put it in the first comment.
 6. **Run `sound-human`** on the draft. Keep it under 3,000 characters (the API limit), ideally 900-1,500. Hashtags: 0-3, only if the author already uses them.
-7. **Image (optional).** A photo from the work (the user's own file) beats anything else. If they want a graphic instead (a stat, a short list, a quote from the post), build it in HTML/CSS/SVG at 1200x1200 or 1080x1350 in their brand colours and render it to PNG (headless browser in Claude Code / Cowork; artifact with a download in claude.ai). Never AI-generate an image.
+7. **Image (optional).** A photo from the work (the user's own file) beats anything else. If they want a graphic instead (a stat, a short list, a quote from the post), build it in HTML/CSS/SVG at 1200x1200 or 1080x1350 in their brand colours and export a still image (headless browser in Claude Code / Cowork; artifact with a download in claude.ai). Never AI-generate an image.
 
 ## 4. Output
 
@@ -72,7 +72,7 @@ POST (<characters> chars)
 CLAIMS CHECK
 | Claim | Firsthand / source | OK to publish? |
 
-IMAGE (optional): <photo supplied / graphic built in code: post-image.png>
+IMAGE (optional): <photo supplied / graphic built in code as a raster export>
 FIRST COMMENT (optional): <link or added context>
 REPLY PLAN: <2-3 replies the author could add from real context in the first hour>
 NEXT IN SERIES (optional): <2 more points from the same notes>

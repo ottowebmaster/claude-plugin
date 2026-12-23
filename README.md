@@ -19,17 +19,7 @@ Each pack includes its own `.claude-plugin/plugin.json`, `.mcp.json`, `icon.png`
 
 ## Install (Claude Code marketplace)
 
-```
-/plugin marketplace add ottowebmaster/claude-plugin
-/plugin install otto-webmaster-social@otto-webmaster
-```
-
-Install additional packs the same way (`otto-webmaster-analytics@otto-webmaster`, etc.).
-
-```bash
-claude plugin marketplace add ottowebmaster/claude-plugin
-claude plugin install otto-webmaster-social@otto-webmaster
-```
+Add this repository as the Otto Webmaster marketplace in Claude Code, then install each pack by id (social, analytics, research, or campaigns). Step-by-step setup is in the [Claude connector guide](https://ottowebmaster.com/introduction/mcp/claude).
 
 ## Authentication
 
