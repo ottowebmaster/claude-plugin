@@ -1,13 +1,13 @@
 ---
 name: carousel-designer
 description: >-
-  Builds a 7-10 slide Instagram carousel from a single idea, designed to be saved and shared, modelled on the structure of your own best carousels (ranked by saves and shares per 1,000 reach from Otto), with slides designed in code from named style presets in your brand colours and rendered to PNG. Use when someone says "make this a carousel", "make slides out of this", "swipe post about X", "design my carousel", or "redo my best carousel on a new topic".
+  Builds a 7-10 slide Instagram carousel from a single idea, designed to be saved and shared, modelled on the structure of your own best carousels (ranked by saves and shares per 1,000 reach from Otto), with slides designed in code from named style presets in your brand colours and exported as still images. Use when someone says "make this a carousel", "make slides out of this", "swipe post about X", "design my carousel", or "redo my best carousel on a new topic".
 license: MIT
 ---
 
 # Carousel designer
 
-Produces one carousel: slide-by-slide copy, the finished slides as 1080x1350 PNGs built in code, and the caption hand-off. The structure comes from what your own audience already saves, not from a generic template. Publishing or scheduling waits for an explicit yes and depends on what this Otto connection can do.
+Produces one carousel: slide-by-slide copy, the finished slides as 1080x1350 still images built in code, and the caption hand-off. The structure comes from what your own audience already saves, not from a generic template. Publishing or scheduling waits for an explicit yes and depends on what this Otto connection can do.
 
 Slides are made in HTML/CSS/SVG only. This skill can't create photos: if you want "a dog in the background" or a product shot, supply the photo. Without one, slides are type, shapes and simple SVG graphics.
 
@@ -96,9 +96,9 @@ Adapt each preset to the brand colours and fonts. Same template on every slide, 
 ## 6. Publish or schedule (approval, capability check)
 
 Only when the user asks. Show the final slides in order, the caption, and the date and time with time zone; wait for a yes. Then pick the path from what's in the tool list:
-- **Scheduling** (`channel_submit_plan` available, if your Otto connection includes scheduling): upload the PNGs to the Otto media library (`media_create_upload` → upload → `media_complete`), then `channel_submit_plan` with `provider: "meta_ig"`, one step `op: "ig_publish_carousel"` with `mediaIds` (2-10, in slide order) and `caption`, plus `publishAt` (ISO with offset) and `timeZone` (IANA). With an `approveUrl`, say it will publish at that time **after they approve in Otto**. Say "scheduled" only when the result has `scheduled: true`.
+- **Scheduling** (`channel_submit_plan` available, if your Otto connection includes scheduling): upload the slide stills to the Otto media library (`media_create_upload` → upload → `media_complete`), then `channel_submit_plan` with `provider: "meta_ig"`, one step `op: "ig_publish_carousel"` with `mediaIds` (2-10, in slide order) and `caption`, plus `publishAt` (ISO with offset) and `timeZone` (IANA). With an `approveUrl`, say it will publish at that time **after they approve in Otto**. Say "scheduled" only when the result has `scheduled: true`.
 - **Publish tools only** (`meta_ig_publish_carousel`, which takes public image URLs, 2-10): only if the slides are already hosted at public URLs (Otto library links are short-lived signed links and won't do). Then publish now on approval; otherwise queue with `post-queue` or hand over the files.
-- **Neither**: hand over the PNGs, the caption and the steps to post in the Instagram app.
+- **Neither**: hand over the slide stills, the caption and the steps to post in the Instagram app.
 
 ## Output
 

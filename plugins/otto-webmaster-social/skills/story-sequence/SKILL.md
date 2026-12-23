@@ -9,7 +9,7 @@ license: MIT
 
 Stories reach the people who already follow you. That makes them the place to turn a viewer into a conversation: a reply, a poll vote, a DM, a booking. This skill plans one arc with one goal, frame by frame, with the exact sticker wording and where each sticker goes.
 
-Read-only. Otto can't post Stories, so the owner posts the frames in the Instagram app. Text-only or graphic frames can be built in code (HTML/CSS, 1080x1920) and rendered to PNG if the owner wants them; photos and video come from the owner's camera roll.
+Read-only. Otto can't post Stories, so the owner posts the frames in the Instagram app. Text-only or graphic frames can be built in code (HTML/CSS, 1080x1920) and exported as still images if the owner wants them; photos and video come from the owner's camera roll.
 
 ## 1. Setup
 Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short: read `brand/settings.md` (or memory) for workspace, Instagram account and output mode; ask only what's missing in one multiple-choice message and save it. Output is visual by default (artifact / HTML file / canvas) unless settings say chat.

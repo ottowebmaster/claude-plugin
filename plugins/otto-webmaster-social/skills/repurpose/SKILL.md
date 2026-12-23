@@ -35,7 +35,7 @@ Prefer a source that won on **shares, saves, watch % or search clicks** over raw
 
 **Getting the content**
 - YouTube: Otto returns numbers and titles, not transcripts, and `voc_fetch_url` on a YouTube page returns nothing useful. Ask the user to paste the transcript (YouTube Studio > Subtitles) or a summary.
-- Reel: caption comes from `meta_ig_list_media`; `mediaUrl` is a downloadable MP4 the user can watch. Ask for the spoken script if it isn't in the caption.
+- Reel: caption comes from `meta_ig_list_media`; mediaUrl is a downloadable video file the user can watch. Ask for the spoken script if it isn't in the caption.
 - Blog: `voc_fetch_url(url)` returns the page text (maxChars up to 8000). If WordPress isn't connected (or the call returns `ok: false`), find the post URL via the GSC `page` report and fetch it that way.
 - Any failed call: say so, ask the user to paste the content. Never reconstruct a source from its title.
 

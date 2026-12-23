@@ -7,7 +7,7 @@ license: MIT
 
 # Cover designer
 
-Makes the cover image for an Instagram Reel or a YouTube Short: a frame from your actual video with a few words on it, designed in code and rendered to PNG. A reel cover works mostly on your profile grid, where people decide what to open next, so it has to read when Instagram crops it.
+Makes the cover image for an Instagram Reel or a YouTube Short: a frame from your actual video with a few words on it, designed in code and exported as a still image. A reel cover works mostly on your profile grid, where people decide what to open next, so it has to read when Instagram crops it.
 
 Covers for Reels and Shorts only. Long-form YouTube thumbnails (16:9) are out of scope for this skill.
 
@@ -18,7 +18,7 @@ Never AI-generates an image. The picture is always a frame of the user's own foo
 Follow the settings, scope and capability rules ("How every skill talks to the user" in this folder's `otto-rules.md`). In short:
 - Read `brand/settings.md` (or memory) for workspace, Instagram account and output mode; ask only what's missing, in one multiple-choice message, and save it.
 - Output is visual by default (artifact / HTML file / canvas) unless settings say chat.
-- Before offering to publish, check which tools this session has (rule 5). No publish tool: hand over the PNG and the steps.
+- Before offering to publish, check which tools this session has (rule 5). No publish tool: hand over the exported still and the steps.
 
 Skill-specific:
 - Read `brand/voice.md`, `brand/offer.md`, `brand/facts.md`. Brand colours and fonts: from Brand look in `brand/settings.md` (or the brand card); if missing, offer to read them from the user's site and confirm, or ask (hex codes and font names; "not sure" is fine, use a clean sans-serif and high contrast).
@@ -28,7 +28,7 @@ Skill-specific:
 
 **Source of the video**
 - The user's file (upload or a path in the folder), or
-- For their own published reels: `meta_ig_list_media` (rowLimit 60 or less) returns `mediaUrl`, a downloadable MP4. It can be null for some reels; then ask for the file. In claude.ai, frames from that link may not export from an artifact (the video sits on Instagram's servers and the link expires): ask for an upload of the video or a screenshot of the frame.
+- For their own published reels: `meta_ig_list_media` (rowLimit 60 or less) returns `mediaUrl`, a downloadable video file. It can be null for some reels; then ask for the file. In claude.ai, frames from that link may not export from an artifact (the video sits on Instagram's servers and the link expires): ask for an upload of the video or a screenshot of the frame.
 
 **Pick candidate frames**
 - Usually in the first 3 seconds, where the hook sits. Also check the payoff moment.
@@ -65,7 +65,7 @@ Show all options side by side with the 4:5 and 1:1 crops outlined.
 
 ## 5. Where to upload
 
-- **Instagram Reel**: set the cover when posting, in the Instagram app (Edit cover > Add from camera roll); the app may also let you change it later. If this Otto connection includes publishing (`meta_ig_publish_reel` in the tool list), the PNG can be uploaded to the Otto media library and passed as `coverMediaId` (9:16 like the video; Otto converts PNG to JPEG) when the reel is published (with `confirm: true`), or `thumbOffsetMs` can pick a video frame instead, after the user approves the exact post. Otherwise use the app. Instagram doesn't let the cover change through the API after posting.
+- **Instagram Reel**: set the cover when posting, in the Instagram app (Edit cover > Add from camera roll); the app may also let you change it later. If this Otto connection includes publishing (`meta_ig_publish_reel` in the tool list), the cover still can be uploaded to the Otto media library and passed as `coverMediaId` (9:16 like the video) when the reel is published (with user confirmation as the tool requires), or `thumbOffsetMs` can pick a video frame instead, after the user approves the exact post. Otherwise use the app. Instagram doesn't let the cover change through the API after posting.
 - **YouTube Shorts**: the user sets it in YouTube Studio or the YouTube app (where the option is available for Shorts, choose a custom thumbnail or the closest frame). This skill doesn't upload to YouTube.
 
 ## 6. Output

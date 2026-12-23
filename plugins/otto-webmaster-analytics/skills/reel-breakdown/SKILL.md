@@ -31,7 +31,7 @@ This skill never bundles or installs video or speech-to-text tools for the user.
 ## 1. Get the video and the numbers
 
 **Your own reel (Otto)**
-1. `meta_ig_list_media` (rowLimit 60). Find the reel. Its `mediaUrl` is a downloadable MP4 (use it on a local machine). It can be `null` even for a reel that plays, and in claude.ai chat the sandbox may not reach it; in both cases ask the user to save the video from the app and upload it.
+1. `meta_ig_list_media` (rowLimit 60). Find the reel. Its mediaUrl is a downloadable video file (use it on a local machine). It can be null even for a reel that plays, and in claude.ai chat the sandbox may not reach it; in both cases ask the user to save the video from the app and upload it.
 2. `meta_ig_media_insights([id], metrics: views, reach, likes, comments, shares, saved, ig_reels_avg_watch_time, reels_skip_rate)`. Watch time is **milliseconds**; skip rate is already a **percent**. Request `ig_reels_avg_watch_time` and `reels_skip_rate` only for `mediaType: VIDEO` ids (one image in the batch fails the whole call).
 3. Baseline ("your usual"): use the one shared definition (see `otto-rules.md`): the median of your reels at least 3 days old from the **previous 28 days**. Take it from the brand card, settings or last weekly review if they state it; otherwise compute it from this pull and say how many days it covers. Never from just the last week or two. If the reel belongs to a series or period that runs well above or below that usual, show that comparison too, as a second line.
 
