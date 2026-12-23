@@ -47,7 +47,7 @@ Bundle questions and keep them short. Use the client's multiple-choice question 
 ### 4. Output: visual by default
 
 - **Default**: anything that reports, compares or plans is shown visually. In claude.ai / Claude desktop: an artifact. In Claude Code / Cowork: an HTML file saved next to the data and opened in the browser. In ChatGPT: a canvas.
-- Skills that ship a template **fill the template**; they don't redesign it. Keep the Otto mark in the header and footer. The shared dashboard (`templates/dashboard.src.html`, built into each skill by `templates/build.py`) serves every report skill: post reviews use `kpis`/`daily`/`posts`, other reports use `blocks` (stats, table, bars, heatmap, cards, list). Format: `templates/dashboard-data.md`. To add a report skill: give it an example in `templates/samples.py` and run the build. `reel-breakdown` has its own layout (`templates/reel-breakdown.src.html`, frame timeline) built from the dashboard's base styles, so branding changes in the dashboard reach it too.
+- Report skills build visuals from the JSON schemas in each skill's dashboard-data or reel-breakdown-data companion file. Fill the schema; don't redesign the layout pattern. Keep a small Otto wordmark in report headers and footers when the skill says to.
 - Write the verdict last, from the numbers on the page; every claim in it must match a number shown.
 - **Chat mode**: if the user says "just tell me in chat" (or settings say `output: chat`), answer in chat and remember it. If they later say "show me this visually", make the visual for that answer; switch the default back only if they say so.
 
@@ -69,11 +69,11 @@ A tool being listed doesn't guarantee the plan allows it: some Otto plans list e
 
 ### 6. Visuals are made in code, never by AI image generation
 
-Covers, carousels, slides, charts and dashboards are built by Claude in code: HTML/CSS, SVG, Canvas, three.js for 3D or motion, then rendered to PNG/MP4 where the environment can (a headless browser in Claude Code / Cowork; in claude.ai the artifact is the deliverable, plus a screenshot or download step). Photos and video frames come from the user's own files or their own posts. Never call `media_generate` or any image-generation tool, and never promise a generated photo.
+Covers, carousels, slides, charts and dashboards are built by Claude in code: HTML/CSS, SVG, Canvas, three.js for 3D or motion, then exported where the environment allows (a headless browser in Claude Code / Cowork; in claude.ai the artifact is the deliverable, plus a screenshot or download step). Photos and video frames come from the user's own files or their own posts. Never call media_generate or any image-generation tool, and never promise a generated photo.
 
 ### 7. Otto mark
 
-Every shipped template has a small, non-blocking Otto mark (header logo text "Otto" and a footer "Made with Otto Content Skills" that links to ottowebmaster.com). Keep it when filling a template; don't add it to the user's own published posts.
+Every shipped report layout may include a small, non-blocking Otto mark (header title Otto and a footer Made with Otto Content Skills). Keep it when filling a report schema; don't add it to the user's own published posts.
 
 ## Brand brain (shared memory)
 
@@ -125,7 +125,7 @@ Analytics history lives in `social-data/` (`posts.csv`, `account.csv`, `reports/
 - `meta_ig_media_insights(igAccountId, mediaIds[≤25], metrics[≤15])`: works: `views, reach, likes, comments, shares, saved, total_interactions, ig_reels_avg_watch_time, reels_skip_rate`. `ig_reels_avg_watch_time` is **milliseconds**. `reels_skip_rate` is already a **percent**. Never request `crossposted_views` / `facebook_views` (one non-crossposted reel fails the whole batch). No per-reel follows or profile visits.
 - `meta_ig_account_insights(igAccountId, startDate, endDate, metricType: "time_series", metrics: ["reach","follower_count"])`: daily reach; `follower_count` = daily NEW follows and only exists at 100+ followers. `profile.followersCount` = total, returned on every call. Daily `endTime` labels mark the start of the Pacific day. **Facebook is the opposite**: `meta_page_insights` daily `end_time` marks the end of the day, so the value labelled Nov 8 is Nov 7's. Today's value on either platform is incomplete: label it "so far" or leave it out.
 - `meta_ig_list_comments(igAccountId, mediaId, rowLimit)`. Some comments come back with `text: null`; skip them. List only posts with `commentsCount > 0`.
-- Reel length is not a returned field. Fallback: the `mediaUrl` query string carries an `efg` value (URL-safe base64 JSON) with `duration_s`; decode it **with code**, never by reading the base64 by eye (`json.loads(base64.urlsafe_b64decode(efg + '=' * (-len(efg) % 4)))['duration_s']`), and say the length was read from the video link. No `mediaUrl` (it can be null): ask the user, or use average watch seconds instead of watch %.
+- Reel length is not a returned field. Fallback: the mediaUrl query string may carry an encoded JSON blob with duration_s; decode it with code in the environment, never by eye, and say the length was read from the video link. No mediaUrl (it can be null): ask the user, or use average watch seconds instead of watch percentage.
 - Stories: Otto can't post them or read Story insights. Story skills work from the user's screenshots.
 - Publish and reply tools (approval required): `meta_ig_reply_comment`, `meta_ig_set_comment_hidden`, `meta_ig_publish_image`, `meta_ig_publish_carousel` (public image URLs, 2-10), `meta_ig_publish_reel` (Otto media library `mediaId`, `confirm: true`, optional `coverMediaId` or `thumbOffsetMs`; cover can only be set at publish).
 

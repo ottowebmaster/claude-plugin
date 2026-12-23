@@ -28,7 +28,7 @@ Write `social-data/queue/queue.json` (or `queue.md` if the user prefers to read 
   "id": "q-2026-11-20-01",
   "platform": "instagram_reel",
   "account": "<Instagram account id or Facebook Page id, from settings>",
-  "files": { "video": "social-data/queue/media/reel-01.mp4", "cover": "social-data/queue/media/reel-01-cover.jpg" },
+  "files": { "video": "social-data/queue/media/reel-01-video", "cover": "social-data/queue/media/reel-01-cover" },
   "mediaId": null, "coverMediaId": null,
   "caption": "<exact approved caption>",
   "publishAt": "2026-11-20T09:00:00", "timeZone": "America/Chicago",

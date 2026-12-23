@@ -32,11 +32,11 @@ Skill-specific:
 
 **Pick candidate frames**
 - Usually in the first 3 seconds, where the hook sits. Also check the payoff moment.
-- Pull 6-10 frames (ffmpeg where available, or a `<video>` element seeked to timestamps in a browser) and show them as a contact sheet.
+- Pull 6-10 stills with a local video tool when available, or seek a video element to timestamps in a browser, and show them as a contact sheet.
 - Good frame: subject large and sharp, face visible or the product clear, not mid-blink or motion-blurred.
 
 **Critical: the frame must be clean.** Use a frame of the actual footage with no burned-in captions, title text or on-screen graphics. Text baked into the frame will clash with the cover text and can't be removed cleanly.
-- Video made in code or in a project folder: first look in the project's output folder for a caption-free render or a saved cover frame (e.g. `out/cover-frame.png`, `out/clean.mp4`); many pipelines keep one. Otherwise re-render that exact frame from the project (HyperFrames / Remotion / HTML / three.js) with the caption and title layers turned off.
+- Video made in code or in a project folder: first look in the project's output folder for a caption-free render or a saved cover still; many pipelines keep one. Otherwise re-render that exact frame from the project (HyperFrames, Remotion, HTML, three.js, and similar) with the caption and title layers turned off.
 - Otherwise: pick a frame where no text is on screen.
 - No clean frame exists: ask the user for a clean frame or the raw footage. Don't paint over burned-in text.
 
@@ -53,12 +53,12 @@ Build it as HTML/CSS (SVG where useful) over the frame:
 
 Check against the grid: if `meta_ig_list_media` shows recent reels and the user shares a profile screenshot, note whether the new cover fits the last 9 (type, position, colour) and say so.
 
-## 4. Render to PNG
+## 4. Render for export
 
 | Environment | How |
 |---|---|
-| Claude Code / Cowork | Headless browser (Playwright or similar): screenshot the 1080x1920 element to PNG. Also export 4:5 and 1:1 preview crops |
-| claude.ai / Claude desktop without a folder | An artifact showing each option at full size plus the crop previews, with a download button per PNG (canvas `toDataURL` or html-to-image in the page) |
+| Claude Code / Cowork | Headless browser (Playwright or similar): screenshot the 1080x1920 element to a raster file. Also export 4:5 and 1:1 preview crops |
+| claude.ai / Claude desktop without a folder | An artifact showing each option at full size plus the crop previews, with a download control per option |
 | ChatGPT | Canvas with the HTML; the user screenshots or downloads |
 
 Show all options side by side with the 4:5 and 1:1 crops outlined.
@@ -73,9 +73,9 @@ Show all options side by side with the 4:5 and 1:1 crops outlined.
 ```
 COVER: <reel topic> | frame at <s>s (clean: yes) | brand: <colours, font>
 Options (best first):
-1. "<text>"  -> cover-1.png  (4:5 safe: yes, 1:1 safe: yes, readable at 120 px: yes)
-2. "<text>"  -> cover-2.png
-3. "<text>"  -> cover-3.png
+1. "<text>"  -> cover option 1  (4:5 safe: yes, 1:1 safe: yes, readable at 120 px: yes)
+2. "<text>"  -> cover option 2
+3. "<text>"  -> cover option 3
 Grid fit: <matches your last 9 on type and position / breaks pattern because ...>
 Upload: Instagram app at posting (or coverMediaId via Otto if available) | YouTube Studio for the Short
 ```

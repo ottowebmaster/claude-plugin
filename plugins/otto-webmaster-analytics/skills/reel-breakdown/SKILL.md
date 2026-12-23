@@ -22,11 +22,11 @@ Then:
 
 | Environment | Frames | Words |
 |---|---|---|
-| Claude Code / Cowork (a local machine) | local `ffmpeg` if the user already installed it; own reels from a file the user saved or uploaded after Otto returns `mediaUrl` in an MCP call | local Whisper if already installed, else the caption and on-screen text |
-| claude.ai chat | the user uploads the video. Run `ffmpeg -version` in the code-execution sandbox: if it works, extract frames there with the commands below | the user pastes the caption and script; or read on-screen text from the frames |
-| No ffmpeg anywhere | ask for 5-8 screenshots at 0, 0.5, 1, 2, 3 s and then every few seconds | the caption and script, pasted |
+| Claude Code / Cowork (a local machine) | a local video tool the user already installed, if they have one; own reels from a file they saved or uploaded after Otto returns mediaUrl in an MCP call | local speech-to-text they already use, else the caption and on-screen text |
+| claude.ai chat | the user uploads the video; extract stills in the code-execution sandbox when that environment can read video | the user pastes the caption and script; or read on-screen text from the stills |
+| No local video tool | ask for 5-8 screenshots at 0, 0.5, 1, 2, 3 s and then every few seconds | the caption and script, pasted |
 
-Neither ffmpeg nor Whisper is bundled with this skill, and it never installs them for the user.
+This skill never bundles or installs video or speech-to-text tools for the user.
 
 ## 1. Get the video and the numbers
 
@@ -37,22 +37,22 @@ Neither ffmpeg nor Whisper is bundled with this skill, and it never installs the
 
 **Someone else's reel**: the user supplies the file (or screenshots) and, if they want, the link. No numbers except what's visible on the post; write those down with the date seen.
 
-## 2. Extract (when local ffmpeg is available)
+## 2. Extract (when local video tools are available)
 
-Work in a disposable folder (for example reel-tmp/) in the user's project, not inside this plugin.
+Work in a disposable folder in the user's project, not inside this plugin.
 
-1. **Video file:** For your own reel, use the MP4 URL from Otto's `mediaUrl` only inside an Otto MCP tool call the user has already authorized—or ask the user to upload the file. Do not run a shell download command from skill instructions. For someone else's reel, use only a file the user supplied.
-2. **Duration:** Run ffprobe on the local copy to get length in seconds.
-3. **Hook frames:** Extract stills at 0, 0.5, 1, 2, and 3 seconds (about 240 px wide).
-4. **Scan frames:** Extract one still every 2.5 seconds for review (about 360 px wide).
+1. **Video file:** For your own reel, use the downloadable URL from Otto's mediaUrl only inside an Otto MCP tool call the user has already authorized, or ask the user to upload the file. For someone else's reel, use only a file the user supplied.
+2. **Duration:** Read length in seconds from the local copy with whatever video metadata tool the environment provides.
+3. **Hook stills:** Capture stills at 0, 0.5, 1, 2, and 3 seconds (about 240 px wide).
+4. **Scan stills:** One still every 2.5 seconds for review (about 360 px wide).
 5. **Contact sheet:** Optional single sheet of thumbnails (one frame every 2 seconds) for a quick read.
-6. **Cuts:** Use ffmpeg scene detection (threshold about 0.3) to list cut times; count cuts for pacing.
-7. **Shot frames:** One still from the middle of each shot (about 200 px wide).
-8. **Words:** Extract audio and transcribe with a local Whisper install if the user has one; otherwise use the caption and on-screen text from the frames.
+6. **Cuts:** Detect scene changes with threshold about 0.3 when the tool supports it; count cuts for pacing. Otherwise infer cuts from how the stills change.
+7. **Shot stills:** One still from the middle of each shot (about 200 px wide).
+8. **Words:** Transcribe with local speech-to-text if the user has it; otherwise use the caption and on-screen text from the stills.
 
-Scene threshold 0.3 catches hard cuts; for animated or slow-zoom footage, check the frames by eye and lower to 0.2 if cuts are missed. Small Whisper models mishear names and numbers: correct them against the caption or the on-screen text and say you did.
+A mid-high scene threshold catches hard cuts; for animated or slow-zoom footage, check the stills by eye and use a lower threshold if cuts are missed. Small speech models mishear names and numbers: correct them against the caption or the on-screen text and say you did.
 
-Look at every frame image (or every screenshot on the no-ffmpeg path; pacing is then an estimate from what changes between screenshots, and you say so). Read the on-screen text from the frames, not from memory.
+Look at every still (or every screenshot on the screenshots-only path; pacing is then an estimate from what changes between screenshots, and you say so). Read the on-screen text from the stills, not from memory.
 
 ## 3. Do
 
@@ -112,7 +112,7 @@ Payoff at <t> s. CTA: <type, where, when>. Avg viewer leaves around <t> s (own r
 <single variable>; hand to `hook-writer` or `reel-script`.
 ```
 
-Then delete the temp folder (`rm -rf reel-tmp`) and say so.
+Then delete the temporary working folder in the user's project and say so.
 
 ## Never
 

@@ -72,7 +72,7 @@ POST (<characters> chars)
 CLAIMS CHECK
 | Claim | Firsthand / source | OK to publish? |
 
-IMAGE (optional): <photo supplied / graphic built in code: post-image.png>
+IMAGE (optional): <photo supplied / graphic built in code as a raster export>
 FIRST COMMENT (optional): <link or added context>
 REPLY PLAN: <2-3 replies the author could add from real context in the first hour>
 NEXT IN SERIES (optional): <2 more points from the same notes>
