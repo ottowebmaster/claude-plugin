@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "otto-webmaster",
+  "version": "0.2.2",
+  "description": "Research, create, publish, and analyze marketing content with Otto Webmaster through one hosted MCP connector and 38 content skills.",
+  "author": {
+    "name": "Otto Webmaster",
+    "url": "https://ottowebmaster.com"
+  },
+  "homepage": "https://ottowebmaster.com/mcp",
+  "repository": "https://github.com/ottowebmaster/claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "otto-webmaster",
+    "marketing",
+    "seo",
+    "social-media",
+    "analytics",
+    "mcp"
+  ]
+}
