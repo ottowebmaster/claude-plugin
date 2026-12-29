@@ -13,23 +13,13 @@ This repository is a **marketplace** of four Claude plugins for [Otto Webmaster]
 | `otto-webmaster-research` | `plugins/otto-webmaster-research` | 8 | Research: audience, topics, search, competitors, content-engine |
 | `otto-webmaster-campaigns` | `plugins/otto-webmaster-campaigns` | 4 | Campaigns: briefs, retros, collabs, UTM builder |
 
-Each pack includes its own `.claude-plugin/plugin.json`, `.mcp.json`, `icon.png`, `LICENSE`, `README.md`, one shared `otto-rules.md`, and a `skills/` tree. Non-image text in each pack is kept under the directory **500 KiB** limit (with margin).
+Each pack includes its own `.claude-plugin/plugin.json`, `.mcp.json`, `icon.png`, `LICENSE`, `README.md` (including brand notice), one shared `otto-rules.md`, and a `skills/` tree. Non-image text in each pack is kept under the directory **500 KiB** limit (with margin).
 
 **Directory submission:** use repository `ottowebmaster/claude-plugin` and set **Plugin path** to one row in the table (for example `plugins/otto-webmaster-social`). Re-submit each pack separately.
 
 ## Install (Claude Code marketplace)
 
-```
-/plugin marketplace add ottowebmaster/claude-plugin
-/plugin install otto-webmaster-social@otto-webmaster
-```
-
-Install additional packs the same way (`otto-webmaster-analytics@otto-webmaster`, etc.).
-
-```bash
-claude plugin marketplace add ottowebmaster/claude-plugin
-claude plugin install otto-webmaster-social@otto-webmaster
-```
+Add this repository as the Otto Webmaster marketplace in Claude Code, then install each pack by id (social, analytics, research, or campaigns). Step-by-step setup is in the [Claude connector guide](https://ottowebmaster.com/introduction/mcp/claude).
 
 ## Authentication
 
@@ -41,4 +31,4 @@ Sibling repos: [ottowebmaster/otto](https://github.com/ottowebmaster/otto) (conn
 
 ## License
 
-[MIT](LICENSE) for skill instructions. Otto Webmaster name and logo are not covered; see [NOTICE](NOTICE).
+[MIT](LICENSE) for skill instructions. Otto Webmaster name, logo, and mascot are not covered by that license; each pack README **Brand** section has the details. Repo-level [NOTICE](NOTICE) applies to this marketplace repository as a whole.

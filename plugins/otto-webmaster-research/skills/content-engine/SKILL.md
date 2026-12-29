@@ -9,12 +9,12 @@ license: MIT
 
 Every other skill in the pack handles a single step. This is the conductor: it calls them in order, hands each result to the next step, and pauses wherever you need to decide. It needs nothing beyond Claude and the Otto MCP. If you automate DMs, it hands you the DM flow to load into a DM tool yourself; it never sets one up. Filming and editing are done by you (or your editor); everything around them is prepared here.
 
-Every write (publishing, scheduling, replying) happens only after an explicit yes on the exact content, in this conversation, and only through tools this connection actually has.
+Every write needs an explicit yes on the exact content in this conversation, and only through tools this connection actually has. Publishing a post, replying to a comment, or updating a campaign often takes effect as soon as the Otto tool runs after that yes. Scheduling through `channel_submit_plan` may still need approval in Otto Webmaster before it posts.
 
 ## 0. Setup (first run only)
 
 Follow the settings, scope and capability rules ("How every skill talks to the user" in this folder's `otto-rules.md`). In short:
-- Read `brand/settings.md` when the user works in a project folder, or reuse preferences they already gave in this chat. Ask only what's missing, in one bundled multiple-choice question, and save answers in `brand/settings.md` when a folder is available (never read environment variables or host credentials).
+- Read `brand/settings.md` when the user works in a project folder, or reuse preferences they already gave in this chat. Ask only what's missing, in one bundled multiple-choice question, and save answers in `brand/settings.md` when a folder is available.
 - Scope = the platforms the user named, else the defaults; ask once if there are none ("All connected" as an option). Instagram (`meta_ig`) is the core. A platform in scope that isn't connected is mentioned every run, with `otto_connect_link` (LinkedIn: connect it in Otto's settings).
 - **Capability check**: look at which Otto tools this session has (or `otto_list_connections`) once, and note it: scheduling (`channel_submit_plan`), publish (`meta_ig_publish_reel`, ...), comment replies (`meta_ig_reply_comment`, ...). Each step below uses that note; don't promise a write the connection can't do.
 - Output is visual by default (artifact / HTML file / canvas) unless settings or the user say chat.

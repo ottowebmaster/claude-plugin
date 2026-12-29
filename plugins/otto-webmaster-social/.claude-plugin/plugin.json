@@ -1,15 +1,12 @@
 {
   "name": "otto-webmaster-social",
   "displayName": "Otto Webmaster Social",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Create and publish social content with Otto Webmaster: captions, carousels, reels, LinkedIn posts, posting plans, and brand voice.",
   "author": {
-    "name": "Otto Webmaster",
-    "url": "https://ottowebmaster.com"
+    "name": "Otto Webmaster"
   },
   "license": "MIT",
-  "homepage": "https://ottowebmaster.com",
-  "repository": "https://github.com/ottowebmaster/claude-plugin",
   "privacyPolicyUrl": "https://ottowebmaster.com/legal/privacy-policy",
   "documentationUrl": "https://ottowebmaster.com/introduction/mcp/claude",
   "supportUrl": "https://ottowebmaster.com",
@@ -19,6 +16,5 @@
     "social",
     "marketing",
     "mcp"
-  ],
-  "mcpServers": "./.mcp.json"
+  ]
 }

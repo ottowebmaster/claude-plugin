@@ -23,7 +23,7 @@ Follow the settings and scope rules in `otto-rules.md` at the plugin root (next 
 2. `meta_ig_list_media` (rowLimit 60) to find the reel(s) by caption, link or date, plus every reel from the last 4 weeks for the baseline.
 3. `meta_ig_media_insights` in batches of up to 25 ids, metrics:
    `views, reach, likes, comments, shares, saved, total_interactions, ig_reels_avg_watch_time, reels_skip_rate`. Send only `mediaType: VIDEO` ids (one image in the batch fails the whole call).
-4. Get the reel's length from the `efg` value in its `mediaUrl` (decode it with code, see `otto-rules.md`) and say it was read from the video link; if `mediaUrl` is null, ask for the length in seconds. Also ask what's on screen in the first second and the first spoken line. If the person can share the video or a screenshot of Instagram's retention graph, use it.
+4. Get the reel's length from metadata on mediaUrl when Otto returns one (decode duration with code in the environment, as in otto-rules.md) and say it was read from the video link; if mediaUrl is null, ask for the length in seconds. Also ask what's on screen in the first second and the first spoken line. If the person can share the video or a screenshot of Instagram's retention graph, use it.
 
 Data you must convert correctly:
 

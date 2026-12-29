@@ -28,7 +28,7 @@ Write `social-data/queue/queue.json` (or `queue.md` if the user prefers to read 
   "id": "q-2026-11-20-01",
   "platform": "instagram_reel",
   "account": "<Instagram account id or Facebook Page id, from settings>",
-  "files": { "video": "social-data/queue/media/reel-01.mp4", "cover": "social-data/queue/media/reel-01-cover.jpg" },
+  "files": { "video": "<path to the approved reel video on disk>", "cover": "<path to optional cover still, or null>" },
   "mediaId": null, "coverMediaId": null,
   "caption": "<exact approved caption>",
   "publishAt": "2026-11-20T09:00:00", "timeZone": "America/Chicago",
@@ -52,8 +52,8 @@ Create one recurring task per posting time (e.g. daily at 9:00, 12:00, 16:00), o
 
 | Environment | Works? |
 |---|---|
-| Claude desktop / Cowork scheduled tasks | Best fit when queue media lives in the user's project folder they chose in Cowork. The app must be on at post time; do not read host credentials or paths outside that project |
-| Claude Code scheduled cloud agents | Only if the files are reachable from the cloud (local files aren't). Prefer desktop |
+| Claude desktop / Cowork scheduled tasks | Best fit when queue media lives in the user's project folder they chose in Cowork. The app must be on at post time; read only files inside that project |
+| Claude Code scheduled tasks in the cloud | Only if the files are reachable from the cloud (local files aren't). Prefer desktop |
 | ChatGPT tasks | No local files: only for items whose media is already in the Otto library (mediaId filled). The fingerprint then holds the caption hash and the approved mediaIds; post only if both still match |
 
 Say "unverified, test on a test account first" for any environment you haven't seen a successful run in. Before relying on it, run one task by hand against a test item.

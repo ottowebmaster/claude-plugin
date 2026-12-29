@@ -96,4 +96,4 @@ Sources: GSC <n queries> · YouTube own <n videos> / others <n videos from n cha
 
 - Invent search volumes, view counts or complaints. Every cell in the table comes from a pull or a paste.
 - Present another creator's video as something to re-upload or script word for word.
-- Install tools or scrape accounts for the user.
+- Add software or scrape accounts for the user.
