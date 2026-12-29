@@ -97,7 +97,7 @@ Adapt each preset to the brand colours and fonts. Same template on every slide, 
 
 Only when the user asks. Show the final slides in order, the caption, and the date and time with time zone; wait for a yes. Then pick the path from what's in the tool list:
 - **Scheduling** (`channel_submit_plan` available, if your Otto connection includes scheduling): upload the slide stills to the Otto media library (`media_create_upload` → upload → `media_complete`), then `channel_submit_plan` with `provider: "meta_ig"`, one step `op: "ig_publish_carousel"` with `mediaIds` (2-10, in slide order) and `caption`, plus `publishAt` (ISO with offset) and `timeZone` (IANA). With an `approveUrl`, say it will publish at that time **after they approve in Otto**. Say "scheduled" only when the result has `scheduled: true`.
-- **Publish tools only** (`meta_ig_publish_carousel`, which takes public image URLs, 2-10): only if the slides are already hosted at public URLs (Otto library links are short-lived signed links and won't do). Then publish now on approval; otherwise queue with `post-queue` or hand over the files.
+- **Publish tools only** (`meta_ig_publish_carousel`, which takes public image URLs, 2-10): only if the slides are already hosted at public URLs (Otto library links are short-lived signed links and won't do). Then publish through Otto after the user confirms in chat; otherwise queue with `post-queue` or hand over the files.
 - **Neither**: hand over the slide stills, the caption and the steps to post in the Instagram app.
 
 ## Output

@@ -55,12 +55,14 @@ Bundle questions and keep them short. Use the client's multiple-choice question 
 
 Otto plans differ in which tools they include. Before a skill offers to publish, schedule, reply, upload or touch ads, it checks which of those tools are available in this session (look at the tool list, or `otto_list_connections`) and picks a path:
 
+Some changes are sent to Otto Webmaster for approval. Others, such as publishing a post, replying to a comment, or updating a campaign, take effect as soon as the tool runs. Your Otto role and plan control which actions are available.
+
 | Available | Path |
 |---|---|
-| `channel_submit_plan` with `publishAt` | Schedule through Otto (approval in Otto) |
-| Publish tools only (`meta_ig_publish_reel`, ...) | Publish now on approval, or queue with `post-queue` |
-| Reply tools (`meta_ig_reply_comment`, ...) | Send approved replies |
-| Ads write tools (`meta_create_campaign`, ...) | Build paused, on approval |
+| `channel_submit_plan` with `publishAt` | Schedule through Otto Webmaster; may need approval in Otto before it posts |
+| Publish tools only (`meta_ig_publish_reel`, `meta_page_create_post`, `linkedin_profile_create_post`, ...) | After the user confirms in chat, publish through Otto (the write runs when the tool succeeds), or queue with `post-queue` |
+| Reply tools (`meta_ig_reply_comment`, ...) | After the user confirms in chat, send the reply through Otto |
+| Ads write tools (`meta_create_campaign`, ...) | Build or update through Otto; some changes post paused, others apply when the tool runs |
 | None of the above | Hand over the finished thing and step-by-step instructions to do it by hand |
 
 Don't talk about plans or tiers. Say what will happen ("I'll give you the file and the steps to post it").
@@ -127,11 +129,11 @@ Analytics history lives in `social-data/` (`posts.csv`, `account.csv`, `reports/
 - `meta_ig_list_comments(igAccountId, mediaId, rowLimit)`. Some comments come back with `text: null`; skip them. List only posts with `commentsCount > 0`.
 - Reel length is not a returned field. Fallback: the mediaUrl query string may carry an encoded JSON blob with duration_s; decode it with code in the environment, never by eye, and say the length was read from the video link. No mediaUrl (it can be null): ask the user, or use average watch seconds instead of watch percentage.
 - Stories: Otto can't post them or read Story insights. Story skills work from the user's screenshots.
-- Publish and reply tools (approval required): `meta_ig_reply_comment`, `meta_ig_set_comment_hidden`, `meta_ig_publish_image`, `meta_ig_publish_carousel` (public image URLs, 2-10), `meta_ig_publish_reel` (Otto media library `mediaId`, `confirm: true`, optional `coverMediaId` or `thumbOffsetMs`; cover can only be set at publish).
+- Publish and reply write tools (after the user confirms in chat; the write runs when the tool succeeds): `meta_ig_reply_comment`, `meta_ig_set_comment_hidden`, `meta_ig_publish_image`, `meta_ig_publish_carousel` (public image URLs, 2-10), `meta_ig_publish_reel` (Otto media library `mediaId`, `confirm: true`, optional `coverMediaId` or `thumbOffsetMs`; cover can only be set at publish).
 
-**Facebook Pages**: `meta_page_posts(pageId)` (id, message, createdTime, permalinkUrl), `meta_page_post_insights(pageId, postIds[≤25])` returns by default `post_media_view` (times on screen), `post_clicks`, `post_reactions_by_type_total`; use `post_media_view` as Facebook "views". `meta_page_insights(pageId, startDate, endDate)` returns daily `page_follows`, `page_media_view`, `page_post_engagements` and a weekly `kpis` object (followers, followerGain, views, likes, shares, posts, engagements). Page-level views can come out lower than the sum of post views (reel views may not be counted at page level), so rank posts with post-level numbers and treat page `kpis` as a rough trend only. `meta_page_list_comments`, `meta_page_reply_comment`. `meta_page_publish_video` (approval only: pageId, mediaId, the caption as `description`, `confirm: true`; Facebook Reels 3-90 s).
+**Facebook Pages**: `meta_page_posts(pageId)` (id, message, createdTime, permalinkUrl), `meta_page_post_insights(pageId, postIds[≤25])` returns by default `post_media_view` (times on screen), `post_clicks`, `post_reactions_by_type_total`; use `post_media_view` as Facebook "views". `meta_page_insights(pageId, startDate, endDate)` returns daily `page_follows`, `page_media_view`, `page_post_engagements` and a weekly `kpis` object (followers, followerGain, views, likes, shares, posts, engagements). Page-level views can come out lower than the sum of post views (reel views may not be counted at page level), so rank posts with post-level numbers and treat page `kpis` as a rough trend only. `meta_page_list_comments`, `meta_page_reply_comment`. `meta_page_publish_video` (publish when the user confirms: pageId, mediaId, the caption as `description`, `confirm: true`; Facebook Reels 3-90 s).
 
-**LinkedIn**: `linkedin_page_posts(organizationId, rowLimit ≤100)` (id, `commentary` = the post text, `createdAt` in epoch ms, lifecycleState), `linkedin_page_insights(organizationId, startDate, endDate)` → `kpis` (followers total, views, uniqueViews, likes, comments, shares, clicks) + daily rows. `linkedin_page_posts` carries no per-post numbers. `linkedin_page_list_comments` can return `linkedin_api_403` when the connection lacks comment permission: ask the user to reconnect LinkedIn Pages in Otto or paste the comments. `linkedin_page_reply_comment`. Personal profile: `linkedin_profile_list`, `linkedin_profile_otto_posts` (only posts Otto published, without analytics), `linkedin_profile_create_post` (approval only).
+**LinkedIn**: `linkedin_page_posts(organizationId, rowLimit ≤100)` (id, `commentary` = the post text, `createdAt` in epoch ms, lifecycleState), `linkedin_page_insights(organizationId, startDate, endDate)` → `kpis` (followers total, views, uniqueViews, likes, comments, shares, clicks) + daily rows. `linkedin_page_posts` carries no per-post numbers. `linkedin_page_list_comments` can return `linkedin_api_403` when the connection lacks comment permission: ask the user to reconnect LinkedIn Pages in Otto or paste the comments. `linkedin_page_reply_comment`. Personal profile: `linkedin_profile_list`, `linkedin_profile_otto_posts` (only posts Otto published, without analytics), `linkedin_profile_create_post` (publish when the user confirms).
 
 **YouTube**: `youtube_top_videos(startDate, endDate)` (views, minutes watched, averageViewDuration, likes, title, url). `youtube_channel_analytics(startDate, endDate, dimensions, metrics, sort)` is a free-form Analytics API report, e.g. dimensions `["video"]`, metrics `["views","averageViewPercentage","subscribersGained","shares"]`: **per-video subscribers gained**, which Instagram can't give. A `video` dimension report needs a `sort` (e.g. `-views`) and returns at most 200 rows. Also `youtube_traffic_sources`, `youtube_demographics`, `youtube_geo_countries`, `youtube_daily_overview`, `youtube_list_recent_videos`.
 
@@ -154,7 +156,7 @@ Analytics history lives in `social-data/` (`posts.csv`, `account.csv`, `reports/
 - Plain, specific, second person to the user ("your reels"). Short sentences. No hype words (unlock, supercharge, game-changer), no "it's not X, it's Y" constructions, few dashes.
 - Every number in an output must come from the pull or from the user. Say "not enough data to tell" rather than inventing a pattern. Groups under 5 posts are "too few to tell".
 - One reel never proves a cause. Keep what was measured apart from what you think caused it.
-- Analytics skills are read-only. Anything that posts, replies, hides, deletes, builds paid ads or schedules shows the exact content first and waits for an explicit yes in the conversation.
+- Analytics skills are read-only. Anything that posts, replies, hides, deletes, builds paid ads or schedules shows the exact content first and waits for an explicit yes in this conversation. Some writes take effect when the Otto tool runs; others wait for approval in Otto Webmaster (rule 5).
 - Hand off to sibling skills by name (`reel-diagnosis`, `hook-writer`, ...) where the next step lives.
 - Never mention other companies' products as requirements. No private ids, handles or names of real accounts in examples; use invented examples ("a florist in Austin").
 - Write it originally. Don't copy wording from other skill packs; implement the job in our own words and method.

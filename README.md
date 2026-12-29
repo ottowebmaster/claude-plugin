@@ -13,7 +13,7 @@ This repository is a **marketplace** of four Claude plugins for [Otto Webmaster]
 | `otto-webmaster-research` | `plugins/otto-webmaster-research` | 8 | Research: audience, topics, search, competitors, content-engine |
 | `otto-webmaster-campaigns` | `plugins/otto-webmaster-campaigns` | 4 | Campaigns: briefs, retros, collabs, UTM builder |
 
-Each pack includes its own `.claude-plugin/plugin.json`, `.mcp.json`, `icon.png`, `LICENSE`, `README.md`, one shared `otto-rules.md`, and a `skills/` tree. Non-image text in each pack is kept under the directory **500 KiB** limit (with margin).
+Each pack includes its own `.claude-plugin/plugin.json`, `.mcp.json`, `icon.png`, `LICENSE`, `README.md` (including brand notice), one shared `otto-rules.md`, and a `skills/` tree. Non-image text in each pack is kept under the directory **500 KiB** limit (with margin).
 
 **Directory submission:** use repository `ottowebmaster/claude-plugin` and set **Plugin path** to one row in the table (for example `plugins/otto-webmaster-social`). Re-submit each pack separately.
 
@@ -31,4 +31,4 @@ Sibling repos: [ottowebmaster/otto](https://github.com/ottowebmaster/otto) (conn
 
 ## License
 
-[MIT](LICENSE) for skill instructions. Otto Webmaster name and logo are not covered; see [NOTICE](NOTICE).
+[MIT](LICENSE) for skill instructions. Otto Webmaster name, logo, and mascot are not covered by that license; each pack README **Brand** section has the details. Repo-level [NOTICE](NOTICE) applies to this marketplace repository as a whole.

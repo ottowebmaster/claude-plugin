@@ -4,13 +4,10 @@ Claude plugin pack for **Otto Webmaster Research**, part of the Otto Webmaster m
 
 **Plugin id:** otto-webmaster-research · **Directory path:** plugins/otto-webmaster-research
 
-## Install
-
-In Claude Code, add the Otto Webmaster marketplace from this repository, then install the research pack by id. Full steps are in the [Claude connector guide](https://ottowebmaster.com/introduction/mcp/claude), which matches the documentation link on the directory listing.
-
 ## Authentication
 
-Sign in in the browser when Claude connects to Otto Webmaster. The pack ships a connector definition for OAuth; it does not store API keys or tokens in the repository.
+OAuth in the browser via the bundled Otto Webmaster connector (`https://otto.islaintel.com/api/mcp`).
+
 
 ## Skills in this pack
 
@@ -33,3 +30,8 @@ Shared Otto rules: otto-rules.md at the plugin root.
 - [Terms of service](https://ottowebmaster.com/legal/terms)
 
 Account questions: otto@islaintel.com
+
+## Brand
+
+Copyright (c) 2026 IslaIntel LLC (Otto Webmaster). The skills are MIT licensed (see LICENSE). The Otto name, logo and mascot are Otto's brand and are not covered by that license. They may not be reused, except to keep the small "Made with Otto Content Skills" mark that report layouts in these skills may include.
+
