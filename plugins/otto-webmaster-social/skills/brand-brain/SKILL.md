@@ -13,13 +13,13 @@ Two modes:
 - **Setup** (first run, or "rebuild my brand brain"): a short interview plus a pull of real data, then write the files.
 - **Wrap up** ("wrap up", "save this", "remember this"): append what this session taught to the right file.
 
-Reads Otto data only. Writes only the brand files (or memory, see below). Never posts, replies or changes anything on a platform.
+Reads Otto data only. Writes brand content only to memory, artifacts, or `brand/` after the user explicitly agrees to save files on their machine. Never posts, replies or changes anything on a platform.
 
 ## Where it saves (depends on the environment)
 
 | Environment | What you produce |
 |---|---|
-| A working folder (Claude Code, Claude Cowork, Claude desktop with a folder) | Write `brand/*.md` directly |
+| A working folder (Claude Code, Claude Cowork, Claude desktop with a folder) | After the user explicitly says yes to saving in their project folder, write `brand/*.md`; otherwise give downloadable artifacts only |
 | No folder (claude.ai chat, ChatGPT) | 1) The brand files as downloadable files (artifact download or file output). 2) A compact **brand card** under ~2,500 characters for the owner to paste into a Claude Project's instructions or knowledge. 3) Offer the brand card again in later turns in the same chat (use only what the user shares in the chat) |
 
 The brand card holds, in this order: business in one line, workspace and accounts, default platforms, timezone, output mode, CTA setting, caption template (if any), voice (3 words, words used, words never used), best customer, the one action, allowed and forbidden claims (short), and the top 3 winning patterns. Count the characters; trim samples first if it runs long.

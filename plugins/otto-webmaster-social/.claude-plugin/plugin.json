@@ -1,14 +1,14 @@
 {
   "name": "otto-webmaster-social",
   "displayName": "Otto Webmaster Social",
-  "version": "0.2.2",
-  "description": "Create and publish social content with Otto Webmaster: captions, carousels, reels, LinkedIn posts, posting plans, and brand voice.",
+  "version": "0.2.3",
+  "description": "Create and plan social content with Otto Webmaster: captions, carousels, reels, LinkedIn posts, posting plans, and brand voice. Publishing waits for your approval in chat or in Otto.",
   "author": {
     "name": "Otto Webmaster"
   },
   "license": "MIT",
   "privacyPolicyUrl": "https://ottowebmaster.com/legal/privacy-policy",
-  "documentationUrl": "https://ottowebmaster.com/introduction/mcp/claude",
+  "documentationUrl": "https://ottowebmaster.com",
   "supportUrl": "https://ottowebmaster.com",
   "termsOfServiceUrl": "https://ottowebmaster.com/legal/terms",
   "keywords": [

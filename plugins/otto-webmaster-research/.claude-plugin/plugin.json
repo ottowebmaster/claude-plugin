@@ -1,14 +1,14 @@
 {
   "name": "otto-webmaster-research",
   "displayName": "Otto Webmaster Research",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Research audiences, topics, search demand, and competitors with Otto Webmaster, then run the full content-engine workflow.",
   "author": {
     "name": "Otto Webmaster"
   },
   "license": "MIT",
   "privacyPolicyUrl": "https://ottowebmaster.com/legal/privacy-policy",
-  "documentationUrl": "https://ottowebmaster.com/introduction/mcp/claude",
+  "documentationUrl": "https://ottowebmaster.com",
   "supportUrl": "https://ottowebmaster.com",
   "termsOfServiceUrl": "https://ottowebmaster.com/legal/terms",
   "keywords": [

@@ -1,14 +1,14 @@
 {
   "name": "otto-webmaster-analytics",
   "displayName": "Otto Webmaster Analytics",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Review social performance with Otto Webmaster: daily and weekly reports, opening lines, comments, reel diagnosis, and posting-time analysis.",
   "author": {
     "name": "Otto Webmaster"
   },
   "license": "MIT",
   "privacyPolicyUrl": "https://ottowebmaster.com/legal/privacy-policy",
-  "documentationUrl": "https://ottowebmaster.com/introduction/mcp/claude",
+  "documentationUrl": "https://ottowebmaster.com",
   "supportUrl": "https://ottowebmaster.com",
   "termsOfServiceUrl": "https://ottowebmaster.com/legal/terms",
   "keywords": [
