@@ -21,7 +21,7 @@ Submit each pack separately to the Claude plugin directory using repository `ott
 
 OAuth in the browser. No API keys or tokens are stored in this repository. After sign-in, pick your workspace; admins may need to approve the connection in Otto Webmaster.
 
-Each pack README includes a **What Otto can change** section that describes send, publish, delete, spend, and access-changing tools on the bundled Otto Webmaster MCP connector (`https://otto.islaintel.com/api/mcp`).
+Each pack README includes the same **What Otto can change** disclosure as the Otto Webmaster MCP connector listing (`docs/what-otto-can-change.md`, kept in sync with `IslaIntel/webby` `lib/mcp/whatOttoCanChange.ts`).
 
 ## Hub
 
