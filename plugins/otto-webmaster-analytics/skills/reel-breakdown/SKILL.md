@@ -22,11 +22,11 @@ Then:
 
 | Environment | Frames | Words |
 |---|---|---|
-| Claude Code / Cowork (a local machine) | a local video tool the user already installed, if they have one; own reels from a file they saved or uploaded after Otto returns mediaUrl in an MCP call | local speech-to-text they already use, else the caption and on-screen text |
+| Claude Code / Cowork (a local machine) | a local video tool the user already has, if any; own reels from a file they saved or uploaded after Otto returns mediaUrl in an MCP call | local speech-to-text they already use, else the caption and on-screen text |
 | claude.ai chat | the user uploads the video; extract stills in the code-execution sandbox when that environment can read video | the user pastes the caption and script; or read on-screen text from the stills |
 | No local video tool | ask for 5-8 screenshots at 0, 0.5, 1, 2, 3 s and then every few seconds | the caption and script, pasted |
 
-This skill never bundles or installs video or speech-to-text tools for the user.
+This skill never bundles or adds video or speech-to-text tools for the user.
 
 ## 1. Get the video and the numbers
 

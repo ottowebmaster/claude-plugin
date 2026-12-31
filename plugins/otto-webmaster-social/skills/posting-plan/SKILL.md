@@ -61,7 +61,7 @@ Run it for at least 6 episodes before judging. Compare each episode with your me
 Only for posts whose media is final, and only after the user says yes to that exact post (media, caption, platform, time). Pick the path by what this connection can do:
 
 1. **Otto scheduling** (only if your Otto connection includes `channel_submit_plan`): media must be in the Otto library (`media_list`). `channel_submit_plan` with the right `provider` (`meta_ig`, `meta_pages`, `linkedin_pages`, `linkedin_profile`, `gbp`), one step (`ig_publish_reel`, `ig_publish_carousel`, `ig_publish_image`, `page_publish_video`, `page_create_post`, `linkedin_create_post`, `linkedin_profile_create_post`, `gbp_create_local_post`), `publishAt` as ISO with offset, `timeZone` as IANA. Each extra post needs `additional: true`, or it replaces the plan still waiting for approval. It publishes **after the user approves in Otto** (`approveUrl`), or is scheduled at once when the workspace auto-approves (no `approveUrl`); call it scheduled only if the result says `scheduled: true`, then confirm with `otto_schedule_list` (upcoming).
-2. **Publish tools but no scheduling**: hand the approved posts to `post-queue`, which queues them and sets up scheduled tasks to publish on time.
+2. **Publish tools but no scheduling**: hand the approved posts to `post-queue`, which plans times; the user returns in chat to approve and publish each item when due.
 3. **Neither**: the calendar is the deliverable. The user posts each item by hand from it; give the file, caption and time per post.
 
 YouTube is read-only in Otto: always by hand.

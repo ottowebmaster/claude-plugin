@@ -1,14 +1,14 @@
 {
   "name": "otto-webmaster-campaigns",
   "displayName": "Otto Webmaster Campaigns",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Plan and retrospect campaigns, creator collabs, and tracked links with Otto Webmaster and your connected ads and site data.",
   "author": {
     "name": "Otto Webmaster"
   },
   "license": "MIT",
   "privacyPolicyUrl": "https://ottowebmaster.com/legal/privacy-policy",
-  "documentationUrl": "https://ottowebmaster.com/introduction/mcp/claude",
+  "documentationUrl": "https://ottowebmaster.com",
   "supportUrl": "https://ottowebmaster.com",
   "termsOfServiceUrl": "https://ottowebmaster.com/legal/terms",
   "keywords": [

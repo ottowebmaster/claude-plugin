@@ -9,7 +9,7 @@
     {
       "name": "otto-webmaster-social",
       "source": "./plugins/otto-webmaster-social",
-      "description": "Create and publish social content: captions, carousels, reels, LinkedIn, posting plans.",
+      "description": "Create and plan social content: captions, carousels, reels, LinkedIn, posting plans.",
       "category": "marketing"
     },
     {

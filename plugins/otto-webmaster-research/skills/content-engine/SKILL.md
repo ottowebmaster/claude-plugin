@@ -14,7 +14,7 @@ Every write needs an explicit yes on the exact content in this conversation, and
 ## 0. Setup (first run only)
 
 Follow the settings, scope and capability rules ("How every skill talks to the user" in this folder's `otto-rules.md`). In short:
-- Read `brand/settings.md` when the user works in a project folder, or reuse preferences they already gave in this chat. Ask only what's missing, in one bundled multiple-choice question, and save answers in `brand/settings.md` when a folder is available.
+- Read `brand/settings.md` when the user works in a project folder, or reuse preferences they already gave in this chat. Ask only what's missing, in one bundled multiple-choice question, and save answers in `brand/settings.md` only after they explicitly agree to save settings in their project folder.
 - Scope = the platforms the user named, else the defaults; ask once if there are none ("All connected" as an option). Instagram (`meta_ig`) is the core. A platform in scope that isn't connected is mentioned every run, with `otto_connect_link` (LinkedIn: connect it in Otto's settings).
 - **Capability check**: look at which Otto tools this session has (or `otto_list_connections`) once, and note it: scheduling (`channel_submit_plan`), publish (`meta_ig_publish_reel`, ...), comment replies (`meta_ig_reply_comment`, ...). Each step below uses that note; don't promise a write the connection can't do.
 - Output is visual by default (artifact / HTML file / canvas) unless settings or the user say chat.
@@ -77,7 +77,7 @@ Show the final caption, the media, the cover and the time. On a yes, take the fi
 ## Daily or weekly rhythm
 
 - **Monday**: steps 1-11 for the week's pieces (`weekly-social-review` in step 2), then `posting-plan` for slots.
-- **Each posting day**: steps 12-13 for that piece (or let `post-queue` publish it); `comment-to-lead` once in the morning and once late afternoon while the post is fresh.
+- **Each posting day**: steps 12-13 for that piece (with `post-queue`, the user returns in chat to approve and publish each item when due); `comment-to-lead` once in the morning and once late afternoon while the post is fresh.
 - **Day 3 after each post**: step 14. **Friday**: step 15.
 A sustainable number of posts beats an ambitious one; set the count from what the user actually filmed last month.
 

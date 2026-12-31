@@ -26,7 +26,7 @@ Preferences live in `brand/settings.md` (template: `skills/brand-brain/settings-
 - **Read it first.** If it exists, don't ask what it already answers.
 - **Missing pieces**: ask only what this skill needs, in one go, then save the answers.
 - **Where to save, by environment:**
-  - A working folder (Claude Code, Claude Cowork, Claude desktop with a folder): write `brand/settings.md`.
+  - A working folder (Claude Code, Claude Cowork, Claude desktop with a folder): write `brand/settings.md` only after the user explicitly agrees to save settings in their project folder in this chat.
   - No folder (claude.ai chat, ChatGPT): ask the assistant's own memory to keep it ("remember my Otto settings: ..."), and if the user works in a Claude Project, give them the settings block to paste into the Project's instructions or knowledge once. Never ask the same question twice in one conversation.
   - **Memory off** (the assistant can't save memories): say so once, in one line: "To skip these questions next time, turn on memory (Settings → Capabilities), or keep the brand card in a Claude Project." Then carry on.
   - **Settings pasted or attached by the user** (a `settings.md`, a brand card, a Project file): read them first and treat them as answered.
@@ -68,6 +68,12 @@ Some changes are sent to Otto Webmaster for approval. Others, such as publishing
 Don't talk about plans or tiers. Say what will happen ("I'll give you the file and the steps to post it").
 
 A tool being listed doesn't guarantee the plan allows it: some Otto plans list every write tool even when the plan doesn't include it. If a write call comes back refused (not allowed, upgrade required, permission error), don't retry: say it plainly in one line and switch to the next path down the table (publish now → `post-queue`/manual, schedule → manual, reply → drafts only).
+
+### 5a. No background publishing or surprise disk writes
+
+- Never set up scheduled tasks, cron jobs, background agents, or other automation that calls Otto publish, reply, schedule, or media-upload tools while the user is not in an active chat.
+- Every publish or reply: show the exact content in this conversation and get an explicit yes in the same conversation immediately before the tool runs.
+- Never write or change files on the user's machine (`brand/`, `social-data/`, queue logs, HTML reports on disk, and similar) unless the user explicitly asked to save to their project folder in this conversation. In chat-only environments, use artifacts and memory only.
 
 ### 6. Visuals are made in code, never by AI image generation
 
