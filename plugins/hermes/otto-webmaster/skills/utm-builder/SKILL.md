@@ -68,7 +68,7 @@ Append one row per link to `social-data/utm-log.csv` (create it with this header
 | Source shows as `(not set)` or `(direct)` | link copied without tags | rebuild from the log |
 | Sessions but 0 engaged | wrong or slow landing page | check the destination |
 
-Also look at untagged social rows (`facebook.com`, `m.facebook.com`, `ig`, `l.instagram.com`) in the same window: that's the share of social traffic still invisible at post level.
+Also look at untagged social rows (`facebook.com`, `m.facebook.com`, `ig`, `l.instagram.com`) in the same period: that's the share of social traffic still invisible at post level.
 
 ## 5. Output
 
@@ -82,7 +82,7 @@ Scheme: source=<platform> · medium=<type> · campaign=<value> · content=<forma
 
 ### Verification (<date>)
 | Campaign | Source / medium | Content | Sessions | Engaged | Key events | Status |
-Untagged social sessions in window: <n> (<x>% of social)
+Untagged social sessions in period: <n> (<x>% of social)
 Fixes: ...
 ```
 

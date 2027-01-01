@@ -17,21 +17,21 @@ Follow the settings and capability rules in `otto-rules.md` at the plugin root (
 
 Then:
 - If the workspace has more than one Instagram account (`meta_page_list`), ask which one.
-- Ask which reel: your own (caption, date or link) or someone else's. **Someone else's reel comes only from the user**: a file they supply, or a link plus the file or screenshots they took. This skill never downloads other people's videos.
+- Ask which reel: your own (caption, date or link) or someone else's. **Someone else's reel comes only from the user**: a file they supply, or a link plus the file or screenshots they took. This skill never fetches other people's videos.
 - **Pick the path for this environment:**
 
 | Environment | Frames | Words |
 |---|---|---|
-| Claude Code / Cowork (a local machine) | a local video tool the user already installed, if they have one; own reels from a file they saved or uploaded after Otto returns mediaUrl in an MCP call | local speech-to-text they already use, else the caption and on-screen text |
+| Claude Code / Cowork (a local machine) | a local video tool the user already has, if they have one; own reels from a file they saved or uploaded after Otto returns mediaUrl in an MCP call | local speech-to-text they already use, else the caption and on-screen text |
 | claude.ai chat | the user uploads the video; extract stills in the code-execution sandbox when that environment can read video | the user pastes the caption and script; or read on-screen text from the stills |
 | No local video tool | ask for 5-8 screenshots at 0, 0.5, 1, 2, 3 s and then every few seconds | the caption and script, pasted |
 
-This skill never bundles or installs video or speech-to-text tools for the user.
+This skill never bundles or adds video or speech-to-text tools for the user.
 
 ## 1. Get the video and the numbers
 
 **Your own reel (Otto)**
-1. `meta_ig_list_media` (rowLimit 60). Find the reel. Its mediaUrl is a downloadable video file (use it on a local machine). It can be null even for a reel that plays, and in claude.ai chat the sandbox may not reach it; in both cases ask the user to save the video from the app and upload it.
+1. `meta_ig_list_media` (rowLimit 60). Find the reel. Its mediaUrl is a direct video file link (use it on a local machine). It can be null even for a reel that plays, and in claude.ai chat the sandbox may not reach it; in both cases ask the user to save the video from the app and upload it.
 2. `meta_ig_media_insights([id], metrics: views, reach, likes, comments, shares, saved, ig_reels_avg_watch_time, reels_skip_rate)`. Watch time is **milliseconds**; skip rate is already a **percent**. Request `ig_reels_avg_watch_time` and `reels_skip_rate` only for `mediaType: VIDEO` ids (one image in the batch fails the whole call).
 3. Baseline ("your usual"): use the one shared definition (see `otto-rules.md`): the median of your reels at least 3 days old from the **previous 28 days**. Take it from the brand card, settings or last weekly review if they state it; otherwise compute it from this pull and say how many days it covers. Never from just the last week or two. If the reel belongs to a series or period that runs well above or below that usual, show that comparison too, as a second line.
 
@@ -41,7 +41,7 @@ This skill never bundles or installs video or speech-to-text tools for the user.
 
 Work in a disposable folder in the user's project, not inside this plugin.
 
-1. **Video file:** For your own reel, use the downloadable URL from Otto's mediaUrl only inside an Otto MCP tool call the user has already authorized, or ask the user to upload the file. For someone else's reel, use only a file the user supplied.
+1. **Video file:** For your own reel, use the direct URL from Otto's mediaUrl only inside an Otto MCP tool call the user has already authorized, or ask the user to upload the file. For someone else's reel, use only a file the user supplied.
 2. **Duration:** Read length in seconds from the local copy with whatever video metadata tool the environment provides.
 3. **Hook stills:** Capture stills at 0, 0.5, 1, 2, and 3 seconds (about 240 px wide).
 4. **Scan stills:** One still every 2.5 seconds for review (about 360 px wide).
@@ -118,5 +118,5 @@ Then delete the temporary working folder in the user's project and say so.
 
 - Repost, re-upload or reuse someone else's footage, audio, script or on-screen text.
 - Claim why a reel worked from one reel. Say "this suggests".
-- Keep video copies after the breakdown, or download from accounts the user doesn't own. Other people's videos come only as files or screenshots the user supplies.
+- Keep video copies after the breakdown, or pull video from accounts the user doesn't own. Other people's videos come only as files or screenshots the user supplies.
 - Invent numbers for someone else's reel.

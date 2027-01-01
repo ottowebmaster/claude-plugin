@@ -13,7 +13,7 @@ Your best hooks already exist; they're sitting in your own feed with numbers att
 
 Follow the settings, scope and capability rules ("How every skill talks to the user" in this folder's `otto-rules.md`). In short:
 - Read `brand/settings.md` (or your memory of the user's Otto settings) first: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and save the answers.
-- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the window gets one line, never an empty table.
+- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the period gets one line, never an empty table.
 
 Then:
 - Read `brand/voice.md` (words to use and avoid) and `brand/winners.md` if they exist.
@@ -27,7 +27,7 @@ Then:
 - **LinkedIn**: `linkedin_page_posts` has no per-post numbers. Its hooks (the text before "see more") are sorted into patterns but not ranked; say so.
 - **YouTube**: `youtube_channel_analytics` dimensions `["video"]`, metrics `["views","averageViewPercentage","shares"]`, sort `-views`, rowLimit 200; the title is the hook (titles from `youtube_top_videos` or `youtube_list_recent_videos`).
 
-Window: the last 90 days (or the 60 rows pulled), posts at least 3 days old. `ok: false` on a platform: say so and mine the rest.
+Period: the last 90 days (or the 60 rows pulled), posts at least 3 days old. `ok: false` on a platform: say so and mine the rest.
 
 ## 2. Extract the hook
 

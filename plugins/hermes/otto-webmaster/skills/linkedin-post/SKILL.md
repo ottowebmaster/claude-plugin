@@ -27,7 +27,7 @@ Skill-specific:
 **Company Page** (if connected)
 - `linkedin_page_posts` (organizationId, rowLimit 50): id, `commentary` (the post text), `createdAt` (epoch ms). No per-post metrics.
 - `linkedin_page_insights` (startDate, endDate, last 90 days): `kpis` (followers total, views, uniqueViews, likes, comments, shares, clicks) plus `daily` rows with impressionCount, uniqueImpressionsCount, likeCount, commentCount, shareCount, clickCount.
-- Since posts carry no numbers, attribute each daily row to the most recent post published 0-3 days before it. Sum impressions and engagements per post over those days. With two posts in the same 3-day window, mark both "shared window, can't separate". Label these numbers approximate: page impressions also include older posts.
+- Since posts carry no numbers, attribute each daily row to the most recent post published 0-3 days before it. Sum impressions and engagements per post over those days. With two posts in the same 3-day period, mark both "shared period, can't separate". Label these numbers approximate: page impressions also include older posts.
 
 **Personal profile** (if connected)
 - `linkedin_profile_list`: profiles and sign-in `status`. If `expiring_soon` or `expired`, tell the user to reconnect LinkedIn (personal profile) in Otto Settings before any publish.
@@ -53,7 +53,7 @@ One clear finding is enough ("Your three best page posts were firsthand stories 
 4. **Body.** Situation → what was decided and why → what happened (or "too early to know") → the takeaway the reader can use. Short paragraphs, one idea each. Include one limit or trade-off; it makes the rest believable.
 5. **Ending.** End on a question only when the author plans to reply to answers. Otherwise a plain next step from `brand/offer.md` (or none). One link at most; mention that some authors put it in the first comment.
 6. **Run `sound-human`** on the draft. Keep it under 3,000 characters (the API limit), ideally 900-1,500. Hashtags: 0-3, only if the author already uses them.
-7. **Image (optional).** A photo from the work (the user's own file) beats anything else. If they want a graphic instead (a stat, a short list, a quote from the post), build it in HTML/CSS/SVG at 1200x1200 or 1080x1350 in their brand colours and export a still image (headless browser in Claude Code / Cowork; artifact with a download in claude.ai). Never AI-generate an image.
+7. **Image (optional).** A photo from the work (the user's own file) beats anything else. If they want a graphic instead (a stat, a short list, a quote from the post), build it in HTML/CSS/SVG at 1200x1200 or 1080x1350 in their brand colours and export a still image (headless browser in Claude Code / Cowork; artifact with an export in claude.ai). Never AI-generate an image.
 
 ## 4. Output
 

@@ -38,7 +38,7 @@ Preferences live in `brand/settings.md` (template: `skills/brand-brain/settings-
 - **Nothing named**: use the default platforms from settings. With no default yet, ask once which connected platforms to include, with "All connected" as an option, and save the answer.
 - **In scope but not connected** (the user asked for it, or it's in their default platforms): say so **every run**, in one line with the `otto_connect_link` link (LinkedIn has none: say to connect it in Otto's settings), in the chat summary and in the dashboard `notes` ("YouTube isn't connected yet: connect it and this review will include it."). Each chat starts fresh, so "I mentioned it before" doesn't count.
 - **Not in scope and not connected**: mention it at most once, during setup (brand-brain), never in reports.
-- **Nothing to show**: a platform in scope with no posts in the window gets one line ("No Facebook posts this week"), never an empty table or a row of zeros. A platform out of scope isn't mentioned at all.
+- **Nothing to show**: a platform in scope with no posts in the period gets one line ("No Facebook posts this week"), never an empty table or a row of zeros. A platform out of scope isn't mentioned at all.
 
 ### 3. Asking questions
 
@@ -71,7 +71,7 @@ A tool being listed doesn't guarantee the plan allows it: some Otto plans list e
 
 ### 6. Visuals are made in code, never by AI image generation
 
-Covers, carousels, slides, charts and dashboards are built by Claude in code: HTML/CSS, SVG, Canvas, three.js for 3D or motion, then exported where the environment allows (a headless browser in Claude Code / Cowork; in claude.ai the artifact is the deliverable, plus a screenshot or download step). Photos and video frames come from the user's own files or their own posts. Never call media_generate or any image-generation tool, and never promise a generated photo.
+Covers, carousels, slides, charts and dashboards are built by Claude in code: HTML/CSS, SVG, Canvas, three.js for 3D or motion, then exported where the environment allows (a headless browser in Claude Code / Cowork; in claude.ai the artifact is the deliverable, plus a screenshot or export step). Photos and video frames come from the user's own files or their own posts. Never call media_generate or any image-generation tool, and never promise a generated photo.
 
 ### 7. Otto mark
 
@@ -99,21 +99,21 @@ Analytics history lives in `social-data/` (`posts.csv`, `account.csv`, `reports/
 
 - **Check connections every run**, even when settings or a brand card answer everything: `otto_list_connections` is cheap and is the only way to notice a platform in scope that isn't connected (mention it every run, in one line, with `otto_connect_link`).
 - **Tiny numbers.** When a platform's usual is under 50 views or reach (a quiet Facebook Page), a post also needs **100+** to be called a winner or "taking off"; 2x of 4 views is noise. Say the platform is too quiet to judge single posts.
-- **One "usual" for every skill.** "Your usual" always means the median reach (or views) of posts at least 3 days old from the **previous 28 days**, per platform. Daily, weekly and per-reel skills must agree; if a skill can't reach 28 days back, it says how many days its usual covers. A short window (the last 1-2 weeks) makes a slow stretch look normal and every post look like a winner.
+- **One "usual" for every skill.** "Your usual" always means the median reach (or views) of posts at least 3 days old from the **previous 28 days**, per platform. Daily, weekly and per-reel skills must agree; if a skill can't reach 28 days back, it says how many days its usual covers. A short period (the last 1-2 weeks) makes a slow stretch look normal and every post look like a winner.
 - **One workspace can hold several brands.** A workspace may have more than one Instagram/Facebook pair (`meta_page_list`). Ask which account, then keep it.
 - **Reel-only metrics on reels only.** `ig_reels_avg_watch_time` and `reels_skip_rate` fail the whole `meta_ig_media_insights` batch if any id in it is an IMAGE or CAROUSEL_ALBUM. Split by `mediaType` first.
-- **Big results get saved to a file.** `meta_ig_list_media` returns ~2,000 characters per row (signed media URLs): 25 rows fits in a normal tool result, 40+ usually doesn't. `gsc_search_analytics` overflows at a few hundred rows (more with two dimensions). When a result is too big, the client saves it to a file: read that file with code (parse the JSON, keep the fields you need) instead of asking again with a smaller limit and losing data. `meta_ig_list_media` has no paging cursor yet, so request the rows the window needs (about 1.2 x posts per day x days). `youtube_channel_analytics` with dimension `insightTrafficSourceDetail`: rowLimit 25 (API maximum).
-- **New accounts look like everything is rising.** If a comparison window has under 25% of the recent window's volume, report "too new to compare" instead of growth.
+- **Big results get saved to a file.** `meta_ig_list_media` returns ~2,000 characters per row (signed media URLs): 25 rows fits in a normal tool result, 40+ usually doesn't. `gsc_search_analytics` overflows at a few hundred rows (more with two dimensions). When a result is too big, the client saves it to a file: read that file with code (parse the JSON, keep the fields you need) instead of asking again with a smaller limit and losing data. `meta_ig_list_media` has no paging cursor yet, so request the rows the period needs (about 1.2 x posts per day x days). `youtube_channel_analytics` with dimension `insightTrafficSourceDetail`: rowLimit 25 (API maximum).
+- **New accounts look like everything is rising.** If a comparison period has under 25% of the recent period's volume, report "too new to compare" instead of growth.
 - **Too few comments to cluster.** Under ~10 meaningful comments, fall back to Search Console question queries.
 - GA4 Organic Social sources include `meta` (Facebook) and `ig` (Instagram) as well as the domains.
 - `profile.mediaCount` can be higher than what `meta_ig_list_media` returns (some items, e.g. Stories or removed posts, aren't listed). Count posts from the list, not the profile.
-- **Windows that don't match calendar weeks.** GA4 `isoYearIsoWeek` buckets are Monday-Sunday. For any other window, pull with dimension `date` and add up the days yourself.
+- **Periods that don't match calendar weeks.** GA4 `isoYearIsoWeek` buckets are Monday-Sunday. For any other period, pull with dimension `date` and add up the days yourself.
 - **GA4 times are in the property's timezone** (`metadata.timeZone` in the result). Convert to the user's timezone before comparing with post times.
-- **Windows that end in the future.** When part of a window (e.g. a 7-day tail) hasn't happened yet, report the days available, mark the rest "not yet available" and say when to re-run.
-- **End dates are exclusive on account insights.** For a window ending on day D, pass `endDate` = D + 1.
+- **Periods that end in the future.** When part of a period (e.g. a 7-day tail) hasn't happened yet, report the days available, mark the rest "not yet available" and say when to re-run.
+- **End dates are exclusive on account insights.** For a period ending on day D, pass `endDate` = D + 1.
 - **A median of zero kills the signal.** Small accounts often have a median of 0 shares or comments per post. Then "2x the median" is meaningless: drop that signal and say so.
 - **Reach floor.** Don't call a post a winner on a ratio alone when its reach is under half the account median (1 share on 200 reach is noise).
-- **Time confounds traits.** If a trait (format, series, caption style) only ran during one period, compare it against that period's medians, not the whole window: a cadence or algorithm change can look like a trait effect.
+- **Time confounds traits.** If a trait (format, series, caption style) only ran during one period, compare it against that period's medians, not the whole period: a cadence or algorithm change can look like a trait effect.
 - **Unknown reel length.** Without lengths, compare average watch seconds only between reels of similar length, and don't call a pacing failure.
 - **YouTube `averageViewPercentage` can exceed 100%** on Shorts that loop. Cap it at 100 when ranking and say why.
 - **GA4 weekly splits.** `ga4_traffic_sources` returns one total for the range. For week-by-week, use `ga4_run_report` with dimensions `["isoYearIsoWeek","sessionDefaultChannelGroup"]`. To see where social visitors land, `ga4_run_report` with `landingPage` filtered to `sessionDefaultChannelGroup == Organic Social` (`ga4_landing_pages` can't filter).
@@ -123,7 +123,7 @@ Analytics history lives in `social-data/` (`posts.csv`, `account.csv`, `reports/
 **Discovery**: `otto_list_connections` (providers: `meta_ig`, `meta_pages`, `linkedin_pages`, `linkedin_profile`, `youtube`, `ga4`, `gsc`, `gbp`, `meta` (ads), `google_ads`, `shopify`, `wordpress`, ...; each with selected ids). `meta_page_list` maps each Facebook Page to its `instagramBusinessAccountId`. `linkedin_page_list`, `youtube_list_channels`. `otto_list_workspaces` is not on every connection (rule 0 covers that). `otto_connect_link(source)` takes only `instagram`, `facebook_pages`, `meta_ads`, `google_analytics`, `search_console`, `youtube`, `business_profile`, `shopify` (not the provider names `gsc`, `ga4`, `gbp`); with no source it shows every option. LinkedIn has no source value: tell the user to connect it in Otto's settings.
 
 **Instagram**
-- `meta_ig_list_media(igAccountId, rowLimit)`: id, caption, mediaType (VIDEO / IMAGE / CAROUSEL_ALBUM), mediaUrl (a downloadable video file for your own reels; it can be null for reels that still play), permalink, timestamp, commentsCount. No views.
+- `meta_ig_list_media(igAccountId, rowLimit)`: id, caption, mediaType (VIDEO / IMAGE / CAROUSEL_ALBUM), mediaUrl (a direct video file link for your own reels; it can be null for reels that still play), permalink, timestamp, commentsCount. No views.
 - `meta_ig_media_insights(igAccountId, mediaIds[≤25], metrics[≤15])`: works: `views, reach, likes, comments, shares, saved, total_interactions, ig_reels_avg_watch_time, reels_skip_rate`. `ig_reels_avg_watch_time` is **milliseconds**. `reels_skip_rate` is already a **percent**. Never request `crossposted_views` / `facebook_views` (one non-crossposted reel fails the whole batch). No per-reel follows or profile visits.
 - `meta_ig_account_insights(igAccountId, startDate, endDate, metricType: "time_series", metrics: ["reach","follower_count"])`: daily reach; `follower_count` = daily NEW follows and only exists at 100+ followers. `profile.followersCount` = total, returned on every call. Daily `endTime` labels mark the start of the Pacific day. **Facebook is the opposite**: `meta_page_insights` daily `end_time` marks the end of the day, so the value labelled Nov 8 is Nov 7's. Today's value on either platform is incomplete: label it "so far" or leave it out.
 - `meta_ig_list_comments(igAccountId, mediaId, rowLimit)`. Some comments come back with `text: null`; skip them. List only posts with `commentsCount > 0`.

@@ -64,7 +64,7 @@ Then write **out of scope**: 3-5 things the account will stop posting about, wit
 Save to `brand/pillars.md` (create `brand/` if missing) and show it:
 
 ```
-# Content pillars (<date>, evidence window <dates>)
+# Content pillars (<date>, evidence period <dates>)
 Position: after ten posts, people should say "<one sentence>".
 Evidence used: GSC ✓/missing | GBP ✓/missing | IG ✓/missing | FB | LinkedIn | YouTube | comments | reviews
 

@@ -18,7 +18,7 @@ Before anything else (full rules: "How every skill talks to the user" in `otto-r
 - **Output**: visual by default (the dashboard below); chat if settings say `output: chat` or the user asks.
 - Read-only on every platform: never call a publish, schedule, delete, reply or hide tool. Organic posts only; ads only if asked.
 - **Accounts**: put each in-scope platform's handle and profile URL in `meta.accounts` (from `meta_page_list`, `linkedin_page_list`, `youtube_list_channels`; Instagram: `https://www.instagram.com/<username>/`), so the names in the header link to the profiles.
-- Window: the last 7 days **including today**, unless told otherwise, so the newest posts always show. Posts under 3 days old get an **early read** (status `young`, "Early read") and a final call next week; totals (views on the week's posts) include every post in the window; medians, KPI comparisons and calls use only posts old enough to judge. YouTube Analytics runs about 2 days behind: for the newest Shorts use the lifetime public counts from `youtube_list_recent_videos` and say so.
+- Period: the last 7 days **including today**, unless told otherwise, so the newest posts always show. Posts under 3 days old get an **early read** (status `young`, "Early read") and a final call next week; totals (views on the week's posts) include every post in the period; medians, KPI comparisons and calls use only posts old enough to judge. YouTube Analytics runs about 2 days behind: for the newest Shorts use the lifetime public counts from `youtube_list_recent_videos` and say so.
 - If a `social-data/` folder exists, read the earlier weeks from it. If not, create it (see step 6).
 
 ## 1. Pull
@@ -26,25 +26,25 @@ Before anything else (full rules: "How every skill talks to the user" in `otto-r
 **Instagram**
 - `meta_ig_list_media`: every post since the last review, plus the previous 4 weeks for the baseline. Set rowLimit to about 1.2 x posts per day x days; if the result is saved to a file, read it with code.
 - `meta_ig_media_insights`, batches of 25: `views, reach, likes, comments, shares, saved, total_interactions, ig_reels_avg_watch_time, reels_skip_rate`. Don't request `crossposted_views` or `facebook_views`: one reel that wasn't crossposted to Facebook fails the whole batch. Request `ig_reels_avg_watch_time` and `reels_skip_rate` only for `mediaType: VIDEO` ids (one image in the batch fails the whole call).
-- `meta_ig_account_insights`, `metricType: time_series`, metrics `reach` and `follower_count`, with `endDate` = the day after the window ends (the end date is exclusive). `follower_count` is **daily new follows**, and Meta returns it only once the account has 100+ followers. The total audience is `profile.followersCount`; record it every run and compute growth as the difference from last week.
+- `meta_ig_account_insights`, `metricType: time_series`, metrics `reach` and `follower_count`, with `endDate` = the day after the period ends (the end date is exclusive). `follower_count` is **daily new follows**, and Meta returns it only once the account has 100+ followers. The total audience is `profile.followersCount`; record it every run and compute growth as the difference from last week.
 
 **Facebook Page**: `meta_page_list` (it also maps each Page to its Instagram account), `meta_page_posts`, then `meta_page_post_insights` (batches of 25; `post_media_view` is Facebook's "views"), and `meta_page_insights` for the page trend. Page-level views can be lower than the sum of post views, so rank posts with post-level numbers.
 
 **LinkedIn Page**: `linkedin_page_posts` and `linkedin_page_insights`. `kpis.followers` is the current total, not the week's gain.
 
-**YouTube**: `youtube_top_videos` and `youtube_channel_analytics` (dimensions `["video"]`, metrics `views, averageViewPercentage, subscribersGained, shares`, sort `-views`, rowLimit 200) for the window; `youtube_traffic_sources` if views moved a lot.
+**YouTube**: `youtube_top_videos` and `youtube_channel_analytics` (dimensions `["video"]`, metrics `views, averageViewPercentage, subscribersGained, shares`, sort `-views`, rowLimit 200) for the period; `youtube_traffic_sources` if views moved a lot.
 
 **Search and site (if GA4 / Search Console are connected)**: social and search feed each other. Instagram reels, YouTube videos and Facebook posts can show up in Google results, and people who see a post often Google the business afterwards.
-- `ga4_run_report`, dimensions `["date","sessionDefaultChannelGroup"]`, metrics `sessions, engagedSessions`, the window and the 4 weeks before it, then add the days up into your window and the previous ones (ISO weeks only line up when the window runs Monday-Sunday): sessions from Organic Social, and whether Organic Search moved in weeks with a breakout post. (`ga4_traffic_sources` only gives one total for the range.)
+- `ga4_run_report`, dimensions `["date","sessionDefaultChannelGroup"]`, metrics `sessions, engagedSessions`, the period and the 4 weeks before it, then add the days up into your period and the previous ones (ISO weeks only line up when the period runs Monday-Sunday): sessions from Organic Social, and whether Organic Search moved in weeks with a breakout post. (`ga4_traffic_sources` only gives one total for the range.)
 - `ga4_run_report`, dimension `landingPage`, filtered to `sessionDefaultChannelGroup` = `Organic Social`: the pages social visitors land on, and whether they stay.
-- `gsc_search_analytics`, dimension `query`, this week vs the previous 4 weeks. Search Console runs 2-3 days behind: end its window 3 days ago, or mark the last days "not yet available", so they don't read as a drop. Look for brand-name searches (a lift after a strong week of posts is a real signal), and new questions people are typing that a post could answer. Hand those to `search-and-social`.
+- `gsc_search_analytics`, dimension `query`, this week vs the previous 4 weeks. Search Console runs 2-3 days behind: end its period 3 days ago, or mark the last days "not yet available", so they don't read as a drop. Look for brand-name searches (a lift after a strong week of posts is a real signal), and new questions people are typing that a post could answer. Hand those to `search-and-social`.
 Visits and searches show what happened, not why. Say "coincides with", not "caused by".
 
 ## 2. Compute
 
 For every post: reach (or views), engagement per 1,000 reach (likes, comments, shares, saves separately), and for reels: skip rate, average watch seconds (`ig_reels_avg_watch_time` is in **ms**), watch % (avg watch / length; `reels_skip_rate` is already a percent).
 
-**Totals first.** Per platform, add up views for the posts in the window and for the same number of days before it: these are the headline numbers (`hero` KPI, `vsLabel: "last week"`), because people want to see the big number. The per-post median goes underneath (`sub`).
+**Totals first.** Per platform, add up views for the posts in the period and for the same number of days before it: these are the headline numbers (`hero` KPI, `vsLabel: "last week"`), because people want to see the big number. The per-post median goes underneath (`sub`).
 
 Baseline for judging single posts = **median of the previous 4 weeks**, per platform. Each platform counts a "view" differently: report each in its own column, never one summed total.
 
@@ -63,7 +63,7 @@ Then decide, one variable at a time:
 
 ## 4. Show it: the dashboard
 
-Run `reel-diagnosis` logic on **every** reel in the window (not just the best and worst), so each post carries its own `diagnosis` (steps, verdict, evidence, one change). Then:
+Run `reel-diagnosis` logic on **every** reel in the period (not just the best and worst), so each post carries its own `diagnosis` (steps, verdict, evidence, one change). Then:
 
 - **Visual (default)**: build a visual report from the JSON in `dashboard-data.md`. Platforms in `meta.platforms` = the scope only. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT).
 - **Chat**: the `report-template.md` file next to this SKILL.md, as markdown. Also saved as `social-data/reports/<...>.md` when there's a folder.
@@ -77,7 +77,7 @@ Rules for either:
 
 ## 5. Save the numbers
 
-**No folder (claude.ai, ChatGPT):** give `posts.csv` and `account.csv` as downloads and say: "Attach these next week so the review has a full baseline." If the user attaches last week's CSVs, read them first and add the new rows.
+**No folder (claude.ai, ChatGPT):** give `posts.csv` and `account.csv` as export files and say: "Attach these next week so the review has a full baseline." If the user attaches last week's CSVs, read them first and add the new rows.
 
 With a folder, so next week has a baseline, upsert one row per post into `social-data/posts.csv`:
 

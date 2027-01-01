@@ -16,9 +16,9 @@ Read-only on every platform. It never replies, hides or deletes. For replying to
 Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
 - Read `brand/settings.md` (or your memory of the user's Otto settings) first: workspace, accounts, output mode, `Comment sources`. Ask only what's missing and save the answers. If the workspace has more than one Instagram or Facebook account (`meta_page_list`), ask which one.
 - **Sources (first run, or when `Comment sources` isn't set)**: check `otto_list_connections`, then ask one multiple-choice question listing only the sources this connection can read: Instagram (`meta_ig`), Facebook (`meta_pages`), LinkedIn (`linkedin_pages`), Google reviews (`gbp`), Reddit (only if `voc_search_reddit` is in the tool list), plus "All connected" first. Save the answer as `Comment sources`. If the user names sources in the request, use those for this run.
-- A source with nothing in the window gets one line ("No Facebook comments in this window"), never an empty table or a zero row. Out-of-scope sources aren't mentioned.
+- A source with nothing in the period gets one line ("No Facebook comments in this period"), never an empty table or a zero row. Out-of-scope sources aren't mentioned.
 
-Read `brand/audience.md` and `brand/offer.md` if present. Window: the last 90 days of posts, or the last 50 posts per platform, whichever is more. Ask whether to include DMs or sales-call notes the user can paste (Otto can't read DMs).
+Read `brand/audience.md` and `brand/offer.md` if present. Period: the last 90 days of posts, or the last 50 posts per platform, whichever is more. Ask whether to include DMs or sales-call notes the user can paste (Otto can't read DMs).
 
 ## 1. Pull (only the sources in `Comment sources`)
 

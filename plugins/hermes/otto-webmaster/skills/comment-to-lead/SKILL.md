@@ -95,7 +95,7 @@ TRIGGER: comments on <post or "all posts"> containing: <KEYWORD>, <near misses: 
 PUBLIC AUTO-REPLY (3-5 variants, rotated): "<Sending it to your messages now>"
 DM 1 (the one private reply, < 950 chars): <delivers the thing + one qualifying question>
   Buttons (optional): <"Salon" / "Clinic"> or none
-IF THEY REPLY -> DM 2: <reflect + one question>   (inside the 24 h window their reply opens)
+IF THEY REPLY -> DM 2: <reflect + one question>   (inside the 24 h period their reply opens)
 IF THEY FIT -> DM 3: <next step + booking link with UTM>
 IF NO REPLY: nothing. Don't message again unless they write first.
 STOP WORDS: stop, unsubscribe -> end the flow

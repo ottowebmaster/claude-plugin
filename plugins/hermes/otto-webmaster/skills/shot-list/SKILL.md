@@ -39,7 +39,7 @@ Framing words to use: wide (whole scene), medium (waist up or the full counter),
 
 | Situation | Tip |
 |---|---|
-| Talking to camera | Lens at eye level, phone 50 to 70cm away, window in front of you not behind. Use the back camera with a mirror or a friend if you can; it's sharper |
+| Talking to camera | Lens at eye level, phone 50 to 70cm away, daylight in front of you, not behind. Use the back camera with a mirror or a friend if you can; it's sharper |
 | Sound | Film 1m or closer to the speaker; a quiet room beats any filter. Record a 10s silence for clean-up |
 | Movement | Hold with two hands, elbows in; walk heel-to-toe. Slow pans only |
 | Screens | Record the screen with the phone's built-in recorder instead of filming the monitor |
