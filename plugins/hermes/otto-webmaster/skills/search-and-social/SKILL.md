@@ -13,12 +13,12 @@ People type their problems into Google and YouTube in plain words. Those words a
 
 Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
 - Read `brand/settings.md` (or your memory of the user's Otto settings) first: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and save the answers.
-- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the window gets one line, never an empty table.
+- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the period gets one line, never an empty table.
 
 Then:
 - `otto_list_connections`: this skill needs at least GSC or GA4. If neither is connected, `otto_connect_link` with source `search_console` and `google_analytics`, and stop.
 - Read `brand/offer.md` and `brand/audience.md`. Ask for the service area if the business is local.
-- Window: last 90 days for search (enough volume for small sites), ending 3 days ago (GSC lags).
+- Period: last 90 days for search (enough volume for small sites), ending 3 days ago (GSC lags).
 
 ## 1. Pull
 
@@ -93,7 +93,7 @@ From the GA4 pull:
 
 
 ```
-## Search and social: <business>, <window>
+## Search and social: <business>, <period>
 Sources used: <only the ones that returned data; one line for any in scope that didn't>
 
 ### Top search topics

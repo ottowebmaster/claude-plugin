@@ -1,7 +1,7 @@
 ---
 name: brand-brain
 description: >-
-  Build and keep a plain brand folder (settings, voice, audience, offer, facts, winners) that every Otto content skill reads, seeded from your real Instagram numbers, comments and website copy pulled through the Otto MCP, and updated when you wrap up a session. Works with a project folder (Claude Code, Cowork, desktop) or without one (claude.ai, ChatGPT) via downloadable files and a short brand card. Use when someone asks to set up their brand, learn their business, remember context, wrap up a session, or save what was learned, or before the first creation skill run.
+  Build and keep a plain brand folder (settings, voice, audience, offer, facts, winners) that every Otto content skill reads, seeded from your real Instagram numbers, comments and website copy pulled through the Otto MCP, and updated when you wrap up a session. Works with a project folder (Claude Code, Cowork, desktop) or without one (claude.ai, ChatGPT) via exportable files and a short brand card. Use when someone asks to set up their brand, learn their business, remember context, wrap up a session, or save what was learned, or before the first creation skill run.
 license: MIT
 ---
 
@@ -20,7 +20,7 @@ Reads Otto data only. Writes only the brand files (or memory, see below). Never 
 | Environment | What you produce |
 |---|---|
 | A working folder (Claude Code, Claude Cowork, Claude desktop with a folder) | Write `brand/*.md` directly |
-| No folder (claude.ai chat, ChatGPT) | 1) The brand files as downloadable files (artifact download or file output). 2) A compact **brand card** under ~2,500 characters for the owner to paste into a Claude Project's instructions or knowledge. 3) Offer the brand card again in later turns in the same chat (use only what the user shares in the chat) |
+| No folder (claude.ai chat, ChatGPT) | 1) The brand files as exportable files (artifact export or file output). 2) A compact **brand card** under ~2,500 characters for the owner to paste into a Claude Project's instructions or knowledge. 3) Offer the brand card again in later turns in the same chat (use only what the user shares in the chat) |
 
 The brand card holds, in this order: business in one line, workspace and accounts, default platforms, timezone, output mode, CTA setting, caption template (if any), voice (3 words, words used, words never used), best customer, the one action, allowed and forbidden claims (short), and the top 3 winning patterns. Count the characters; trim samples first if it runs long.
 
@@ -89,7 +89,7 @@ Show the owner a one-screen summary and ask them to correct anything before you 
 When the user wraps up (or asks):
 1. List what this session produced that's worth keeping: a new hook that tested well, a word the owner rejected, a corrected fact, a new offer, a reel that beat the baseline.
 2. Show the list and which file each line goes to. Wait for a yes.
-3. Append under `## Notes` in that file (no folder: give the updated file to download, a refreshed brand card if a card line changed, and ask memory to keep any settings change), each line dated: `- 2026-11-13: owner never says "solutions"; use "fixes".` Update the `Last updated` line.
+3. Append under `## Notes` in that file (no folder: give the updated file to save, a refreshed brand card if a card line changed, and ask memory to keep any settings change), each line dated: `- 2026-11-13: owner never says "solutions"; use "fixes".` Update the `Last updated` line.
 4. When a note changes a fact (a price, an offer), edit the fact itself too and leave the old value struck through with the date.
 
 Never delete lines the owner wrote. Never record private customer names, phone numbers or emails.
@@ -103,7 +103,7 @@ Every creation skill (`viral-reel-planner`, `hook-writer`, `reel-script`, `capti
 Default is visual: a one-page summary as an artifact (claude.ai / desktop), a user-saved HTML report in Claude Code / Cowork when file writes are allowed or a canvas (ChatGPT), unless settings or the user say chat. The summary covers:
 
 ```
-Brand brain saved in brand/ (6 files)   | no folder: 6 files to download + brand card (2,310 chars)
+Brand brain saved in brand/ (6 files)   | no folder: 6 files to save + brand card (2,310 chars)
 Pulled: 48 reels, 212 comments (31 with text), homepage + /pricing, 12 YouTube videos
 Winners ranked by: saves per 1,000 reach (shares were 0 on every reel)
 Gaps: no reviews connected; offer prices not on the site, please confirm

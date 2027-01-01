@@ -15,7 +15,7 @@ Read-only. This skill never posts, comments, follows or messages anyone.
 
 Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
 - Read `brand/settings.md` (or your memory of the user's Otto settings) first: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and save the answers.
-- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the window gets one line, never an empty table.
+- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the period gets one line, never an empty table.
 
 Then:
 - If the workspace has more than one Instagram or Facebook account (`meta_page_list`), ask which one.
@@ -33,7 +33,7 @@ Check the tool list first and use the first source that works for each rival; sa
    - A YouTube public-stats tool for other channels, if one is present (Otto's YouTube tools read only your own channel).
    - Ad library, if enabled: `ad_library_find_advertisers(query: <rival name or category>, country)` to find each rival's advertiser Page, then `ad_library_list_ads(pageId, country, limit 30)` for copy, CTA, format, start dates and platforms. If it returns `ok: false` (e.g. `ad_library_disabled`), say ad research is off right now, give the returned `libraryUrl` if any, and ask for pasted ad text or screenshots of 5-10 active ads. Ad longevity and volume are **not** performance: an ad running 90 days is a hint it pays, never proof.
    - `voc_fetch_url` on each rival's homepage, pricing page and one service or product page (`maxChars` 6000; pass `query` such as "pricing", "reviews", "guarantee" on long pages). A JavaScript-only page can come back nearly empty: say so and ask for a screenshot.
-2. **What the user supplies**: links, screenshots of each rival's **last 12-20 posts with the visible numbers**, or videos they downloaded themselves. Break down supplied videos with `reel-breakdown`. If they share fewer than 8 posts per rival, say the read is thin.
+2. **What the user supplies**: links, screenshots of each rival's **last 12-20 posts with the visible numbers**, or videos they saved themselves. Break down supplied videos with `reel-breakdown`. If they share fewer than 8 posts per rival, say the read is thin.
 3. **Last resort, clearly labelled**: the user browses the rivals themselves, in their own browser, ideally logged in with a separate account, and you analyse what they paste or screenshot. Say plainly: logging in to Instagram with automation can get an account restricted, so this skill never logs in for them and never drives a login.
 
 **Your own numbers (for the comparison)**

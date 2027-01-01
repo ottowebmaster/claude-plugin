@@ -28,7 +28,7 @@ Skill-specific:
 
 **Source of the video**
 - The user's file (upload or a path in the folder), or
-- For their own published reels: `meta_ig_list_media` (rowLimit 60 or less) returns `mediaUrl`, a downloadable video file. It can be null for some reels; then ask for the file. In claude.ai, frames from that link may not export from an artifact (the video sits on Instagram's servers and the link expires): ask for an upload of the video or a screenshot of the frame.
+- For their own published reels: `meta_ig_list_media` (rowLimit 60 or less) returns `mediaUrl`, a direct video file link. It can be null for some reels; then ask for the file. In claude.ai, frames from that link may not export from an artifact (the video sits on Instagram's servers and the link expires): ask for an upload of the video or a screenshot of the frame.
 
 **Pick candidate frames**
 - Usually in the first 3 seconds, where the hook sits. Also check the payoff moment.
@@ -36,7 +36,7 @@ Skill-specific:
 - Good frame: subject large and sharp, face visible or the product clear, not mid-blink or motion-blurred.
 
 **Critical: the frame must be clean.** Use a frame of the actual footage with no burned-in captions, title text or on-screen graphics. Text baked into the frame will clash with the cover text and can't be removed cleanly.
-- Video made in code or in a project folder: first look in the project's output folder for a caption-free render or a saved cover still; many pipelines keep one. Otherwise re-render that exact frame from the project (HyperFrames, Remotion, HTML, three.js, and similar) with the caption and title layers turned off.
+- Video made in code or in a project folder: first look in the project's output folder for a caption-free render or a saved cover still; many workflows keep one. Otherwise re-render that exact frame from the project (HyperFrames, Remotion, HTML, three.js, and similar) with the caption and title layers turned off.
 - Otherwise: pick a frame where no text is on screen.
 - No clean frame exists: ask the user for a clean frame or the raw footage. Don't paint over burned-in text.
 
@@ -58,8 +58,8 @@ Check against the grid: if `meta_ig_list_media` shows recent reels and the user 
 | Environment | How |
 |---|---|
 | Claude Code / Cowork | Headless browser (Playwright or similar): screenshot the 1080x1920 element to a raster file. Also export 4:5 and 1:1 preview crops |
-| claude.ai / Claude desktop without a folder | An artifact showing each option at full size plus the crop previews, with a download control per option |
-| ChatGPT | Canvas with the HTML; the user screenshots or downloads |
+| claude.ai / Claude desktop without a folder | An artifact showing each option at full size plus the crop previews, with a export control per option |
+| ChatGPT | Canvas with the HTML; the user screenshots or exports |
 
 Show all options side by side with the 4:5 and 1:1 crops outlined.
 

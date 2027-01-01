@@ -13,7 +13,7 @@ Posting time usually matters less than what you post and how often. This skill c
 
 Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
 - Read `brand/settings.md` (or your memory of the user's Otto settings) first: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and save the answers.
-- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the window gets one line, never an empty table.
+- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the period gets one line, never an empty table.
 
 Then:
 - **Timezone**: from settings; if missing, ask the person's timezone (or their audience's, if most customers live elsewhere) and save it. GA4 returns its property timezone in `metadata.timeZone`; use it if the person doesn't know.
@@ -61,7 +61,7 @@ Also check two things that often matter more than the hour: **gaps** (did reach 
 
 ```
 ## Best time to post: <business>, <timezone>
-Posts analysed (platforms in scope only): IG <n> | FB <n> | ...   Window: <dates>
+Posts analysed (platforms in scope only): IG <n> | FB <n> | ...   Period: <dates>
 
 ### When you've posted, and how it did
 | Platform | Day part | n | Median vs neighbours | % above 1.0 | Read |

@@ -91,7 +91,7 @@ Build slides in code (HTML/CSS in an artifact): one page or exportable layout th
 
 Adapt each preset to the brand colours and fonts. Same template on every slide, slide number on each slide after the cover, swipe cue on slide 1, text large enough to read on a phone without zooming (headline 64 px or more at 1080 wide). Photos only when the user supplied them (`photo` field: a scrim keeps text readable).
 
-**Render for export**: in Claude Code / Cowork, open the layout with an export flag in a headless browser and screenshot each slide panel at 1080x1350. In claude.ai, show the filled layout as an artifact with a download step per slide. In ChatGPT, use a canvas with the HTML. Name exports with a sequential slide prefix the user can recognize.
+**Render for export**: in Claude Code / Cowork, open the layout with an export flag in a headless browser and screenshot each slide panel at 1080x1350. In claude.ai, show the filled layout as an artifact with a export step per slide. In ChatGPT, use a canvas with the HTML. Name exports with a sequential slide prefix the user can recognize.
 
 ## 6. Publish or schedule (approval, capability check)
 

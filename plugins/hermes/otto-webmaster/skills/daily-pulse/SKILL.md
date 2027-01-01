@@ -28,7 +28,7 @@ Before anything else (full rules: "How every skill talks to the user" in this fo
 
 ## 2. Baseline
 
-**Same "usual" as the weekly review**, so the two never disagree. Per platform, the median reach (or views) of posts at least 3 days old from the **previous 28 days**, in this order: (1) the last weekly review's usual if the user attached its CSVs, the brand card states it, or `social-data/` has it; (2) otherwise from this pull. If the pull reaches back less than 28 days, say how many days the usual covers. Never compute it from only the last week or two: a short window makes a slow stretch look normal and every post look like it's taking off. Call it **B**. If a median is 0 (common for shares on small accounts), drop that signal and say so.
+**Same "usual" as the weekly review**, so the two never disagree. Per platform, the median reach (or views) of posts at least 3 days old from the **previous 28 days**, in this order: (1) the last weekly review's usual if the user attached its CSVs, the brand card states it, or `social-data/` has it; (2) otherwise from this pull. If the pull reaches back less than 28 days, say how many days the usual covers. Never compute it from only the last week or two: a short period makes a slow stretch look normal and every post look like it's taking off. Call it **B**. If a median is 0 (common for shares on small accounts), drop that signal and say so.
 
 ## 3. Judge
 
@@ -59,7 +59,7 @@ Check only yesterday's posts and the ones that turned 3 days old today (older po
 
 ## 5. Show it
 
-- **Visual (default)**: build a visual report from the JSON in `dashboard-data.md`: `meta.title` "Daily pulse", one-day window, KPIs for the rolling 7 days, `posts` = yesterday's posts plus the ones that turned 3 days old today, `notes` = flags and "For today" (one remix, one topic to rest) with `notesTitle` "Flags and today". Use `status_label` "Taking off" / "On track" / "Stalled" / "Early read". No `plan`, `groups` or `decisions`. Artifact in claude.ai / Claude desktop; save an optional dated report file under social-data/reports and open it in the browser in Claude Code / Cowork; canvas in ChatGPT.
+- **Visual (default)**: build a visual report from the JSON in `dashboard-data.md`: `meta.title` "Daily pulse", one-day period, KPIs for the rolling 7 days, `posts` = yesterday's posts plus the ones that turned 3 days old today, `notes` = flags and "For today" (one remix, one topic to rest) with `notesTitle` "Flags and today". Use `status_label` "Taking off" / "On track" / "Stalled" / "Early read". No `plan`, `groups` or `decisions`. Artifact in claude.ai / Claude desktop; save an optional dated report file under social-data/reports and open it in the browser in Claude Code / Cowork; canvas in ChatGPT.
 - **Chat**: under 25 lines.
 
 ```markdown
@@ -71,4 +71,4 @@ Followers: <n> (<+/-> since last check). Last 7 days: <k> of <m> posts took off;
 For today: remix <post, angle to change>. Rest <topic>. Flags: <flag with link, or "None">.
 ```
 
-Name every post with its permalink. **No folder (claude.ai, ChatGPT):** offer the day's rows as a `posts.csv` download and say "attach this to the weekly review". With a folder, append the day's numbers to `social-data/posts.csv` and `social-data/account.csv` (same columns as `weekly-social-review`), so the baseline keeps growing.
+Name every post with its permalink. **No folder (claude.ai, ChatGPT):** offer the day's rows as a `posts.csv` export and say "attach this to the weekly review". With a folder, append the day's numbers to `social-data/posts.csv` and `social-data/account.csv` (same columns as `weekly-social-review`), so the baseline keeps growing.

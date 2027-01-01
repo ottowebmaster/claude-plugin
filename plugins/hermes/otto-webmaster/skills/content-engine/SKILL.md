@@ -1,7 +1,7 @@
 ---
 name: content-engine
 description: >-
-  One command that runs the whole content pipeline in order, from your real Otto data to a planned and approved reel that gets posted (through Otto scheduling, a posting queue or by hand, depending on your connection), with a comment-to-lead loop and a measurement date, by calling the other skills in this pack. Stops for your approval at each decision. Use when asked to "run the content engine", "do the whole thing", "make me a reel from start to finish", "set up my content system", or "plan and make this week's reel".
+  One command that runs the whole content workflow in order, from your real Otto data to a planned and approved reel that gets posted (through Otto scheduling, a posting queue or by hand, depending on your connection), with a comment-to-lead loop and a measurement date, by calling the other skills in this pack. Stops for your approval at each decision. Use when asked to "run the content engine", "do the whole thing", "make me a reel from start to finish", "set up my content system", or "plan and make this week's reel".
 license: MIT
 ---
 
@@ -21,7 +21,7 @@ Follow the settings, scope and capability rules ("How every skill talks to the u
 
 Skill questions: how many pieces this run (default 1 reel), the comment keyword if they use one, and the deadline.
 
-## The pipeline
+## End-to-end flow
 
 | # | Step | Skill | What it hands on | Stop? |
 |---|---|---|---|---|

@@ -15,13 +15,13 @@ Read-only.
 
 Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
 - Read `brand/settings.md` (or your memory of the user's Otto settings) first: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and save the answers.
-- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the window gets one line, never an empty table.
+- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the period gets one line, never an empty table.
 
 Then:
 - If the workspace has more than one Instagram or Facebook account (`meta_page_list`), ask which one.
 - Read `brand/audience.md` (especially anything `comment-insights` wrote) and `brand/offer.md`.
 - Ask the user two things the data can't tell: who buys today (from their side: bookings, invoices, intake forms) and whether the person who **buys** differs from the person who **watches** (a parent booking for a teen, an office manager booking for a team).
-- Window: last 90 days.
+- Period: last 90 days.
 
 ## 1. Pull
 

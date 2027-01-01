@@ -45,7 +45,7 @@ Fallback: any `ok: false` is named in the brief under "Missing data" and the bri
 ## 2. Decide
 
 1. **One outcome, one number, one source.** "Bookings counted as GA4 key event X." If it can't be measured, change the goal or set up tracking first (`utm-builder`).
-2. **Work back from the target.** Using the baselines: conversions needed ÷ landing page conversion rate = sessions needed. Split sessions between organic (what your channels usually send per week × campaign weeks) and paid (the rest). Paid sessions × your cost per landing page view or CPC = paid budget implied. If the implied budget is above the user's range, say so plainly and offer a smaller target or a longer window.
+2. **Work back from the target.** Using the baselines: conversions needed ÷ landing page conversion rate = sessions needed. Split sessions between organic (what your channels usually send per week × campaign weeks) and paid (the rest). Paid sessions × your cost per landing page view or CPC = paid budget implied. If the implied budget is above the user's range, say so plainly and offer a smaller target or a longer period.
 3. **Message.** Audience situation (in their words, from `brand/audience.md` or `comment-insights`) → the promise → the proof you're allowed to use (`brand/facts.md`, `social-proof-finder`) → the one action. Write 3 message angles; each becomes a creative test.
 4. **Channel roles.** Give each connected channel a job, not a copy of the same post:
 
@@ -82,7 +82,7 @@ REVIEW DATES: day 3 (delivery), day 7 (first read), end (campaign-retro)
 MISSING DATA / OPEN QUESTIONS: <owner for each>
 ```
 
-In a working folder, save it as `campaigns/<yyyy-mm>-<name>.md`; without one, give it as a download. After the campaign, run `campaign-retro` against this file.
+In a working folder, save it as `campaigns/<yyyy-mm>-<name>.md`; without one, give it as an export file. After the campaign, run `campaign-retro` against this file.
 
 ## 4. Optional: set up the paid plan
 

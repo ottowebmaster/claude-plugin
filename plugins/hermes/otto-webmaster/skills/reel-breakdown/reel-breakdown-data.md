@@ -49,7 +49,7 @@ Build the breakdown page yourself from the JSON schema below (HTML artifact on c
   "change": "One change to try next, changing one thing only.",
   "borrow": ["what's worth copying (other people's reels: structure, never their words)"],
   "leave": ["what not to copy"],
-  "notes": ["caveats: no audio transcript, baseline window, etc."]
+  "notes": ["caveats: no audio transcript, baseline period, etc."]
 }
 ```
 
