@@ -7,21 +7,20 @@ license: MIT
 
 # Post queue
 
-Some Otto connections can publish now but can't schedule for later through Otto. This skill **plans** approved posts with dates and times; it does **not** run anything in the background. Nothing goes to a platform until you are in an active conversation, you see the exact post again, and you say yes to that item. Prefer `channel_submit_plan` when your connection includes it (`posting-plan` step 5).
+Some Otto connections can publish now but can't schedule for later through Otto. This skill **plans** approved posts with dates and times; the plugin does **not** publish these posts by itself outside the conversation. Nothing goes to a platform until you are in an active conversation, you see the exact post again, and you say yes to that item. Prefer `channel_submit_plan` when your connection includes it (`posting-plan` step 5).
 
-## 0. Setup
-
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or the assistant's memory) for workspace, accounts and timezone. Ask only what's missing, in one bundled multiple-choice question, and save the answers only where the user already asked to keep settings (never write queue or log files to disk unless they explicitly ask to save a queue file in this chat).
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing preferences for workspace, accounts and timezone. Ask only what's missing, in one bundled multiple-choice question, and keep the answers according to the shared rules.
 - Only queue for platforms the user named, or the defaults in settings.
 - **Capability check first.** If this session has `channel_submit_plan` (scheduling with `publishAt`), schedule through Otto instead (`posting-plan` step 5). This skill is for connections with publish tools (`meta_ig_publish_reel`, `meta_page_publish_video`, ...) where `channel_submit_plan` is missing or comes back refused. With neither, give the user the files, captions and times to post by hand.
-- Output is visual by default (artifact / HTML file / canvas) unless settings or the user say chat.
+- Output is visual by default (artifact / markdown in the conversation / canvas) unless settings or the user say chat.
 
 Skill questions: posting times (e.g. 9:00, 12:00, 16:00) and the daily cap (default 3 posts a day per account).
 
 ## 1. Build the queue (in the conversation)
 
-Show the queue as the deliverable: one card per post with platform, account, time with timezone, full caption, and previews of video/cover/images. Optionally mirror the same structure as a downloadable artifact; **do not** create `social-data/queue/queue.json`, scheduled tasks, or other files on the user's machine unless they explicitly ask to save a queue file to their project folder.
+Show the queue as the deliverable: one card per post with platform, account, time with timezone, full caption, and previews of video/cover/images. The same structure may also appear as an artifact in the conversation.
 
 Each planned item needs:
 - Platform and account (ids from settings)
@@ -57,8 +56,8 @@ The queue as a visual: one card per item (preview, platform, time, caption, stat
 
 ## Never
 
-- Set up scheduled tasks, cron jobs, background agents, or any automation that calls publish tools while the user is away.
-- Write queue or log files to disk unless the user explicitly asked to save them in this conversation.
+- Publish these planned posts outside an active conversation or without the user's approval of each post.
+- Create, change or delete files on the user's machine.
 - Publish without showing the exact post in this chat and getting yes for that item in this same conversation.
 - Retry a failed post in a loop, or post over the daily cap.
 - Use browser automation or any route other than Otto's publish tools.

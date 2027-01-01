@@ -1,21 +1,20 @@
 ---
 name: utm-builder
 description: >-
-  Build tracked links for your posts and campaigns with one lowercase naming scheme, one link per platform and post, a running log file, and a check in GA4 through Otto that campaign source and name tags arrive. Use when asked to make UTM links, tag links, track which post sent traffic, set up campaign tracking, or verify UTMs.
+  Build tracked links for your posts and campaigns with one lowercase naming scheme, one link per platform and post, a record of the links presented in the conversation, and a check in GA4 through Otto that campaign source and name tags arrive. Use when asked to make UTM links, tag links, track which post sent traffic, set up campaign tracking, or verify UTMs.
 license: MIT
 ---
 
 # UTM builder
 
-Without tags, GA4 sees "facebook.com sent some visits" and nothing more. With tags it sees which campaign and which post. This skill sets a naming scheme once, builds the links, logs them, and later checks in GA4 that they arrived as written. It only creates text (links and a log file); it never posts or edits anything.
+Without tags, GA4 sees "facebook.com sent some visits" and nothing more. With tags it sees which campaign and which post. This skill sets a naming scheme once, builds the links, records them in the conversation, and later checks in GA4 that they arrived as written. It creates links and a text record in the conversation.
 
-## 0. Setup
-
-Follow the settings and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short: read `brand/settings.md` (or your memory of the user's Otto settings) first for workspace, accounts and output mode; ask only what's missing, as one multiple-choice question, and save the answers.
+## 0. Initial context
+Follow the shared Otto Webmaster rules ("How every skill talks to the user"). In short: use existing brand preferences from the conversation or the assistant's memory for workspace, accounts and output mode; ask only what's missing, as one multiple-choice question, and use the answers for this conversation.
 
 Then:
 - `otto_list_connections` to confirm GA4 is connected (needed for step 4; without it, build links and skip verification).
-- Read `brand/offer.md` for the approved destination URLs. Read `social-data/utm-log.csv` if it exists and reuse its values; never invent a second name for something already logged.
+- Use offer details for the approved destination URLs. Use any earlier record of tracked links that the user shares and reuse its values; never invent a second name for something already logged.
 - Ask: the campaign (what and when), destination page(s), and the posts or placements that will carry links.
 - Check existing names first: `ga4_run_report` dimensions `["sessionSource","sessionMedium","sessionCampaignName"]`, metric `sessions`, last 90 days. Keep whatever convention is already in use if it's consistent.
 
@@ -46,9 +45,9 @@ Where links can go:
 - Facebook, LinkedIn: in the post. YouTube long-form: description and pinned comment. Shorts: links in the description and comments aren't clickable; link to a related video or use the channel link instead. GBP posts: the button URL.
 - If a link shortener is used, the full tagged URL goes into the shortener; log both.
 
-## 3. Log
+## 3. Record
 
-Append one row per link to `social-data/utm-log.csv` (create it with this header if missing):
+Present one row per link in the conversation:
 
 `created,campaign,source,medium,content,destination,full_url,placement,post_permalink,status`
 
@@ -68,11 +67,11 @@ Append one row per link to `social-data/utm-log.csv` (create it with this header
 | Source shows as `(not set)` or `(direct)` | link copied without tags | rebuild from the log |
 | Sessions but 0 engaged | wrong or slow landing page | check the destination |
 
-Also look at untagged social rows (`facebook.com`, `m.facebook.com`, `ig`, `l.instagram.com`) in the same window: that's the share of social traffic still invisible at post level.
+Also look at untagged social rows (`facebook.com`, `m.facebook.com`, `ig`, `l.instagram.com`) in the same period: that's the share of social traffic still invisible at post level.
 
 ## 5. Output
 
-Default is visual: an artifact (claude.ai / Claude desktop), a user-saved HTML report in Claude Code / Cowork when file writes are allowed, or a canvas (ChatGPT), with each link in a copyable field. Also print the full links as plain text in chat so they can be copied without opening anything. If settings say `output: chat` or the user asks for chat, give the markdown below in chat only.
+Default is visual: an artifact (claude.ai / Claude desktop), an artifact in Claude Code / Cowork, or a canvas (ChatGPT), with each link in a copyable field. Also print the full links as plain text in chat so they can be copied without opening anything. If settings say `output: chat` or the user asks for chat, give the markdown below in chat only.
 
 ```
 ## UTM links: <campaign>
@@ -82,7 +81,7 @@ Scheme: source=<platform> · medium=<type> · campaign=<value> · content=<forma
 
 ### Verification (<date>)
 | Campaign | Source / medium | Content | Sessions | Engaged | Key events | Status |
-Untagged social sessions in window: <n> (<x>% of social)
+Untagged social sessions in period: <n> (<x>% of social)
 Fixes: ...
 ```
 

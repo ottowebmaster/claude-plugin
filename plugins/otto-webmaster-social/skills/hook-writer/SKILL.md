@@ -1,7 +1,7 @@
 ---
 name: hook-writer
 description: >-
-  Write 10 short-video hooks (spoken line, first frame and on-screen text for each) across different patterns, ranked against the hooks that actually worked on your account, pulled through the Otto MCP or read from brand/winners.md. Use when someone says "write me a hook", "how should this reel start", "first 3 seconds", "opening line for this video", "scroll stopper", or "my hook is weak".
+  Write 10 short-video hooks (spoken line, first frame and on-screen text for each) across different patterns, ranked against the hooks that actually worked on your account, pulled through the Otto MCP or read from winning examples. Use when someone says "write me a hook", "how should this reel start", "first 3 seconds", "opening line for this video", "scroll stopper", or "my hook is weak".
 license: MIT
 ---
 
@@ -9,21 +9,21 @@ license: MIT
 
 A hook is three things that land together in the first 1 to 2 seconds: what's on screen, what's said, and what's written. This skill writes 10 across at least 7 patterns, then ranks them by how close they come to what already stopped the scroll on your account.
 
-Read-only. It writes text; it doesn't post anything.
+This skill presents its results in the conversation. It writes text; it doesn't post anything.
 
-## 1. Setup
-Follow the settings, scope and capability rules ("How every skill talks to the user" in this folder's `otto-rules.md`). In short: read `brand/settings.md` (or memory) for workspace, Instagram account and output mode; ask only what's missing in one multiple-choice message and save it. Output is visual by default (artifact / HTML file / canvas) unless settings say chat.
+## 1. Initial context
+Follow the settings, scope and capability rules ("How every skill talks to the user" in the shared Otto Webmaster rules). In short: use existing brand preferences (or memory) for workspace, Instagram account and output mode; ask only what's missing in one multiple-choice message and use the answers for this conversation. Output is visual by default (artifact / markdown in the conversation / canvas) unless settings say chat.
 
-- Read `brand/voice.md`, `brand/audience.md` and `brand/winners.md`. Missing? Ask what the reel is about, who it's for, and the one reaction you want (stop, share, save, comment). Suggest `brand-brain`.
+- Use brand voice, audience notes and winning examples. Missing? Ask what the reel is about, who it's for, and the one reaction you want (stop, share, save, comment). Suggest `brand-brain`.
 - Ask for the topic and the payoff (what the viewer gets by the end). If you don't know the payoff, the hook can't be honest; ask.
 - If the reel already exists, ask what the first frame shows. A hook has to match footage you have or can film.
 
 ## 2. Pull your winning hooks
-Use `brand/winners.md` if it's under 2 weeks old. Otherwise:
+Use winning examples if it's under 2 weeks old. Otherwise:
 - `meta_ig_list_media` (rowLimit 60), then `meta_ig_media_insights` (batches of 25): `reach, shares, saved, comments, ig_reels_avg_watch_time, reels_skip_rate`. Reels at least 3 days old from the previous 28 days (your usual). Request `ig_reels_avg_watch_time` and `reels_skip_rate` only for `mediaType: VIDEO` ids (one image in the batch fails the whole call).
 - Take the first line of each caption as a stand-in for the on-screen hook, and ask the owner to correct it where the reel said something else.
 - Best 5 and worst 5 by skip rate (lower is better), with shares and saves per 1,000 reach alongside.
-- If `hook-patterns` has run, use its pattern table instead.
+- If `hook-patterns` has been used, use its pattern table instead.
 
 `reels_skip_rate` is already a percent. Not connected or `ok: false`: say so and rank on principles only.
 
@@ -34,11 +34,11 @@ Use `brand/winners.md` if it's under 2 weeks old. Otherwise:
 | Pattern | Shape |
 |---|---|
 | Caught mid-problem | the viewer's situation, already going wrong on screen |
-| The odd number | a specific, surprising figure from `brand/facts.md` |
+| The odd number | a specific, surprising figure from brand facts |
 | For the person who | "for anyone who <specific situation>" (built for shares) |
 | Wrong way first | someone doing the common mistake, then the stop |
 | The result, then how | the finished outcome in frame 1, method withheld |
-| A question they'd answer yes to | names the pain in their words from `brand/audience.md` |
+| A question they'd answer yes to | names the pain in their words from audience notes |
 | Overheard | a line a customer actually says, quoted |
 | Before / after split | both halves visible at once |
 | The countdown | "3 things", with the list visible and number 3 promised as the best |
@@ -64,7 +64,7 @@ Rank by total; break ties on check 6. For the top 3, give a one-line reason that
 
 ## 5. Output
 
-Default is visual (artifact / HTML file / canvas); chat if settings or the user say so.
+Default is visual (artifact / markdown in the conversation / canvas); chat if settings or the user say so.
 
 ```
 HOOKS for: <topic> | goal: <reaction> | payoff: <what they get>
@@ -88,5 +88,5 @@ Hand off to `reel-script` with the chosen hook, or to `hook-test` to compare two
 
 ## Never
 - Write a hook that promises something the reel doesn't show.
-- Use a number that isn't in the pull, `brand/facts.md`, or the owner's message.
+- Use a number that isn't in the pull, brand facts, or the owner's message.
 - Lift another creator's hook word for word.

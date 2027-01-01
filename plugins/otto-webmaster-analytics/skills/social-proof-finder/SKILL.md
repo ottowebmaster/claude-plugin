@@ -7,27 +7,26 @@ license: MIT
 
 # Social proof finder
 
-Most small businesses have more proof than they use: a glowing review from last spring, a comment that says "this fixed my back", a thank-you email. This skill finds it, ties each piece to one specific claim, and tracks whether you're allowed to use it. The result is `brand/proof.md`, a bank other skills draw from.
+Most small businesses have more proof than they use: a glowing review from last spring, a comment that says "this fixed my back", a thank-you email. This skill finds it, ties each piece to one specific claim, and tracks whether you're allowed to use it. The result is approved testimonials, a bank other skills draw from.
 
-Read-only on every platform. It never asks a customer for permission by itself; it drafts the ask for you to send.
+This skill does not change connected platforms. It never asks a customer for permission by itself; it drafts the ask for you to send.
 
-## 0. Setup
-
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or your memory of the user's Otto settings) first: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and save the answers.
-- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". Window: the last 12 months. A platform in scope with nothing in the window gets one line, never an empty table.
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing brand preferences from the conversation or the assistant's memory: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and use the answers for this conversation.
+- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". Period: the last 12 months. A platform in scope with nothing in the period gets one line, never an empty table.
 
 Then:
 - If the workspace has more than one Instagram or Facebook account (`meta_page_list`), ask which one.
-- Read `brand/facts.md`, `brand/offer.md` and any existing `brand/proof.md` (don't duplicate entries).
-- Ask what the proof is for, if anything specific (a campaign, a service page, an objection like "too expensive"). Ask the user to paste any DMs, emails or texts they want considered (Otto can't read DMs).
+- Use brand facts, offer details and any existing approved testimonials (don't duplicate entries).
+- Ask what the proof is for, if anything specific (a campaign, a service page, an objection like "too expensive"). Ask the user to share any DMs, emails or texts they want considered (Otto can't read DMs).
 
 ## 1. Pull
 
 1. **Google reviews**: `gbp_list_reviews` (rowLimit 500). Fields include rating, text, reviewer name, date and any owner reply. Often not connected, or it returns an error even when connected (it needs an extra Google API); then say so, offer `otto_connect_link` with source `business_profile` if it isn't connected, and ask for a screenshot of the best reviews.
 2. **Your website**: `voc_fetch_url` on the homepage and any testimonials / reviews / case-study page, with `query: "testimonial"` or `"review"` to center the excerpt. These are usually already approved for public use; note the URL as the source.
-3. **Comments**: `meta_ig_list_media` (rowLimit about 1.2 x posts per day x 365, max 500, to cover the 12 months; if 500 doesn't reach that far, say how far back it goes; if the result is saved to a file, read it with code) → `meta_ig_list_comments` on posts with `commentsCount` > 0; `meta_page_posts` → `meta_page_list_comments`. IG comment `text` can be `null`; skip those. `linkedin_page_posts` → `linkedin_page_list_comments` (it may return `linkedin_api_403`; then ask for pasted comments instead).
-4. **What the user pastes**: DMs, emails, survey answers, case results.
+3. **Comments**: `meta_ig_list_media` (rowLimit about 1.2 x posts per day x 365, max 500, to cover the 12 months; if 500 doesn't reach that far, say how far back it goes; if the client makes a large result available separately, use that existing result) → `meta_ig_list_comments` on posts with `commentsCount` > 0; `meta_page_posts` → `meta_page_list_comments`. IG comment `text` can be `null`; skip those. `linkedin_page_posts` → `linkedin_page_list_comments` (it may return `linkedin_api_403`; then ask for shared comments instead).
+4. **What user shares**: DMs, emails, survey answers, case results.
 
 Never invent, merge or "improve" a quote. If something is paraphrased by the user, mark it "paraphrase, not quotable".
 
@@ -35,7 +34,7 @@ Never invent, merge or "improve" a quote. If something is paraphrased by the use
 
 **Step 1. Keep only real proof.** A piece qualifies if it says something specific happened: an outcome, a before/after, a time or money figure, a fear that turned out wrong, a comparison with what they tried before. Generic praise ("great service!") goes to a separate "warm but vague" list; it's fine for star counts, weak as proof.
 
-**Step 2. Match to one claim.** For each piece, write the narrowest claim it supports, with its conditions: "one client's knee pain eased within 3 sessions" not "we fix knees fast". Note which objection it answers (price, time, trust, "will it work for me") and which persona it fits (see `brand/personas.md` if present).
+**Step 2. Match to one claim.** For each piece, write the narrowest claim it supports, with its conditions: "one client's knee pain eased within 3 sessions" not "we fix knees fast". Note which objection it answers (price, time, trust, "will it work for me") and which persona it fits (see audience personas if present).
 
 **Step 3. Rate strength.**
 
@@ -53,16 +52,16 @@ Never invent, merge or "improve" a quote. If something is paraphrased by the use
 | Google review | Public, but quoting it in an ad or post with the name needs a yes | ask the reviewer if you know them; otherwise quote it without the name, as "Google review" |
 | Public comment | Public, not consented for reuse | ask the commenter before quoting with their handle; anonymous quote only if they can't be identified |
 | DM, email, text | **Private** | written permission required, always |
-| Health, legal, money outcomes | Sensitive | permission + check `brand/facts.md` and local advertising rules; add "results vary" |
+| Health, legal, money outcomes | Sensitive | permission + check brand facts and local advertising rules; add "results vary" |
 | Before/after photos, faces, minors | Sensitive | written consent per image; never for minors without a guardian |
 
 For each "needs permission" item, draft a short, polite ask the user can send themselves (one message, says exactly where it would appear, easy to say no). Don't send it.
 
 ## 3. Output
 
-Default is visual: an artifact (claude.ai / Claude desktop), a user-saved HTML report in Claude Code / Cowork when file writes are allowed, or a canvas (ChatGPT), built in code with the sections below. If settings say `output: chat` or the user asks for chat, give the same content as markdown in chat.
+Default is visual: an artifact (claude.ai / Claude desktop), an artifact in Claude Code / Cowork, or a canvas (ChatGPT), built in code with the sections below. If settings say `output: chat` or the user asks for chat, give the same content as markdown in chat.
 
-Show the bank, then in a working folder save it to `brand/proof.md` after the user says yes (append; keep earlier entries). Without a folder, give the markdown for the user to keep.
+Show the bank in the conversation and, after the user says yes, include it with any earlier approved testimonials in the updated brand context presented in the conversation.
 
 ```markdown
 # Proof bank: <business> (updated <date>)
@@ -78,7 +77,7 @@ Show the bank, then in a working folder save it to `brand/proof.md` after the us
 <items + the drafted ask for each>
 
 ## Gaps
-<claims you make in `brand/facts.md` or on your site that no proof supports yet, and how to collect it (e.g. ask the next 5 clients one question after the session)>
+<claims you make in brand facts or on your site that no proof supports yet, and how to collect it (e.g. ask the next 5 clients one question after the session)>
 
 ## Warm but vague
 <count; fine for "4.9 stars from 120 reviews" style lines>

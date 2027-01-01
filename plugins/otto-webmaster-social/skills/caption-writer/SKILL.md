@@ -9,17 +9,16 @@ license: MIT
 
 Writes the words around a post so the right people find it and do one thing. Keywords come from what people actually type into Google about this business, because captions and titles are searchable inside Instagram and YouTube, and posts from both can show up in Google results. It also checks your own history: do your best captions share traits your worst ones don't? Writes copy only; posting is someone else's job (`carousel-designer`, `posting-plan`, `post-queue`).
 
-## 0. Setup
-
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or memory) first: workspace, accounts, output mode, `Caption template`, `CTA`. Ask only what's missing, in one multiple-choice message, then save it.
-- Output is visual by default (artifact / HTML file / canvas) unless settings say chat.
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing brand preferences from the conversation or memory: workspace, accounts, output mode, `Caption template`, `CTA`. Ask only what's missing, in one multiple-choice message, and use the answers for this conversation.
+- Output is visual by default (artifact / markdown in the conversation / canvas) unless settings say chat.
 
 Skill-specific:
 - `otto_list_connections`: note whether `gsc` and `gbp` are connected.
-- Read `brand/voice.md`, `brand/offer.md`, `brand/facts.md`. Without them, ask for two sample captions the user liked and the one action they want people to take.
+- Use brand voice, offer details, brand facts. Without them, ask for two sample captions the user liked and the one action they want people to take.
 - Ask: what the post is (or the script / slides), the platform, and the **goal**: save, share, comment, follow, DM, or click. One goal.
-- **CTA setting** (`CTA: on | off | ask`): if it isn't set, ask once ("End captions with a call to action? Always / Never / Ask me each time") and save it. `off` means no ask line at all.
+- **CTA setting** (`CTA: on | off | ask`): if it isn't set, ask once ("End captions with a call to action? Always / Never / Ask me each time") and use the answers for this conversation. `off` means no ask line at all.
 
 ## 1. Pull
 
@@ -27,7 +26,7 @@ Skill-specific:
 2. **Google Business Profile** (local businesses): `gbp_search_keywords` (rowLimit 100) for the searches that showed the profile, with monthly impressions. If it returns `ok: false` / not connected, say so, offer `otto_connect_link` for `business_profile`, and continue without it.
 3. **Your own captions**: `meta_ig_list_media` (rowLimit 60) for captions, then `meta_ig_media_insights` (batches of 25: `views, reach, likes, comments, shares, saved`; reel-only metrics only for `VIDEO` ids). Facebook: `meta_page_posts` + `meta_page_post_insights` (`post_media_view`). Search: `gsc_search_analytics` with dimensions `["page"]` (rowLimit 500) for clicks on post or blog URLs a caption points to (see `search-and-social`).
 4. **YouTube titles** (if connected): `youtube_top_videos` for the last 90 days. Titles that earned views show the wording your audience clicks.
-5. **Other accounts' captions** (optional): if `meta_ig_business_discovery` is in the tool list, pull recent captions from accounts the user names, for comparison only. Without it, use captions the user pastes. Never copy their wording.
+5. **Other accounts' captions** (optional): if `meta_ig_business_discovery` is in the tool list, pull recent captions from accounts the user names, for comparison only. Without it, use captions user shares. Never copy their wording.
 
 If neither GSC nor GBP is connected or has data, say "no search data; keywords below are from your comments and captions, not search volume". Pull wording from `comment-insights` or the user. Never invent search volumes.
 
@@ -43,7 +42,7 @@ Rank your posts (3+ days old, reach at least half the median) by views or reach,
 | CTA | none / save / share / comment / DM / link |
 | Hashtags | count |
 
-Report plainly whether traits track performance: `Top 10: median 140 chars, 7 open with a number; bottom 10: 420 chars, 2 with a number.` If the groups look the same, say "your caption traits don't track performance here; the video or topic matters more". Under 5 posts per side: "too few to tell". Time confounds traits: if a style only ran in one period, say so (see `otto-rules.md`). Use what tracks; ignore the rest.
+Report plainly whether traits track performance: `Top 10: median 140 chars, 7 open with a number; bottom 10: 420 chars, 2 with a number.` If the groups look the same, say "your caption traits don't track performance here; the video or topic matters more". Under 5 posts per side: "too few to tell". Time confounds traits: if a style only ran in one period, say so (see the shared Otto Webmaster rules). Use what tracks; ignore the rest.
 
 ## 3. Pick the keywords
 
@@ -71,12 +70,12 @@ One ask per post. If the user wants two, keep the one that matches the goal and 
 
 ## 5. Write
 
-**Caption template**: if settings have a `Caption template`, follow it exactly (structure, line breaks, sign-off, hashtag rule) and fill it with this post's content. Don't add parts it doesn't have. If there's no template and the user likes a caption you wrote (or one of their own), offer once to save it as their template in `brand/settings.md`. Never force a house style on them.
+**Caption template**: if settings have a `Caption template`, follow it exactly (structure, line breaks, sign-off, hashtag rule) and fill it with this post's content. Don't add parts it doesn't have. If there's no template and the user likes a caption you wrote (or one of their own), offer once to keep it as their caption template in the updated brand context. Never force a house style on them.
 
 Without a template:
 
 - **First line** (Instagram shows ~125 characters before "more"; LinkedIn ~200; Facebook a few lines): carries the primary phrase and a reason to keep reading. Not a repeat of the cover.
-- **Body**: 2-5 short lines of the actual value or story. Plain words from `brand/voice.md`.
+- **Body**: 2-5 short lines of the actual value or story. Plain words from brand voice.
 - **CTA** (when on): the reason line, then the ask.
 - **Alt text** (images and carousel slides): what's in the image plus the primary phrase where it describes it honestly. 1-2 sentences.
 - **YouTube / Shorts**: a title under ~60 characters starting with the primary phrase; the description's first 2 lines say what the video answers.
@@ -93,7 +92,7 @@ Otto has no hashtag volume data. Tell the user to type each tag into Instagram s
 
 ## Output
 
-Default is visual (artifact / HTML file / canvas) with a copy button for the caption; chat if settings or the user say so.
+Default is visual (artifact / markdown in the conversation / canvas) with a copy button for the caption; chat if settings or the user say so.
 
 ```
 ## Caption: <post>

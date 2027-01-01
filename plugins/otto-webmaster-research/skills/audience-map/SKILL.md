@@ -9,25 +9,24 @@ license: MIT
 
 A persona is only useful if you can point at the data behind every line. This skill groups people by **the job they want done** and the words they use, then attaches the numbers that are measurable (age bands, countries, devices, searches). Anything the data doesn't show is written as unknown. No stock photos, no invented names, no made-up hobbies or incomes.
 
-Read-only.
+This skill presents its results in the conversation.
 
-## 0. Setup
-
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or your memory of the user's Otto settings) first: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and save the answers.
-- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the window gets one line, never an empty table.
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing brand preferences from the conversation or the assistant's memory: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and use the answers for this conversation.
+- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the period gets one line, never an empty table.
 
 Then:
 - If the workspace has more than one Instagram or Facebook account (`meta_page_list`), ask which one.
-- Read `brand/audience.md` (especially anything `comment-insights` wrote) and `brand/offer.md`.
+- Use audience notes (especially anything `comment-insights` wrote) and offer details.
 - Ask the user two things the data can't tell: who buys today (from their side: bookings, invoices, intake forms) and whether the person who **buys** differs from the person who **watches** (a parent booking for a teen, an office manager booking for a team).
-- Window: last 90 days.
+- Period: last 90 days.
 
 ## 1. Pull
 
 | Source | Tool | What it can claim | Watch out |
 |---|---|---|---|
-| Comments | run `comment-insights` first, or `meta_ig_list_comments` / `meta_page_list_comments` | jobs, objections, exact words | LinkedIn comments may 403; IG `text` can be null |
+| Comments | use `comment-insights` first, or `meta_ig_list_comments` / `meta_page_list_comments` | jobs, objections, exact words | LinkedIn comments may 403; IG `text` can be null |
 | Reviews | `gbp_list_reviews` | why buyers chose you, outcomes | often not connected: skip, offer `otto_connect_link` |
 | YouTube viewers | `youtube_demographics(startDate, endDate)` | age band × gender as % of viewers | signed-in viewers only; channel viewers, not buyers |
 | YouTube countries | `youtube_geo_countries` | views, minutes, avg view duration per country | |
@@ -59,9 +58,9 @@ Only attach a demographic to a persona if a source links them (e.g. the persona'
 
 ## 3. Output
 
-Default is visual: an artifact (claude.ai / Claude desktop), a user-saved HTML report in Claude Code / Cowork when file writes are allowed, or a canvas (ChatGPT), built in code with the sections below. If settings say `output: chat` or the user asks for chat, give the same content as markdown in chat.
+Default is visual: an artifact (claude.ai / Claude desktop), an artifact in Claude Code / Cowork, or a canvas (ChatGPT), built in code with the sections below. If settings say `output: chat` or the user asks for chat, give the same content as markdown in chat.
 
-In a working folder, save the markdown to `brand/personas.md` after the user approves, and offer to add a short summary to `brand/audience.md`. Without a folder, give the markdown for the user to keep.
+Present the personas in the conversation and, after the user approves, include them and a short summary in the updated brand context shown in the conversation.
 
 ```markdown
 # Audience map: <business> (<date range>)

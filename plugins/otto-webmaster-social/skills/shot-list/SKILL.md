@@ -9,14 +9,14 @@ license: MIT
 
 A shot list for filming real footage: everything to film for one script (or a batch of scripts), in the order you'd actually shoot it. All the shots in one place before you move; the hardest-to-repeat moments first. Built for one person with a phone.
 
-Read-only. It lists footage in the Otto library; it never uploads, generates or deletes anything. Every shot is real footage you film yourself; nothing here is generated.
+This skill presents its results in the conversation. It lists footage in the Otto library; it never uploads, generates or deletes anything. Every shot is real footage you film yourself; nothing here is generated.
 
-## 1. Setup
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short: read `brand/settings.md` (or memory) for workspace, accounts and output mode; ask only what's missing in one multiple-choice message and save it. Output is visual by default (artifact / HTML file / canvas) unless settings say chat.
+## 1. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short: use existing brand preferences (or memory) for workspace, accounts and output mode; ask only what's missing in one multiple-choice message and use the answers for this conversation. Output is visual by default (artifact / markdown in the conversation / canvas) unless settings say chat.
 
-- Input: a script from `reel-script` (or any script with beats). No script? Run `reel-script` first.
+- Input: a script from `reel-script` (or any script with beats). No script? Use `reel-script` first.
 - Ask: where can you film (shop, kitchen, car, client site, desk)? Who can be on camera? Any time limit? Is it vertical only (9:16) or also needed in 16:9 for YouTube?
-- Read `brand/offer.md` to know which products or services must look right on camera.
+- Use offer details to know which products or services must look right on camera.
 
 ## 2. Check what you already have
 - `media_list` (kind `video`, limit 100, then kind `image`) lists the Otto library: filename, kind, createdAt. Match filenames to beats ("storefront", "before", "product") and ask the owner to confirm a clip is usable before you drop a shot.
@@ -39,7 +39,7 @@ Framing words to use: wide (whole scene), medium (waist up or the full counter),
 
 | Situation | Tip |
 |---|---|
-| Talking to camera | Lens at eye level, phone 50 to 70cm away, window in front of you not behind. Use the back camera with a mirror or a friend if you can; it's sharper |
+| Talking to camera | Lens at eye level, phone 50 to 70cm away, daylight in front of you, not behind. Use the back camera with a mirror or a friend if you can; it's sharper |
 | Sound | Film 1m or closer to the speaker; a quiet room beats any filter. Record a 10s silence for clean-up |
 | Movement | Hold with two hands, elbows in; walk heel-to-toe. Slow pans only |
 | Screens | Record the screen with the phone's built-in recorder instead of filming the monitor |
@@ -50,7 +50,7 @@ Framing words to use: wide (whole scene), medium (waist up or the full counter),
 
 ## 5. Output
 
-Default is visual (artifact / HTML file / canvas); chat if settings or the user say so.
+Default is visual (artifact / markdown in the conversation / canvas); chat if settings or the user say so.
 
 ```
 SHOT LIST: <reel title> | <n> shots | ~<minutes> of filming

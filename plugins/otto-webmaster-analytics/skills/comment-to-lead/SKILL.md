@@ -9,24 +9,23 @@ license: MIT
 
 If a post says "Comment PRICE and I'll DM you the list", that promise only counts if it gets kept. This skill is the back half of the post.
 
-Nothing runs unattended. Reading comments needs no approval; every reply or hide waits for the owner's yes in this conversation, for that batch.
+Nothing happens unattended. Reading comments needs no approval; every reply or hide waits for the owner's yes in this conversation, for that batch.
 
-## 0. Setup
-
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or the assistant's memory) for workspace, accounts, comment sources and output mode. Ask only what's missing, in one bundled multiple-choice question, and save the answers.
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing brand preferences (or the assistant's memory) for workspace, accounts, comment sources and output mode. Ask only what's missing, in one bundled multiple-choice question, and use the answers for this conversation.
 - Read comments only on the platforms the user named, else the defaults in settings.
-- **Capability check**: if this session has reply tools (`meta_ig_reply_comment`, `meta_page_reply_comment`, `linkedin_page_reply_comment`), approved replies are sent through Otto (official API). If not, this skill drafts only and the owner pastes the replies.
-- Output is visual by default (artifact / HTML file / canvas) unless settings or the user say chat.
+- **Capability check**: if this session has reply tools (`meta_ig_reply_comment`, `meta_page_reply_comment`, `linkedin_page_reply_comment`), approved replies are sent through Otto (official API). If not, this skill drafts only and the owner copies the replies manually.
+- Output is visual by default (artifact / markdown in the conversation / canvas) unless settings or the user say chat.
 
-Skill questions: the comment keyword (if any), what the keyword gets them (a link, a guide, a booking page), and the facts you may use to answer questions (offer, price if public, hours, link). Answer only from those facts (`brand/offer.md`, `brand/facts.md`).
+Skill questions: the comment keyword (if any), what the keyword gets them (a link, a guide, a booking page), and the facts you may use to answer questions (offer, price if public, hours, link). Answer only from those facts (offer details, brand facts).
 
-## 1. Read the comments (read-only)
+## 1. Read the comments
 
 For each post from the last 7 days, plus any older keyword post that's still live (Instagram and Facebook allow the one private reply only within 7 days of the comment, so older comments get a public reply only):
 - Instagram: `meta_ig_list_media`, then `meta_ig_list_comments` per post.
 - Facebook: `meta_page_posts`, then `meta_page_list_comments`.
-- LinkedIn: `linkedin_page_posts`, then `linkedin_page_list_comments`. This can return `ok: false` with `linkedin_api_403` (the connection lacks comment permission): say so, and ask the owner to reconnect LinkedIn Pages in Otto or paste the comments.
+- LinkedIn: `linkedin_page_posts`, then `linkedin_page_list_comments`. This can return `ok: false` with `linkedin_api_403` (the connection lacks comment permission): say so, and ask the owner to reconnect LinkedIn Pages in Otto or share the comments.
 - TikTok, X, YouTube and personal LinkedIn profile comments aren't listed through Otto: say so and ask the owner to check those apps.
 
 Skip comments the account already replied to. Read the oldest unanswered first: a question that waited two days goes to the top.
@@ -69,7 +68,7 @@ Rules: match how they wrote (one word in, two lines out). Under 950 characters. 
 
 | They say | Reply shape |
 |---|---|
-| "How much?" | Public: "Depends on <what it depends on>; sending you the details." DM: the price if public in `brand/offer.md`, else the range or the call. |
+| "How much?" | Public: "Depends on <what it depends on>; sending you the details." DM: the price if public in offer details, else the range or the call. |
 | "Does this work for <their case>?" | Yes/no from the facts, plus one example. Unsure → owner. |
 | "I tried something like this before" | Ask what didn't work. Don't argue. |
 | "No time / later" | Acknowledge; offer the smallest next step. |
@@ -82,32 +81,32 @@ A reply that needs a claim not in the facts goes to the owner.
 One table (visual by default): comment (first 60 characters) | platform | bucket | public reply | DM draft. Ask once: "Send these replies?"
 
 - **Reply tools available**: send only the approved rows, exactly as approved: Instagram `meta_ig_reply_comment`, Facebook `meta_page_reply_comment`, LinkedIn `linkedin_page_reply_comment`. If a call fails, report it; don't retry in a loop.
-- **No reply tools**: hand over the approved replies as a list to paste, one per comment, with a link to each post.
+- **No reply tools**: hand over the approved replies as a list to share, one per comment, with a link to each post.
 
 DM drafts always go to the owner (or into step 6). End with: comments read, keyword requests, questions sent to the owner, replies sent (or handed over).
 
 ## 6. DM flow for an official DM tool (e.g. ManyChat)
 
-For a keyword post, write the flow so the owner can paste it into ManyChat or a similar official, Meta-approved DM tool. Never browser automation, never an unofficial tool. If Otto ever adds comment-to-DM automation, use that instead.
+For a keyword post, write the flow so the owner can use it in ManyChat or a similar official, Meta-approved DM tool. Never browser automation, never an unofficial tool. If Otto ever adds comment-to-DM automation, use that instead.
 
 ```
 TRIGGER: comments on <post or "all posts"> containing: <KEYWORD>, <near misses: guide, giude, GUIDE pls>
 PUBLIC AUTO-REPLY (3-5 variants, rotated): "<Sending it to your messages now>"
 DM 1 (the one private reply, < 950 chars): <delivers the thing + one qualifying question>
   Buttons (optional): <"Salon" / "Clinic"> or none
-IF THEY REPLY -> DM 2: <reflect + one question>   (inside the 24 h window their reply opens)
+IF THEY REPLY -> DM 2: <reflect + one question>   (inside the 24 h period their reply opens)
 IF THEY FIT -> DM 3: <next step + booking link with UTM>
 IF NO REPLY: nothing. Don't message again unless they write first.
 STOP WORDS: stop, unsubscribe -> end the flow
 ```
 
-**Setup checklist** for the owner: connect the Instagram professional account to the DM tool with its official Meta login; create the keyword trigger on the chosen post(s); paste the public replies and DM 1; add the reply branches; test with a second account; turn it off when the offer ends. Because the flow sends without a per-message yes, the owner approves the whole flow text here first.
+**Suggested arrangement** for the owner: the DM flow can live in an official DM tool connected to the Instagram professional account. The flow ends when the offer ends. Because the flow sends without a per-message yes, the owner approves the whole flow text here first.
 
-## 7. Daily routine (15 minutes, human-run)
+## 7. Daily routine (15 minutes, performed by a person)
 
-- **Morning**: run steps 1-5 on posts from the last 7 days. Reply to new-post comments within the first hours; early replies keep the thread going.
+- **Morning**: follow steps 1-5 on posts from the last 7 days. Reply to new-post comments within the first hours; early replies keep the thread going.
 - **Afternoon**: a second pass on the newest post only. Send pending DMs; check who answered message one and send step 2.
-- **Weekly**: count keyword comments, DMs answered, calls booked (owner's numbers) and booking visits from GA4. Repeated questions go to `comment-insights` and `topic-finder` as next post ideas. Log the totals in `social-data/leads.csv` (`week,post,keyword_comments,dm_replies,calls_booked`).
+- **Weekly**: count keyword comments, DMs answered, calls booked (owner's numbers) and booking visits from GA4. Repeated questions go to `comment-insights` and `topic-finder` as next post ideas. Present the totals in the conversation (`week,post,keyword_comments,dm_replies,calls_booked`).
 
 ## Never
 

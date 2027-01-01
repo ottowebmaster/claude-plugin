@@ -1,7 +1,7 @@
 ---
 name: content-engine
 description: >-
-  One command that runs the whole content pipeline in order, from your real Otto data to a planned and approved reel that gets posted (through Otto scheduling, a posting queue or by hand, depending on your connection), with a comment-to-lead loop and a measurement date, by calling the other skills in this pack. Stops for your approval at each decision. Use when asked to "run the content engine", "do the whole thing", "make me a reel from start to finish", "set up my content system", or "plan and make this week's reel".
+  One request that goes through the whole content workflow in order, from your real Otto data to a planned and approved reel that gets posted (through Otto scheduling, a posting queue or by hand, depending on your connection), with a comment-to-lead loop and a measurement date, by calling the other skills in this pack. Stops for your approval at each decision. Use when asked to "run the content engine", "do the whole thing", "make me a reel from start to finish", "set up my content system", or "plan and make this week's reel".
 license: MIT
 ---
 
@@ -9,23 +9,23 @@ license: MIT
 
 Every other skill in the pack handles a single step. This is the conductor: it calls them in order, hands each result to the next step, and pauses wherever you need to decide. It needs nothing beyond Claude and the Otto MCP. If you automate DMs, it hands you the DM flow to load into a DM tool yourself; it never sets one up. Filming and editing are done by you (or your editor); everything around them is prepared here.
 
-Every write needs an explicit yes on the exact content in this conversation, and only through tools this connection actually has. Publishing a post, replying to a comment, or updating a campaign often takes effect as soon as the Otto tool runs after that yes. Scheduling through `channel_submit_plan` may still need approval in Otto Webmaster before it posts.
+Every write needs an explicit yes on the exact content in this conversation, and only through tools this connection actually has. Publishing a post, replying to a comment, or updating a campaign often takes effect as soon as the Otto tool is used after that yes. Scheduling through `channel_submit_plan` may still need approval in Otto Webmaster before it posts.
 
-## 0. Setup (first run only)
+## 0. Initial context (first use only)
 
-Follow the settings, scope and capability rules ("How every skill talks to the user" in this folder's `otto-rules.md`). In short:
-- Read `brand/settings.md` when the user works in a project folder, or reuse preferences they already gave in this chat. Ask only what's missing, in one bundled multiple-choice question, and save answers in `brand/settings.md` only after they explicitly agree to save settings in their project folder.
-- Scope = the platforms the user named, else the defaults; ask once if there are none ("All connected" as an option). Instagram (`meta_ig`) is the core. A platform in scope that isn't connected is mentioned every run, with `otto_connect_link` (LinkedIn: connect it in Otto's settings).
+Follow the settings, scope and capability rules ("How every skill talks to the user" in the shared Otto Webmaster rules). In short:
+- Reuse preferences the user already gave in this chat or shared as brand context. Ask only what's missing, in one bundled multiple-choice question, and keep answers according to the shared rules.
+- Scope = the platforms the user named, else the defaults; ask once if there are none ("All connected" as an option). Instagram (`meta_ig`) is the core. A platform in scope that isn't connected is mentioned every time, with `otto_connect_link` (LinkedIn: connect it in Otto's settings).
 - **Capability check**: look at which Otto tools this session has (or `otto_list_connections`) once, and note it: scheduling (`channel_submit_plan`), publish (`meta_ig_publish_reel`, ...), comment replies (`meta_ig_reply_comment`, ...). Each step below uses that note; don't promise a write the connection can't do.
-- Output is visual by default (artifact / HTML file / canvas) unless settings or the user say chat.
+- Output is visual by default (artifact / markdown in the conversation / canvas) unless settings or the user say chat.
 
-Skill questions: how many pieces this run (default 1 reel), the comment keyword if they use one, and the deadline.
+Skill questions: how many pieces this use (default 1 reel), the comment keyword if they use one, and the deadline.
 
-## The pipeline
+## End-to-end flow
 
 | # | Step | Skill | What it hands on | Stop? |
 |---|---|---|---|---|
-| 1 | Memory check | `brand-brain` | `brand/` files exist and are under 90 days old. If missing or stale, run it first. | Only if `brand/` is missing |
+| 1 | Memory check | `brand-brain` | brand profile is available and is under 90 days old. If missing or stale, use that skill first. | Only if brand profile is missing |
 | 2 | Where we stand | `weekly-social-review` (once a week) or `daily-pulse` (other days) | Baselines, last winners, the one change to make | No |
 | 3 | Ideas | `topic-finder` + `trend-radar` | 5-10 ideas tied to evidence (search queries, comments, your winners) | No |
 | 4 | Pick and plan | `viral-reel-planner` | 3 reel concepts, each with why it should work for you | **STOP A**: you pick one |
@@ -40,15 +40,15 @@ Skill questions: how many pieces this run (default 1 reel), the comment keyword 
 | 12 | Post | `posting-plan`, then Otto scheduling, `post-queue` or by hand | A time slot from `best-time-to-post` data, then the post going out by the path this connection allows | **STOP D**: yes to publish, schedule or queue |
 | 13 | Leads | `comment-to-lead` | Comments sorted, replies drafted (sent via Otto if reply tools exist), DM flow ready for a DM tool | **STOP E**: yes to send replies |
 | 14 | Measure | `daily-pulse` (day 1-2), `reel-diagnosis` (day 3+) | Verdict vs baseline, one change for next time | No |
-| 15 | Remember | `brand-brain` | Winners appended to `brand/winners.md` | Only to approve the lines brand-brain proposes |
+| 15 | Remember | `brand-brain` | Proposed additions to the brand's winning examples presented in the conversation | Only to approve the lines brand-brain proposes |
 
-Run steps 2-11 in one go, pausing only at STOP A, B and C (and at step 1 if `brand/` is missing). Steps 12-15 happen after filming, often in a later session: say which step to resume from.
+Follow steps 2-11 in one go, pausing only at STOP A, B and C (and at step 1 if brand profile is missing). Steps 12-15 happen after filming, often in a later session: say which step to resume from.
 
 ## Rules between steps
 
-- **Pass forward, don't re-ask.** Each skill gets the previous step's output and the `brand/` files. Ask the user only for things no step can produce.
+- **Pass forward, don't re-ask.** Each skill gets the previous step's output and the brand profile. Ask the user only for things no step can produce.
 - **Evidence travels.** The reason an idea was picked (e.g. "your 3 best reels this month were how-tos under 30 s") is written into the plan, the script and the review pack, so it can be checked in step 14.
-- **One change per run.** If step 2 named a change (shorter reels, new hook style), apply it here and nothing else new, so step 14 can tell if it worked.
+- **One change per request.** If step 2 named a change (shorter reels, new hook style), apply it here and nothing else new, so step 14 can tell if it worked.
 - **Original only.** Borrow the structure of a format, never another creator's words or footage.
 - **The CTA must be kept.** If the caption says "comment GUIDE", the guide exists and step 13 is planned before posting.
 - If a step's data pull fails (`ok: false`), it says so and the engine continues with what it has. No invented numbers anywhere in the chain.

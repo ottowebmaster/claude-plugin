@@ -7,16 +7,15 @@ license: MIT
 
 # Best time to post
 
-Posting time usually matters less than what you post and how often. This skill checks whether it matters **for your account**, using the posts you've already made. It returns a slot plan you can keep, labelled clearly as a hypothesis when the sample is small, plus a 4-week hold so the next read means something. Read-only.
+Posting time usually matters less than what you post and how often. This skill checks whether it matters **for your account**, using the posts you've already made. It returns a slot plan you can keep, labelled clearly as a hypothesis when the sample is small, plus a 4-week hold so the next read means something. This skill presents its results in the conversation.
 
-## 0. Setup
-
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or your memory of the user's Otto settings) first: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and save the answers.
-- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the window gets one line, never an empty table.
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing brand preferences from the conversation or the assistant's memory: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and use the answers for this conversation.
+- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the period gets one line, never an empty table.
 
 Then:
-- **Timezone**: from settings; if missing, ask the person's timezone (or their audience's, if most customers live elsewhere) and save it. GA4 returns its property timezone in `metadata.timeZone`; use it if the person doesn't know.
+- **Timezone**: from settings; if missing, ask the person's timezone (or their audience's, if most customers live elsewhere) and use the answers for this conversation. GA4 returns its property timezone in `metadata.timeZone`; use it if the person doesn't know.
 - Ask how many posts a week they can actually keep up per platform. A schedule they won't follow is worse than none.
 
 ## 1. Pull
@@ -52,16 +51,16 @@ Also check two things that often matter more than the hour: **gaps** (did reach 
 
 - **Main slots**: the best-supported bucket(s), at the cadence the person can keep (ask; no answer: keep their current cadence from the last 4 weeks and say so). Strongest post of the week goes in the best slot.
 - **One test slot**: a bucket you have little data on, used for one post a week.
-- **Hold for 4 weeks.** Change content freely, keep the times fixed. After 4 weeks rerun this skill. At one post a week the test slot then has 4 posts: treat that as an early read, since a bucket needs n ≥ 5 to count as a finding (week 5). Note the review date.
+- **Hold for 4 weeks.** Change content freely, keep the times fixed. After 4 weeks, repeat this analysis. At one post a week the test slot then has 4 posts: treat that as an early read, since a bucket needs n ≥ 5 to count as a finding (week 5). Note the review date.
 
 ## 5. Output
 
-**Visual (default):** build a visual report from the JSON in `dashboard-data.md` (structure documented there). Show it as an artifact on claude.ai, markdown tables in chat, or a canvas on ChatGPT. Write the verdict last. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual report from the JSON in the accompanying dashboard description (structure documented there). Show it as an artifact on claude.ai, markdown tables in chat, or a canvas on ChatGPT. Write the verdict last. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 
 ```
 ## Best time to post: <business>, <timezone>
-Posts analysed (platforms in scope only): IG <n> | FB <n> | ...   Window: <dates>
+Posts analysed (platforms in scope only): IG <n> | FB <n> | ...   Period: <dates>
 
 ### When you've posted, and how it did
 | Platform | Day part | n | Median vs neighbours | % above 1.0 | Read |

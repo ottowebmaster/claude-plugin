@@ -1,7 +1,7 @@
 ---
 name: sound-human
 description: >-
-  Edit a script, caption or post so it sounds like the business owner wrote it, by comparing it with brand/voice.md and the owner's real captions pulled through the Otto MCP, removing machine-sounding habits and running a read-aloud test, while keeping every fact and claim exactly as it was. Use when someone says "this sounds like AI", "make it sound like me", "humanize this", "too salesy", "too polished", or "clean up this caption".
+  Edit a script, caption or post so it sounds like the business owner wrote it, by comparing it with brand voice and the owner's real captions pulled through the Otto MCP, removing machine-sounding habits and checking a read-aloud version, while keeping every fact and claim exactly as it was. Use when someone says "this sounds like AI", "make it sound like me", "humanize this", "too salesy", "too polished", or "clean up this caption".
 license: MIT
 ---
 
@@ -11,19 +11,19 @@ Generated copy is easy to spot: every sentence the same length, three adjectives
 
 Edits text only. Never posts or schedules.
 
-## 1. Setup
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short: read `brand/settings.md` (or memory) for workspace, accounts and output mode; ask only what's missing in one multiple-choice message and save it. Output is visual by default (artifact / HTML file / canvas) unless settings say chat.
+## 1. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short: use existing brand preferences (or memory) for workspace, accounts and output mode; ask only what's missing in one multiple-choice message and use the answers for this conversation. Output is visual by default (artifact / markdown in the conversation / canvas) unless settings say chat.
 
-- Read `brand/voice.md` (sound, words used, words never used, sample captions) and `brand/facts.md`.
-- No `brand/`? Pull samples instead (step 2) and ask: "Three words for how you sound, and one word you'd never say?"
+- Use brand voice (sound, words used, words never used, sample captions) and brand facts.
+- No brand profile? Pull samples instead (step 2) and ask: "Three words for how you sound, and one word you'd never say?"
 - Input: the text, and where it goes (spoken in a reel, caption, LinkedIn, story, email). Spoken text gets the stricter read-aloud test.
 
 ## 2. Pull the owner's real voice
 - `meta_ig_list_media` (rowLimit 30): the captions. Keep the ones the owner wrote themselves (ask if unsure); drop ones made by a tool or an agency.
-- `linkedin_page_posts` for LinkedIn text if that's the destination. `linkedin_profile_otto_posts` lists only posts Otto published; use them only if the owner wrote them. LinkedIn doesn't let Otto read their other posts, so ask for 3-5 pasted ones.
+- `linkedin_page_posts` for LinkedIn text if that's the destination. `linkedin_profile_otto_posts` lists only posts Otto published; use them only if the owner wrote them. LinkedIn doesn't let Otto read their other posts, so ask for 3-5 examples shared by the user.
 - From 10+ real captions, note the fingerprint: average sentence length, capital letters or not, emoji per post, how they start (straight in? a question?), how they end, the words they repeat, how they write numbers.
 
-Under 10 real samples: say the fingerprint is thin. Not connected or `ok: false`: use `brand/voice.md` and the owner's answers only.
+Under 10 real samples: say the fingerprint is thin. Not connected or `ok: false`: use brand voice and the owner's answers only.
 
 ## 3. Our list of machine habits to look for
 
@@ -44,19 +44,19 @@ Under 10 real samples: say the fingerprint is thin. Not connected or `ok: false`
 | Brand-speak | "we are passionate about", "our mission is" | what you did, for whom, this week |
 | Over-explaining a joke | the punchline followed by why it's funny | delete the explanation |
 
-Add any word from "words we never use" in `brand/voice.md` to the search.
+Add any word from "words we never use" in brand voice to the search.
 
 ## 4. Edit, in this order
-1. **Lock the meaning**: list every fact, number, price, promise and call to action in the original. These must survive unchanged. If one is not allowed by `brand/facts.md`, flag it rather than rewriting it.
+1. **Lock the meaning**: list every fact, number, price, promise and call to action in the original. These must survive unchanged. If one is not allowed by brand facts, flag it rather than rewriting it.
 2. **Strip the habits** from the table.
-3. **Match the fingerprint**: sentence length, capitals, emoji, opening and closing style, the owner's repeated words. Swap generic words for words from their captions or their customers' words in `brand/audience.md`.
+3. **Match the fingerprint**: sentence length, capitals, emoji, opening and closing style, the owner's repeated words. Swap generic words for words from their captions or their customers' words in audience notes.
 4. **Read-aloud test**: read it at speaking speed. Any spot where you'd take a breath mid-phrase, trip on a word, or sound like a radio ad gets rewritten. For spoken reel lines, every sentence must be sayable in one breath (about 15 words or fewer).
 5. **Meaning check**: compare with the locked list from step 1. Same facts, same promise, same call to action. Nothing added.
 6. **Length**: the edit should usually be shorter. Never longer by more than 10%.
 
 ## 5. Output
 
-Default is visual (artifact / HTML file / canvas); chat if settings or the user say so.
+Default is visual (artifact / markdown in the conversation / canvas); chat if settings or the user say so.
 
 ```
 VOICE: <3 words> | fingerprint from <n> of your captions: <avg sentence length>, <caps>, <emoji>/post
@@ -70,11 +70,11 @@ AFTER
 
 Changed: <habit> x<n>, <habit> x<n> ...
 Kept exactly: <facts, numbers, CTA>
-Flags: <any claim not in brand/facts.md, or "none">
+Flags: <any claim not in brand facts, or "none">
 Read-aloud: passes / lines rewritten: <which>
 ```
 
-If the owner rejects a word or phrasing, offer to note it in `brand/voice.md` via `brand-brain` wrap-up.
+If the owner rejects a word or phrasing, offer to note it in brand voice via `brand-brain` wrap-up.
 
 ## Never
 - Change a fact, a price, a promise or a call to action.

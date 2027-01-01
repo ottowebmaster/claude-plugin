@@ -11,17 +11,16 @@ Produces one carousel: slide-by-slide copy, the finished slides as 1080x1350 sti
 
 Slides are made in HTML/CSS/SVG only. This skill can't create photos: if you want "a dog in the background" or a product shot, supply the photo. Without one, slides are type, shapes and simple SVG graphics.
 
-## 0. Setup
-
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or memory) for workspace, Instagram account, timezone and output mode; ask only what's missing in one multiple-choice message, then save it.
-- Output is visual by default (artifact / HTML file / canvas) unless settings say chat.
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing brand preferences (or memory) for workspace, Instagram account, timezone and output mode; ask only what's missing in one multiple-choice message, and use the answers for this conversation.
+- Output is visual by default (artifact / markdown in the conversation / canvas) unless settings say chat.
 - Before offering to publish or schedule, check which tools this session has (rule 5).
 
 Skill-specific:
 - `otto_list_connections` to confirm Instagram (`meta_ig`). If not connected, `otto_connect_link` for `instagram` and continue with the default structure in step 3.
-- Read `brand/voice.md`, `brand/offer.md`, `brand/facts.md`, `brand/winners.md`. Without `brand/`, ask: who it's for, the one action at the end, two words for how you talk. Suggest `brand-brain` once.
-- Brand colours (hex) and fonts: from `brand/` or ask. Ask if they have photos to use, and any carousels they like as a style reference.
+- Use brand voice, offer details, brand facts, winning examples. Without brand profile, ask: who it's for, the one action at the end, two words for how you talk. Suggest `brand-brain` once.
+- Brand colours (hex) and fonts: from brand profile or ask. Ask if they have photos to use, and any carousels they like as a style reference.
 - Ask for the idea in one sentence. No idea yet: take one from `content-pillars` or `hook-patterns`.
 
 ## 1. Pull
@@ -70,8 +69,8 @@ Rules for every slide:
 - **Slide 2** pays off the cover straight away. No "let's dive in".
 - **The save slide** (second to last): a checklist, summary or template someone would screenshot.
 - **Last slide**: one ask, matched to the goal (save / send / comment a word / follow / visit link). Only promise what exists (see `comment-to-lead` for keyword DMs).
-- Claims only from `brand/facts.md` or the user. Numbers only from the pull or the user.
-- Every word is new. If modelling a competitor's carousel the user pasted, copy the slide jobs, never the wording or design.
+- Claims only from brand facts or the user. Numbers only from the pull or the user.
+- Every word is new. If modelling a competitor's carousel the user shared, copy the slide jobs, never the wording or design.
 
 Then hand the caption to `caption-writer` (goal + keywords).
 
@@ -85,13 +84,13 @@ Build slides in code (HTML/CSS in an artifact): one page or exportable layout th
 |---|---|---|
 | `clean` | White or light background, dark type, lots of space | Explanations, steps, the ask |
 | `bold` | Full accent-colour background, huge type | Cover, a strong statement |
-| `stat` | One giant number with a short line under it | A figure from `brand/facts.md` or the pull |
+| `stat` | One giant number with a short line under it | A figure from brand facts or the pull |
 | `checklist` | Ticked list, 3-6 lines | The save slide |
 | `beforeafter` | Split slide, before on top, after below | Results, mistakes and fixes |
 
 Adapt each preset to the brand colours and fonts. Same template on every slide, slide number on each slide after the cover, swipe cue on slide 1, text large enough to read on a phone without zooming (headline 64 px or more at 1080 wide). Photos only when the user supplied them (`photo` field: a scrim keeps text readable).
 
-**Render for export**: in Claude Code / Cowork, open the layout with an export flag in a headless browser and screenshot each slide panel at 1080x1350. In claude.ai, show the filled layout as an artifact with a download step per slide. In ChatGPT, use a canvas with the HTML. Name exports with a sequential slide prefix the user can recognize.
+**Presentation**: show the finished layout as an artifact in the conversation, with each slide at 1080x1350. In ChatGPT, use a canvas.
 
 ## 6. Publish or schedule (approval, capability check)
 
@@ -116,7 +115,7 @@ Goal: <save / send / comment / follow / link>   Search phrase used: <query or "n
 | N | Ask | ... | ... | ... |
 
 Preset: <base preset> | Brand: <colours, fonts> | Photos: <user-supplied / none>
-Files: one raster export per slide in order (plus an optional artifact while designing)
+Result: an artifact showing the slides in order.
 Caption: hand to caption-writer (goal, keywords above)
 Next check: saves and shares per 1,000 reach at day 3 and day 7 vs your carousel median
 ```

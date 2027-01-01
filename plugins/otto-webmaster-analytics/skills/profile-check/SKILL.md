@@ -9,22 +9,21 @@ license: MIT
 
 A post earns the visit; the profile decides what happens next. This skill reads the profile the way a stranger arriving from one reel sees it, and proposes changes. It changes nothing: the owner makes every edit by hand.
 
-## 0. Setup
-
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or the assistant's memory) for workspace, accounts, default platforms and output mode. Ask only what's missing, in one bundled multiple-choice question, and save the answers.
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing brand preferences (or the assistant's memory) for workspace, accounts, default platforms and output mode. Ask only what's missing, in one bundled multiple-choice question, and use the answers for this conversation.
 - Check only the profiles the user named, else the default platforms; ask once if there are none ("All connected" as an option).
-- Output is visual by default (artifact / HTML file / canvas) unless settings or the user say chat.
+- Output is visual by default (artifact / markdown in the conversation / canvas) unless settings or the user say chat.
 
 ## 1. See it as a visitor does
 
 Ask for phone screenshots of each profile, or the public URL. Record only what is actually there: name field, handle, category, bio, link, pinned posts, highlights, the first nine grid covers.
 
-From the Otto MCP (read-only), if connected:
+From Otto Webmaster's reporting tools, if connected:
 - Instagram: `meta_ig_account_insights` (time_series `reach`, `follower_count`) for the last 28 days (`follower_count`, daily new follows, only exists at 100+ followers), `meta_ig_list_media` (rowLimit 30) for recent posts, and `meta_ig_media_insights` on them (`reach, shares, comments`) to find the best performer. Otto doesn't show which posts are pinned: take that from the screenshots or URL.
 - If GA4 is connected: `ga4_run_report` with dimension `sessionSource`, metric `sessions`, filtered to `sessionDefaultChannelGroup` = Organic Social, shows how many site visits come from each social platform.
 
-If `brand/offer.md` doesn't say, ask for the business's one-line offer and the one action they want visitors to take (book, buy, DM a keyword, visit the site).
+If offer details doesn't say, ask for the business's one-line offer and the one action they want visitors to take (book, buy, DM a keyword, visit the site).
 
 ## 2. The ten-second test
 
@@ -55,4 +54,4 @@ Pick the one change to make first and what to watch afterwards (follows per 1,00
 
 ## Output
 
-Visual by default (artifact / HTML file / canvas), chat if settings or the user say so. A table per profile: element | what it says now | the problem (or "fine") | proposed text. Then the one change to make first, and what number to watch.
+Visual by default (artifact / markdown in the conversation / canvas), chat if settings or the user say so. A table per profile: element | what it says now | the problem (or "fine") | proposed text. Then the one change to make first, and what number to watch.

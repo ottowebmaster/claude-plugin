@@ -1,8 +1,8 @@
 {
   "name": "otto-webmaster-social",
   "displayName": "Otto Webmaster Social",
-  "version": "0.2.4",
-  "description": "Create and plan social content with Otto Webmaster: captions, carousels, reels, LinkedIn posts, posting plans, and brand voice. Publishing waits for your approval in chat or in Otto.",
+  "version": "0.2.5",
+  "description": "Create and plan social content with Otto Webmaster: captions, carousels, reels, LinkedIn posts, posting plans, and brand voice. Social skills ask for your approval before publishing through the hosted Otto Webmaster service.",
   "author": {
     "name": "Otto Webmaster"
   },

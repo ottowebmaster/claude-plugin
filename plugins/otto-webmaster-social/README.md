@@ -1,90 +1,39 @@
 # Otto Webmaster Social
 
-Claude plugin pack for **Otto Webmaster Social** (repository `ottowebmaster/claude-plugin`, path `plugins/otto-webmaster-social`).
+Otto Webmaster Social is a Claude plugin for [Otto Webmaster](https://ottowebmaster.com). It helps people create and plan social media content, including captions, carousels, Reels, LinkedIn posts and posting plans that reflect their brand voice.
 
-**Plugin id:** otto-webmaster-social
+These skills draft and plan social content. They use the publishing, scheduling and messaging tools when the user asks to post, schedule or reply. The brand voice skill presents a summary of the business's voice and audience in the conversation for later use.
 
-## Authentication
+The plugin connects Claude to the hosted [Otto Webmaster service](https://otto.islaintel.com/api/mcp). Users sign in through their browser, and an organization administrator may need to approve the connection. Available features depend on the user's connected accounts, role and subscription.
 
-OAuth in the browser via the bundled Otto Webmaster connector (`https://otto.islaintel.com/api/mcp`).
+## Topics covered
 
-## What Otto can change
+The included skills cover brand voice, captions, carousels, cover designs, hooks, LinkedIn posts, post lists, posting plans, Reel scripts, shot lists, natural editing, story sequences, content repurposing and short-video planning.
 
-Otto Webmaster MCP tools read connected marketing accounts and can change live data when the signed-in person is allowed. These tools do **not** charge your Otto Webmaster subscription, open checkout, or change payment methods on ottowebmaster.com. They can still spend or commit money on **connected** ad accounts, Shopify, or similar services when a write tool activates delivery.
+## What Otto Webmaster can change
 
-**Roles:** Most customer-visible writes need org **reviewer** or **admin**. Blog volume and calendar tools need **admin**. OAuth connectors and bearer tokens are approved or created by an org **admin** only.
+This plugin can send information and change data. Its skills share a common set of guidance about user approval, but the hosted connector makes available every tool that the user's plan and role allow.
 
-**Tiers (workspace subscription):** On Otto Starter, tools can read data and publish organic social posts (Facebook, Instagram, LinkedIn organic, GBP local posts, saved post drafts). Other mutating tools return an upgrade notice. Comment and review replies from chat, ad edits, `channel_submit_plan`, scheduling moves, and AI image generation need higher tiers (Pro/Enterprise/Agency depending on the action). GBP review replies are **not** behind the Ads/Socials write lock—only read-and-post-only workspaces are refused from chat.
+**The plugin sends the information needed for each request from Claude to the hosted Otto Webmaster service.** That service reads connected marketing accounts and forwards content to the relevant platforms when tools publish, reply, upload or change data.
 
-### Publishing and posting
+**All publishing, sending, deleting, spending and access changes happen on the user's connected accounts through the hosted Otto Webmaster service, not on the user's machine.** This plugin does not create or change files on the user's machine, and it does not create background processes or scheduled tasks there.
 
-- **Facebook Pages and Instagram (organic):** Text/link posts and post message edits on Facebook publish immediately when the tool succeeds (`meta_page_create_post`, `meta_page_update_post`) with no `confirm` parameter. Photo, video, carousel, and Reel publishes require `confirm` on the tool call after the owner agrees (`meta_page_publish_photo`, `meta_page_publish_video`, `meta_ig_publish_image`, `meta_ig_publish_carousel`, `meta_ig_publish_reel`). `otto_post_draft_publish` posts a saved draft immediately and also requires `confirm` after the owner has seen the draft.
-- **LinkedIn (organic):** Company Page and personal profile posts publish immediately (`linkedin_page_create_post`, `linkedin_profile_create_post`); no `confirm` parameter.
-- **Google Business Profile:** New and updated local posts go live immediately (`gbp_create_local_post`, `gbp_update_local_post`); no `confirm` parameter. Deletes need `confirm` (`gbp_delete_local_post`).
-- **WordPress:** Creates and updates to posts, pages, media, categories, tags, and comments can change the customer site (`wordpress_*` write tools). `wordpress_trash_post` and `wordpress_trash_page` move content to trash immediately with no `confirm` parameter; optional `force` permanently deletes (admin).
-- **Blog:** Admin tools change articles-per-day, request replanning or drafting, edit unpublished articles, and record approve/skip decisions (`otto_blog_*`). Publishing finished articles runs through Otto's blog jobs, not an instant MCP publish button.
-- **Structured multi-step changes:** `channel_submit_plan` stores a pending bundle (social posts, ads, SEO/site ops) for **approval in Otto Webmaster**; it does not call Meta, Google, or LinkedIn during the submit. After approval, Otto executes the steps. Optional `publishAt` schedules after approval; some external connectors may auto-approve qualifying organic social schedules per workspace settings. `otto_schedule_cancel` and `otto_schedule_move` only open a **confirm card** in Otto Webmaster—nothing cancels or moves until a person confirms there.
+- **Publishing:** meta_page_create_post and meta_page_update_post publish Facebook text and link posts and edit Facebook post messages immediately. meta_page_publish_photo, meta_page_publish_video, meta_ig_publish_image, meta_ig_publish_carousel and meta_ig_publish_reel publish Facebook and Instagram photos, videos, carousels and Reels after confirmation. otto_post_draft_publish publishes a saved draft after confirmation. linkedin_page_create_post and linkedin_profile_create_post publish LinkedIn posts immediately. gbp_create_local_post and gbp_update_local_post publish and update Google Business Profile posts immediately.
+- **Sending messages and moderating comments:** meta_page_reply_comment, meta_ig_reply_comment and linkedin_page_reply_comment post public replies on Facebook, Instagram and LinkedIn immediately. gbp_reply_review publishes replies to Google Business Profile reviews immediately; only workspaces limited to reading and posting are refused this action from chat. meta_page_set_comment_hidden and meta_ig_set_comment_hidden hide or restore comments immediately. meta_page_private_reply_comment and meta_ig_private_reply_comment send one private reply per comment after confirmation. comment_automation_approve_reply sends drafted public or private replies after confirmation. comment_automation_set_rule_status lets an administrator enable a comment rule after confirmation, and an enabled rule can reply later without approval for each reply. There are no tools for sending arbitrary email campaigns or text messages.
+- **Websites and forms:** WordPress write tools create and update posts, pages, media, categories, tags and comments on the customer's website. Blog administration tools change publishing volume, request article planning or drafting, edit unpublished articles and record approval decisions; finished articles are published later by Otto Webmaster. shopify_update_product can make a Shopify product active after confirmation. otto_forms_create_hook creates a public form that forwards submissions to a Google Sheet or sends an email to the person who submitted the form. otto_forms_test_submit sends a marked test submission to non-email destinations.
+- **Deleting:** Other deletion tools remove Facebook, Instagram and LinkedIn posts and comments, Google Business Profile posts and review replies, Search Console sitemaps and advertising items, and many of them require confirmation. gbp_delete_local_post, for example, requires confirmation. wordpress_trash_post and wordpress_trash_page move WordPress content to the trash immediately without confirmation, and an administrator can permanently delete that content.
+- **Spending money:** Advertising tools for Meta, Google, LinkedIn, X and ChatGPT create and change campaigns, ad groups, ads, creatives, budgets, bids and delivery status. New items are usually paused or drafts. Starting delivery or changing a budget typically requires confirmation and can spend or commit money on connected advertising accounts. Commerce tools can also affect spending on services such as Shopify. No tool charges the Otto Webmaster subscription, opens checkout, changes an Otto Webmaster invoice or stores payment cards.
+- **Changing access and connections:** otto_connect_link provides a link through which the user can connect Google, Meta, LinkedIn, Shopify and other sources, giving Otto Webmaster access to those accounts. Connecting an AI assistant requires an organization administrator's approval on the Otto Webmaster consent screen. The tools do not disconnect integrations; disconnection is available in Otto Webmaster settings.
+- **Scheduled and combined changes:** channel_submit_plan stores a group of proposed social posts, advertisements and website changes for approval in Otto Webmaster, after which the hosted service carries them out, immediately or at a scheduled time. Some workspaces automatically approve qualifying organic social schedules. otto_schedule_cancel and otto_schedule_move propose cancellation or rescheduling, which takes effect only after a person confirms it in Otto Webmaster.
 
-### Sending messages and public replies
+Most changes visible to customers require a reviewer or administrator role, and blog administration requires an administrator role. The Starter plan allows reading data and publishing organic social posts to Facebook, Instagram, LinkedIn and Google Business Profile; other changes require a higher plan. Google Business Profile review replies from chat are refused only on read-and-post-only workspaces. YouTube tools are not available through the hosted connector.
 
-- **Public comment replies:** Facebook, Instagram, and LinkedIn Page comment replies post immediately (`meta_page_reply_comment`, `meta_ig_reply_comment`, `linkedin_page_reply_comment`); no `confirm` parameter. They may be refused from chat on read-and-post-only workspaces; Facebook, Instagram, and LinkedIn Page replies also need expanded entitlements when social/ads writes are locked from chat.
-- **Comment hide/show:** Facebook and Instagram hide or unhide comments immediately (`meta_page_set_comment_hidden`, `meta_ig_set_comment_hidden`); no `confirm` parameter, with the same chat entitlement rules as public comment replies on those networks.
-- **Google Business Profile review replies:** Owner replies publish immediately (`gbp_reply_review`); no `confirm` parameter. Only read-and-post-only workspaces are refused from chat (GBP is not in the Ads/Socials write lock).
-- **Private Meta DMs:** One private reply per comment requires `confirm` (`meta_page_private_reply_comment`, `meta_ig_private_reply_comment`). `comment_automation_approve_reply` sends drafted public and/or private replies and requires `confirm`.
-- **Website forms:** `otto_forms_create_hook` creates a public form URL. Submissions forward to a Google Sheet or send a configured **email to the person who submitted** (`gmail_warmup` destination). Otto does not return submission bodies to the chat. `otto_forms_test_submit` sends a marked test row (not for email destinations).
-- There are **no** MCP tools to send arbitrary email campaigns or SMS.
-
-### Deleting content
-
-Many deletes require `confirm` when the schema includes it: Facebook/Instagram posts and comments, LinkedIn post deletes, GBP local posts and review-reply deletes, Search Console sitemap deletes, ad entity removals, and similar. WordPress trash tools do **not** use `confirm` (see Publishing). Setting a Shopify product to `ACTIVE` via `shopify_update_product` requires `confirm` but is not a delete. Some Instagram post deletes may be refused by Instagram's API even with `confirm`.
-
-### Ad spend and campaign changes
-
-Write tools exist for **Meta Ads**, **Google Ads**, **LinkedIn Ads**, **X Ads**, and **ChatGPT Ads**: campaigns, ad sets/ad groups, ads, creatives, budgets, bids, and status. New entities usually default to **paused/draft**; turning on delivery or changing budgets typically requires `confirm` and reviewer/admin access. Read tools report spend and performance only.
-
-### Payments and billing
-
-**No** MCP tool runs Otto Webmaster checkout, changes your Otto invoice, or stores payment cards. Inactive workspaces may receive payment-required errors on some tools. Ad and commerce tools can affect spend on external platforms once activated.
-
-### Access and connections
-
-- `otto_connect_link` returns a URL for the user to sign in and **connect** Google, Meta, LinkedIn, Shopify, and other sources. MCP does **not** disconnect integrations; revocation is in Otto Webmaster settings.
-- **OAuth:** Connecting Claude, ChatGPT, Cursor, or similar requires org admin approval on Otto's consent screen.
-- **Comment automation:** Creating or updating rules is draft-only until `comment_automation_set_rule_status` **enables** a rule with `confirm` (admin); an enabled rule can reply without per-reply approval.
-
-### YouTube
-
-No `youtube_*` tools are available on Otto's hosted MCP gateway (`/api/mcp`), including analytics reads and reporting. YouTube remains in the Otto Webmaster web app with its own approvals.
-
-**This pack:** skills draft and plan social content and may call the publishing, scheduling, and messaging tools above only when you ask to post, schedule, or reply.
-
-## Skills in this pack
-
-- brand-brain
-- caption-writer
-- carousel-designer
-- cover-designer
-- hook-writer
-- linkedin-post
-- post-queue
-- posting-plan
-- reel-script
-- shot-list
-- sound-human
-- story-sequence
-- repurpose
-- viral-reel-planner
-
-Shared Otto rules: otto-rules.md at the plugin root.
+Details about data handling are in the [Otto Webmaster privacy policy](https://ottowebmaster.com/legal/privacy-policy).
 
 ## Support and legal
 
-- [Otto Webmaster](https://ottowebmaster.com)
-- [Privacy policy](https://ottowebmaster.com/legal/privacy-policy)
-- [Terms of service](https://ottowebmaster.com/legal/terms)
-
-Account questions: otto@islaintel.com
+Account questions are handled at otto@islaintel.com. Additional information is available in the [privacy policy](https://ottowebmaster.com/legal/privacy-policy) and the [terms of service](https://ottowebmaster.com/legal/terms).
 
 ## Brand
 
-Copyright (c) 2026 IslaIntel LLC (Otto Webmaster). The skills are MIT licensed (see LICENSE). The Otto name, logo and mascot are Otto's brand and are not covered by that license. They may not be reused, except to keep the small "Made with Otto Content Skills" mark that report layouts in these skills may include.
+Copyright (c) 2026 IslaIntel LLC (Otto Webmaster). The skills are available under the MIT license. The Otto Webmaster name, logo and mascot are not covered by that license and may not be reused, except for the small "Made with Otto Content Skills" mark that report layouts may include.

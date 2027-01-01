@@ -1,8 +1,8 @@
 {
   "name": "otto-webmaster-research",
   "displayName": "Otto Webmaster Research",
-  "version": "0.2.4",
-  "description": "Research audiences, topics, search demand, and competitors with Otto Webmaster, then run the full content-engine workflow.",
+  "version": "0.2.5",
+  "description": "Research audiences, topics, search demand, and competitors with Otto Webmaster, then develop a complete content plan.",
   "author": {
     "name": "Otto Webmaster"
   },

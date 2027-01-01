@@ -1,11 +1,11 @@
 # Visual report data format
 
-Build the report yourself from the JSON schema below (HTML artifact on claude.ai, markdown tables in chat, or a one-off HTML file the user saves outside this plugin). This folder does not ship an HTML template file.
+Build the report yourself from the JSON schema below (HTML artifact or markdown tables in the conversation).
 
 1. Structure the payload as JSON matching the schema below. Leave out keys you do not have; empty sections stay hidden in your layout.
 2. Where to show it:
    - **claude.ai / Claude desktop**: HTML artifact or markdown summary.
-   - **Claude Code / Cowork**: optional file under the user's project (for example social-data/reports/) if their environment allows it.
+   - **Claude Code / Cowork**: artifact or markdown summary in the conversation.
    - **Chat mode**: short tables in chat instead of a visual layout.
 
 ## The JSON
@@ -45,7 +45,7 @@ Build the report yourself from the JSON schema below (HTML artifact on claude.ai
     "shares_per_1k": 6.1, "saves_per_1k": 18.4,
     "status": "winner",            // winner | keep | stalled | young
     "status_label": "Winner",      // "Early read" for young
-    "diagnosis": {                 // from reel-diagnosis, computed during the run
+    "diagnosis": {                 // from reel-diagnosis, computed during analysis
       "steps": ["pass","pass","pass","skip","pass"],   // Hook, Pacing, Shares, Follows, Distribution: pass | fail | skip. After the first fail, the rest are skip. Distribution = was reach normal on the account's other posts that week
       "verdict": "Did its job",
       "evidence": ["Skip rate 22% vs your usual 33%"],

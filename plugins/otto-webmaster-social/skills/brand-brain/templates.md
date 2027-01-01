@@ -1,8 +1,8 @@
-# brand/ file templates
+# Brand profile templates
 
-Copy each block into its file. Delete any line you have no real fact for; leave a blank rather than a guess.
+Use each block as a section of the brand profile in the conversation. Delete any line you have no real fact for; leave a blank rather than a guess.
 
-## brand/voice.md
+## brand voice
 
 ```markdown
 # Voice
@@ -22,7 +22,7 @@ Spelling and format habits: <lowercase captions, numbers as digits, etc.>
 ## Notes
 ```
 
-## brand/audience.md
+## audience notes
 
 ```markdown
 # Audience
@@ -41,7 +41,7 @@ Best customer: <one sentence from the owner>
 ## Notes
 ```
 
-## brand/offer.md
+## offer details
 
 ```markdown
 # Offer
@@ -56,7 +56,7 @@ Site copy we can reuse: "<short lines from the site>" (source URL)
 ## Notes
 ```
 
-## brand/facts.md
+## brand facts
 
 ```markdown
 # Facts
@@ -71,7 +71,7 @@ Last updated: YYYY-MM-DD
 ## Notes
 ```
 
-## brand/winners.md
+## winning examples
 
 ```markdown
 # Winners and losers
