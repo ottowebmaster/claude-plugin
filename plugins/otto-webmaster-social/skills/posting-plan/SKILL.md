@@ -7,16 +7,15 @@ license: MIT
 
 # Posting plan
 
-Turns pillars and past results into dated posts the user can actually make. Most slots go to ideas that are close to what already worked; a few test something new. It fits around what is already scheduled and never plans more than the user has been able to ship. Planning is read-only; scheduling waits for an explicit yes on each post.
+Turns pillars and past results into dated posts the user can actually make. Most slots go to ideas that are close to what already worked; a few test something new. It fits around what is already scheduled and never plans more than the user has been able to ship. Planning does not change connected accounts; scheduling waits for an explicit yes on each post.
 
-## 0. Setup
-
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or the assistant's memory) for workspace, accounts, default platforms and timezone. Ask only what's missing, in one bundled multiple-choice question, and save the answers.
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing brand preferences (or the assistant's memory) for workspace, accounts, default platforms and timezone. Ask only what's missing, in one bundled multiple-choice question, and use the answers for this conversation.
 - Plan only for the platforms the user named, else the defaults; with no default, ask once ("All connected" as an option). A platform with no posts gets one line, not an empty table.
 - Before offering to schedule, check which tools this session has (step 5).
 
-Also read `brand/pillars.md` (from `content-pillars`; if missing, run it first or ask for 3-5 themes and mark the plan "pillars unverified"), `brand/winners.md` and `brand/offer.md`.
+Also use content pillars (from `content-pillars`; if missing, use that skill first or ask for 3-5 themes and mark the plan "pillars unverified"), winning examples and offer details.
 
 Skill questions: length (2, 3 or 4 weeks), hours per week available to create, dates that matter (launch, holiday, event).
 
@@ -41,7 +40,7 @@ Split each week:
 | Slot type | Share | What it is |
 |---|---|---|
 | Remix | ~60% | A winner's idea with a new hook or angle, or a winner's format on a new topic |
-| Pillar fill | ~30% | Seed ideas from `brand/pillars.md`, in proportion to each pillar's share |
+| Pillar fill | ~30% | Seed ideas from content pillars, in proportion to each pillar's share |
 | Test | 1 per week | One new thing, changing one variable (format, hook style, length or time). Name the number that decides it |
 
 Rules: no pillar twice in a row on the same platform; spread formats by what has worked per pillar; the business ask (offer, booking, link) on roughly 1 in 4 posts, not every post; dates the user named get a matching post before them.
@@ -64,11 +63,11 @@ Only for posts whose media is final, and only after the user says yes to that ex
 2. **Publish tools but no scheduling**: hand the approved posts to `post-queue`, which plans times; the user returns in chat to approve and publish each item when due.
 3. **Neither**: the calendar is the deliverable. The user posts each item by hand from it; give the file, caption and time per post.
 
-YouTube is read-only in Otto: always by hand.
+Otto Webmaster provides YouTube reports only; publishing to YouTube is done by the user.
 
 ## Output
 
-Default is visual (artifact / HTML file / canvas) unless settings or the user say chat. Content:
+Default is visual (artifact / markdown in the conversation / canvas) unless settings or the user say chat. Content:
 
 ```
 ## Posting plan: <start> to <end> (<time zone>)

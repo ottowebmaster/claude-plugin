@@ -7,18 +7,17 @@ license: MIT
 
 # Search and social
 
-People type their problems into Google and YouTube in plain words. Those words are the best brief a business has: they show what to post about and how to phrase it. Social posts are searchable too (Instagram search reads captions, and alt text may help too; public Instagram reels and YouTube videos can appear in Google results). This skill does three jobs: finds **gaps** (searched, not posted), hands over **keywords** for captions, titles and alt text, and shows which posts and platforms **drive site visits**. Read-only.
+People type their problems into Google and YouTube in plain words. Those words are the best brief a business has: they show what to post about and how to phrase it. Social posts are searchable too (Instagram search reads captions, and alt text may help too; public Instagram reels and YouTube videos can appear in Google results). This skill does three jobs: finds **gaps** (searched, not posted), hands over **keywords** for captions, titles and alt text, and shows which posts and platforms **drive site visits**. This skill presents its results in the conversation.
 
-## 0. Setup
-
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or your memory of the user's Otto settings) first: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and save the answers.
-- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the window gets one line, never an empty table.
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing brand preferences from the conversation or the assistant's memory: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and use the answers for this conversation.
+- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the period gets one line, never an empty table.
 
 Then:
 - `otto_list_connections`: this skill needs at least GSC or GA4. If neither is connected, `otto_connect_link` with source `search_console` and `google_analytics`, and stop.
-- Read `brand/offer.md` and `brand/audience.md`. Ask for the service area if the business is local.
-- Window: last 90 days for search (enough volume for small sites), ending 3 days ago (GSC lags).
+- Use offer details and audience notes. Ask for the service area if the business is local.
+- Period: last 90 days for search (enough volume for small sites), ending 3 days ago (GSC lags).
 
 ## 1. Pull
 
@@ -89,11 +88,11 @@ From the GA4 pull:
 
 ## 6. Output
 
-**Visual (default):** build a visual report from the JSON in `dashboard-data.md`. `kpis` (platform `all`): Google clicks, clicks on brand queries (the step 2 bucket), sessions from Organic Social and from Organic Search. `blocks`: a wide `table` of what people search (query, impressions, clicks, position, and a `pill` column "Posted about?" with covered / missing), `cards` for the posts to make (tag Take or Adapt, meta = the query and its numbers), `bars` of site visits by source, and a `list` of words for captions and titles. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual report from the JSON in the accompanying dashboard description. `kpis` (platform `all`): Google clicks, clicks on brand queries (the step 2 bucket), sessions from Organic Social and from Organic Search. `blocks`: a wide `table` of what people search (query, impressions, clicks, position, and a `pill` column "Posted about?" with covered / missing), `cards` for the posts to make (tag Take or Adapt, meta = the query and its numbers), `bars` of site visits by source, and a `list` of words for captions and titles. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 
 ```
-## Search and social: <business>, <window>
+## Search and social: <business>, <period>
 Sources used: <only the ones that returned data; one line for any in scope that didn't>
 
 ### Top search topics
@@ -115,4 +114,4 @@ Hand gaps to `topic-finder` or `carousel-designer`, phrasing to `caption-writer`
 
 - Never invent search volume. GSC impressions are only searches where your site appeared, not total demand; say so.
 - Never stuff keywords; one natural phrase per post.
-- Read-only: never edit pages, posts or profiles from this skill.
+- Scope of this skill: never edit pages, posts or profiles from this skill.

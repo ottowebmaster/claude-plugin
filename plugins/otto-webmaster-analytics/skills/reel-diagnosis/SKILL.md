@@ -9,13 +9,12 @@ license: MIT
 
 Judge every reel against **your own baseline**, never against industry benchmarks or someone else's screenshot. A reel is good or bad compared with what your account usually does.
 
-This is the per-reel detail view: `weekly-social-review` and `daily-pulse` embed its result for each reel they flag inside their own dashboards. Run on its own, it produces one reel card.
+This is the per-reel detail view: `weekly-social-review` and `daily-pulse` embed its result for each reel they flag inside their own dashboards. Used on its own, it produces one reel card.
 
-Read-only. This skill never posts, deletes, replies or hides anything.
+This skill presents its results in the conversation. This skill never posts, deletes, replies or hides anything.
 
-## 0. Setup
-
-Follow the settings and scope rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short: read `brand/settings.md` (or your memory of the user's Otto settings) first for workspace, Instagram account and output mode; ask only what's missing, as a multiple-choice question, and save the answer. If the workspace has more than one Instagram account (`meta_page_list`), ask which one.
+## 0. Initial context
+Follow the shared Otto Webmaster rules ("How every skill talks to the user"). In short: use existing brand preferences from the conversation or the assistant's memory for workspace, Instagram account and output mode; ask only what's missing, as a multiple-choice question, and use the answers for this conversation. If the workspace has more than one Instagram account (`meta_page_list`), ask which one.
 
 ## 1. Get the numbers (Otto MCP)
 
@@ -23,7 +22,7 @@ Follow the settings and scope rules in `otto-rules.md` at the plugin root (next 
 2. `meta_ig_list_media` (rowLimit 60) to find the reel(s) by caption, link or date, plus every reel from the last 4 weeks for the baseline.
 3. `meta_ig_media_insights` in batches of up to 25 ids, metrics:
    `views, reach, likes, comments, shares, saved, total_interactions, ig_reels_avg_watch_time, reels_skip_rate`. Send only `mediaType: VIDEO` ids (one image in the batch fails the whole call).
-4. Get the reel's length from metadata on mediaUrl when Otto returns one (decode duration with code in the environment, as in otto-rules.md) and say it was read from the video link; if mediaUrl is null, ask for the length in seconds. Also ask what's on screen in the first second and the first spoken line. If the person can share the video or a screenshot of Instagram's retention graph, use it.
+4. Get the reel's length from metadata on mediaUrl when Otto returns one (use the duration value if available, as described in the shared Otto Webmaster rules) and say it was read from the video link; if mediaUrl is null, ask for the length in seconds. Also ask what's on screen in the first second and the first spoken line. If the person can share the video or a screenshot of Instagram's retention graph, use it.
 
 Data you must convert correctly:
 
@@ -54,11 +53,11 @@ Before step 1, check the week: if reach was tiny on every post that week, start 
 4. **Reach good, follows low** → no reason to follow. Per-reel follows aren't in the API: judge this step only from the user's in-app screenshot; without one, mark it `skip`. Does the reel promise more (a series, a part 2)? Does the profile match what the reel showed? (Use `profile-check`.)
 5. **Reach tiny on everything that week** → distribution, not content. Check muted or licensed audio, a missing video, a restriction, reposted material, or a posting gap.
 
-If the reel **over**-performed, run the same tree in reverse: which step did it beat the baseline on? That's the thing to repeat.
+If the reel **over**-performed, apply the same tree in reverse: which step did it beat the baseline on? That's the thing to repeat.
 
 ## 4. Output
 
-**Run alone (default): a single-reel visual card.** Build a visual report from the JSON in `dashboard-data.md` with this reel as the only item in `posts` (its `diagnosis` filled in), 3 KPIs (reach, skip rate, watch vs the baseline) and `meta.focusPost` set to the reel's id so the diagnosis opens on load. Show it as an artifact (claude.ai / Claude desktop), a user-saved HTML report in Claude Code / Cowork when file writes are allowed, or a canvas (ChatGPT). The card shows: reel link and date, verdict, the five tree steps with the failing (or winning) one highlighted, each metric next to its baseline median (skip rate, watch % or watch seconds, shares/saves/comments per 1k reach), the evidence line, and one change to try next. Two reels: put both in `posts`; the user clicks each to open its diagnosis.
+**Used alone (default): a single-reel visual card.** Build a visual report from the JSON in the accompanying dashboard description with this reel as the only item in `posts` (its `diagnosis` filled in), 3 KPIs (reach, skip rate, watch vs the baseline) and `meta.focusPost` set to the reel's id so the diagnosis opens on load. Show it as an artifact (claude.ai / Claude desktop), an artifact in Claude Code / Cowork, or a canvas (ChatGPT). The card shows: reel link and date, verdict, the five tree steps with the failing (or winning) one highlighted, each metric next to its baseline median (skip rate, watch % or watch seconds, shares/saves/comments per 1k reach), the evidence line, and one change to try next. Two reels: put both in `posts`; the user clicks each to open its diagnosis.
 
 **Chat mode** (settings `output: chat`, or the user asks): the same content as a table:
 

@@ -7,17 +7,17 @@ license: MIT
 
 # Hook test
 
-Two modes. **Design** writes the test before anything is posted: two hooks that pull different levers, what stays fixed, which number decides, and how much data is needed. **Score** comes back later, pulls the live numbers, and calls it: A wins, B wins, or no difference. The rules are written down first so the result can't be argued into a story afterwards. Read-only; it never posts.
+Two modes. **Design** writes the test before anything is posted: two hooks that pull different levers, what stays fixed, which number decides, and how much data is needed. **Score** comes back later, pulls the live numbers, and calls it: A wins, B wins, or no difference. The rules are written down first so the result can't be argued into a story afterwards. This analysis never posts.
 
-Tests are saved in `social-data/tests/<test-id>.md` so the score step reads exactly what was declared. No folder (claude.ai, ChatGPT): give the declaration as a block to keep in memory or a Claude Project, and ask for it back when scoring.
+Present the test declaration in the conversation and keep it for scoring. Scoring uses exactly what was declared; if the declaration is no longer available, ask the user to share it.
 
 ## Mode 1: Design
 
 ### Setup
-Follow the settings and capability rules ("How every skill talks to the user" in this folder's `otto-rules.md`). In short: read `brand/settings.md` (or your memory of the user's Otto settings) first for workspace, accounts and output mode; ask only what's missing, as one multiple-choice question, and save the answers.
+Follow the settings and capability rules ("How every skill talks to the user" in the shared Otto Webmaster rules). In short: use existing brand preferences from the conversation or the assistant's memory for workspace, accounts and output mode; ask only what's missing, as one multiple-choice question, and use the answers for this conversation.
 
 Then:
-- Read `brand/voice.md` and `brand/winners.md` if present.
+- Use brand voice and winning examples if present.
 - Ask: the reel or post idea (or script), the platform, and what this post is for (stop the scroll, get shared, get saved, get comments).
 
 ### Baseline pull
@@ -48,11 +48,11 @@ They must use **different mechanisms** (patterns from `hook-patterns`, e.g. `num
 | Held constant | length, cover, caption (apart from the first line if the hook lives there), audio, hashtags, CTA, day type, time slot ±1h, no boosting |
 | What we learn | If A wins: … If B wins: … If no difference: … |
 
-Save it as `social-data/tests/<yyyy-mm-dd>-<short-name>.md` with status `designed`. Hand the hooks to `reel-script` or `caption-writer` to produce.
+Present the declaration in the conversation with status `designed`. Hand the hooks to `reel-script` or `caption-writer` to produce.
 
 ## Mode 2: Score
 
-1. Read the test file. If the deciding metric or thresholds aren't written there, stop: the test wasn't declared, so it can only be reported as a comparison, not a result.
+1. Review the earlier test declaration. If the deciding metric or thresholds aren't written there, stop: the test wasn't declared, so it can only be reported as a comparison, not a result.
 2. Ask for the permalinks (or find them by caption with `meta_ig_list_media`).
 3. Pull the declared metric with `meta_ig_media_insights` for both posts (or `youtube_channel_analytics` filtered by `video==<id>` for the two date ranges). `reels_skip_rate` is already a percent; watch time is ms. Request `ig_reels_avg_watch_time` and `reels_skip_rate` only for `mediaType: VIDEO` ids (one image in the batch fails the whole call).
 4. Check the posts are at the declared age (72h ± 12h). If one is far older, say so; reach keeps growing.
@@ -69,7 +69,7 @@ One pair is one data point. A win becomes a rule only after the same direction s
 
 ## Output (score)
 
-**Visual (default):** build a visual report from the JSON in `dashboard-data.md`. `kpis`: the deciding metric for A and for B, the minimum sample, and days since posting. `posts`: the two reels. `blocks`: a `table` comparing both arms on every metric, and `cards` with the result (tag Winner, Inconclusive or No difference) and what to do next. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual report from the JSON in the accompanying dashboard description. `kpis`: the deciding metric for A and for B, the minimum sample, and days since posting. `posts`: the two reels. `blocks`: a `table` comparing both arms on every metric, and `cards` with the result (tag Winner, Inconclusive or No difference) and what to do next. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 
 ```
@@ -83,7 +83,7 @@ What we learned: <one line, as declared>
 Next: <run another pair / adopt for 3 more posts / retire pattern>
 ```
 
-Update the test file to status `scored` and, if a pattern won 3 pairs, suggest a line for `brand/winners.md` and add it once the owner says yes.
+Present the result with status `scored` and, if a pattern won 3 pairs, suggest adding it to the brand's winning examples.
 
 ## Never
 

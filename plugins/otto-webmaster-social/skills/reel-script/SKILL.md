@@ -9,17 +9,17 @@ license: MIT
 
 Produces a script you can film from: every beat has what you say, what's written on screen, what the camera sees, and how long it lasts. Its length is set from your own viewers' average watch time, not a generic "30 to 45 seconds".
 
-Read-only on every platform. Next steps: `shot-list` (what to film), `cover-designer`, `caption-writer`, `sound-human` (final voice pass).
+This skill does not change connected platforms. Next steps: `shot-list` (what to film), `cover-designer`, `caption-writer`, `sound-human` (final voice pass).
 
-## 1. Setup
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short: read `brand/settings.md` (or memory) for workspace, Instagram / YouTube accounts and output mode; ask only what's missing in one multiple-choice message and save it. Output is visual by default (artifact / HTML file / canvas) unless settings say chat.
+## 1. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short: use existing brand preferences (or memory) for workspace, Instagram / YouTube accounts and output mode; ask only what's missing in one multiple-choice message and use the answers for this conversation. Output is visual by default (artifact / markdown in the conversation / canvas) unless settings say chat.
 
-- Read `brand/` (voice, audience, offer, facts, winners). Missing: ask what you sell, who it's for, the one action, how you sound. Suggest `brand-brain`.
-- Inputs: the idea or the plan from `viral-reel-planner`, the chosen hook (or run `hook-writer`), the goal, and whether the owner talks on camera, does voiceover, or shows text only.
+- Use brand profile (voice, audience, offer, facts, winners). Missing: ask what you sell, who it's for, the one action, how you sound. Suggest `brand-brain`.
+- Inputs: the idea or the plan from `viral-reel-planner`, the chosen hook (or use `hook-writer`), the goal, and whether the owner talks on camera, does voiceover, or shows text only.
 
 ## 2. Pull: how long do your viewers stay?
 - `meta_ig_list_media` (rowLimit 60) and `meta_ig_media_insights` (batches of 25): `reach, ig_reels_avg_watch_time, reels_skip_rate, shares, saved`. Reels at least 3 days old. Request `ig_reels_avg_watch_time` and `reels_skip_rate` only for `mediaType: VIDEO` ids (one image in the batch fails the whole call).
-- Get each reel's length from metadata on its mediaUrl when Otto returns one (decode duration with code in the environment, as in otto-rules.md); where mediaUrl is null, ask the length of your best 5 reels. With length, compute watch % = avg watch seconds / length.
+- Get each reel's length from metadata on its mediaUrl when Otto returns one (use the duration value if available, as described in the shared Otto Webmaster rules); where mediaUrl is null, ask the length of your best 5 reels. With length, compute watch % = avg watch seconds / length.
 - YouTube Shorts: `youtube_top_videos` gives `averageViewDuration` in seconds. It doesn't mark which videos are Shorts or return their length: ask which ones are Shorts (`#shorts` in a title is a hint).
 
 `ig_reels_avg_watch_time` is **milliseconds**: divide by 1,000.
@@ -45,7 +45,7 @@ Speaking pace: about 2.5 words per second for a normal talker. Count words per b
 | Beat | Job | Rule |
 |---|---|---|
 | 1. Hook (0 to ~2s) | stop the scroll | the chosen hook; first word within 0.5s |
-| 2. Stakes (~2 to 5s) | why this matters to the viewer | their words from `brand/audience.md` |
+| 2. Stakes (~2 to 5s) | why this matters to the viewer | their words from audience notes |
 | 3+. Body | deliver, one idea per beat | each beat changes the picture; one new fact, step or turn |
 | Payoff | pay the hook's promise | shown, not only said |
 | CTA (last 2 to 3s) | one action | matches the goal; same keyword as the caption |
@@ -63,7 +63,7 @@ For every beat write:
 ## 4. Pre-flight checklist (all must pass)
 
 - [ ] Hook passes `hook-writer`'s checks; first word under 0.5s.
-- [ ] Every number appears in `brand/facts.md` or the pull.
+- [ ] Every number appears in brand facts or the pull.
 - [ ] The payoff delivers what the hook promised.
 - [ ] Total length within 2s of the target; word count fits the pace.
 - [ ] Mute test passes.
@@ -74,7 +74,7 @@ For every beat write:
 
 ## 5. Output
 
-Default is visual (artifact / HTML file / canvas); chat if settings or the user say so.
+Default is visual (artifact / markdown in the conversation / canvas); chat if settings or the user say so.
 
 ```
 SCRIPT: <title> | goal: <goal> | target <s>s (your median watch <s>s, <n> reels)
@@ -97,5 +97,5 @@ Caption handoff -> caption-writer:
 
 ## Never
 - Pad to reach a length. Short and finished beats long and saggy.
-- Put a claim on screen that `brand/facts.md` lists as not allowed.
+- Put a claim on screen that brand facts lists as not allowed.
 - Script someone else's footage or voice without their permission.

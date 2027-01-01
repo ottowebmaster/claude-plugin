@@ -1,7 +1,7 @@
 ---
 name: topic-finder
 description: >-
-  Research what to make next by combining four kinds of evidence through the Otto MCP (what people search for in Google, what gets watched on YouTube (yours through Otto; other channels from what you paste), what people complain about online, and your own breakout posts) into a ranked topic list where every topic shows its proof. Use when someone says "research my niche", "what topics would do well for me", "find topics that will work", "what's working in my industry", "give me content ideas with data", or "what are people searching for".
+  Research what to make next by combining four kinds of evidence through the Otto MCP (what people search for in Google, what gets watched on YouTube (yours through Otto; other channels from what you share), what people complain about online, and your own breakout posts) into a ranked topic list where every topic shows its proof. Use when someone says "research my niche", "what topics would do well for me", "find topics that will work", "what's working in my industry", "give me content ideas with data", or "what are people searching for".
 license: MIT
 ---
 
@@ -9,18 +9,17 @@ license: MIT
 
 Ideas are cheap; ideas with evidence are rare. This skill stacks independent signals for each topic (searched, watched, complained about, already worked for you) and ranks topics by how many signals agree. It hands the winners to `viral-reel-planner` and `hook-writer`.
 
-Read-only.
+This skill presents its results in the conversation.
 
-## 0. Setup
-
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or your memory of the user's Otto settings) first: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and save the answers.
-- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the window gets one line, never an empty table.
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing brand preferences from the conversation or the assistant's memory: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and use the answers for this conversation.
+- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the period gets one line, never an empty table.
 
 Then:
 - If the workspace has more than one Instagram or Facebook account (`meta_page_list`), ask which one.
-- Read `brand/offer.md`, `brand/audience.md`, `brand/winners.md`, `brand/personas.md` if present.
-- Ask: the niche in a few words, the place you serve (if local), and up to 5 YouTube channels or creators the user watches or competes with (links). Window: last 90 days.
+- Use offer details, audience notes, winning examples, audience personas if present.
+- Ask: the niche in a few words, the place you serve (if local), and up to 5 YouTube channels or creators the user watches or competes with (links). Period: last 90 days.
 
 ## 1. Pull
 
@@ -32,17 +31,17 @@ Then:
 **B. Watched (YouTube)**
 - Your channel: `youtube_top_videos` (90 days) and `youtube_channel_analytics(dimensions ["video"], metrics ["views","averageViewPercentage","subscribersGained","shares"], sort "-views", rowLimit 200)` (200 is the API maximum for this dimension). Subscribers gained per video is the best "this topic builds an audience" signal you have.
 - `youtube_traffic_sources` to see if YouTube search drives views (if yes, video titles are search topics too).
-- Other channels: Otto's YouTube tools read only your own channel. Use a YouTube public-stats tool if one is in this session; otherwise ask the user to paste titles and view counts of each channel's last 20-30 videos (or screenshots).
+- Other channels: Otto's YouTube tools read only your own channel. Use a YouTube public-stats tool if one is in this session; otherwise ask the user to share titles and view counts of each channel's last 20-30 videos (or screenshots).
 
 **C. Complained about (customer language)**
 - `voc_search_reddit(query)` with 3-5 problem phrases (not brand names). Often returns `http_403`: say Reddit is unavailable and continue.
 - `voc_fetch_url` on 1-3 public forum threads, review pages or Q&A pages the user names.
-- Your own comments: run `comment-insights`, or reuse its clusters from `brand/audience.md`.
+- Your own comments: use `comment-insights`, or reuse its clusters from audience notes.
 
 **D. Worked for you (your breakouts)**
-- `meta_ig_list_media` (rowLimit about 1.2 x posts per day x 90; if the result is saved to a file, read it with code) + `meta_ig_media_insights` (batches of 25): `views, reach, shares, saved, comments` for every post; add `ig_reels_avg_watch_time` and `reels_skip_rate` for `mediaType: VIDEO` ids only (one image in the batch fails the whole call).
+- `meta_ig_list_media` (rowLimit about 1.2 x posts per day x 90; if the client makes a large result available separately, use that existing result) + `meta_ig_media_insights` (batches of 25): `views, reach, shares, saved, comments` for every post; add `ig_reels_avg_watch_time` and `reels_skip_rate` for `mediaType: VIDEO` ids only (one image in the batch fails the whole call).
 - `meta_page_posts` + `meta_page_post_insights`. LinkedIn posts carry no per-post numbers through Otto, so they can't count as breakouts.
-- Breakout = 2x your usual reach (median of posts at least 3 days old from the previous 28 days), or 2x your median shares/saves per 1,000 reach. Use `brand/winners.md` if it's current.
+- Breakout = 2x your usual reach (median of posts at least 3 days old from the previous 28 days), or 2x your median shares/saves per 1,000 reach. Use winning examples if it's current.
 
 If a whole source is missing, the topic score just has fewer possible signals; say which.
 
@@ -60,7 +59,7 @@ If a whole source is missing, the topic score just has fewer possible signals; s
 | Watched (others) | a supplied channel's video on it got 2x that channel's median views |
 | Complained | 3+ independent complaints/questions (Reddit, forums, your comments) |
 | Breakout | one of your posts on it was a breakout |
-| Sellable | it leads to something in `brand/offer.md` |
+| Sellable | it leads to something in offer details |
 
 Rank by score, then by search volume. Score 1 topics go to "untested ideas". A topic backed by only one post or one person stays a hypothesis.
 
@@ -70,7 +69,7 @@ Rank by score, then by search volume. Score 1 topics go to "untested ideas". A t
 
 ## 3. Output
 
-**Visual (default):** build a visual report from the JSON in `dashboard-data.md`. `blocks`: a `stats` block (topics scored, sources used), a wide `table` of ranked topics (topic, score, the signals that fired, and a `pill` column Take / Adapt / Skip), then `cards` for the top 5 with their evidence, and a `list` of sources that were unavailable. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual report from the JSON in the accompanying dashboard description. `blocks`: a `stats` block (topics scored, sources used), a wide `table` of ranked topics (topic, score, the signals that fired, and a `pill` column Take / Adapt / Skip), then `cards` for the top 5 with their evidence, and a `list` of sources that were unavailable. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 
 ```markdown
@@ -94,6 +93,6 @@ Sources: GSC <n queries> · YouTube own <n videos> / others <n videos from n cha
 
 ## Never
 
-- Invent search volumes, view counts or complaints. Every cell in the table comes from a pull or a paste.
+- Invent search volumes, view counts or complaints. Every cell in the table comes from retrieved data or content shared by the user.
 - Present another creator's video as something to re-upload or script word for word.
 - Add software or scrape accounts for the user.

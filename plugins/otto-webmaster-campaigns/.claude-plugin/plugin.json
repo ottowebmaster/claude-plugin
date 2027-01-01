@@ -1,7 +1,7 @@
 {
   "name": "otto-webmaster-campaigns",
   "displayName": "Otto Webmaster Campaigns",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Plan and retrospect campaigns, creator collabs, and tracked links with Otto Webmaster and your connected ads and site data.",
   "author": {
     "name": "Otto Webmaster"

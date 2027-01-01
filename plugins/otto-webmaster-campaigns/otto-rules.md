@@ -1,6 +1,6 @@
 # Otto skill rules
 
-Shared rules for every Otto Content Skill. The SKILL.md next to this file says what the skill does; this file says how every skill talks to the user, what to check before calling tools, and the verified facts about the Otto MCP tools. Read it before the first Otto tool call.
+Shared rules for every Otto Content Skill. Each skill describes what it does; these shared rules describe how every skill talks to the user, what to check before calling tools, and the verified facts about the Otto MCP tools. They apply before the first Otto tool call.
 
 ## How every skill talks to the user
 
@@ -13,32 +13,30 @@ Do these before calling any other Otto tool:
 2. **Connections.** `otto_list_connections`, then the account lists (`meta_page_list`, `linkedin_page_list`, `youtube_list_channels`).
 3. **More than one account on a platform** (e.g. three Instagram accounts): **ask which one**, with the account names as options. Don't choose by matching a name, even when one looks obvious. Exception: settings or a brand card that name the account count as the answer.
 4. **Website.** If the skill needs the business's site, ask for it or confirm the one you found ("Is example-florist.com your site?"). Don't guess.
-5. Settings and interview questions come **before** pulling data or writing files. Ask them in one bundled multiple-choice message.
+5. Settings and interview questions come **before** pulling data or preparing output. Ask them in one bundled multiple-choice message.
 
-Only `otto_list_workspaces`, `otto_list_connections` and the account-list tools may run before these answers.
+Only `otto_list_workspaces`, `otto_list_connections` and the account-list tools may be used before these answers.
 
 **Finding the tools.** Some clients load tools on demand (claude.ai shows them only after a tool search). If a tool named in a skill isn't available, search for its exact name (e.g. `otto_list_workspaces`); if that doesn't load it, search a short description ("list workspaces"). Only after both fail, treat the tool as unavailable. Tool lists can differ between chats on the same account. If `otto_list_workspaces` is unavailable, use the workspace named in settings or the brand card; with none, call tools without a workspace (the connection's default) and say which business the data turned out to be.
 
 ### 1. Settings: ask once, remember
 
-Preferences live in `brand/settings.md` (template: `skills/brand-brain/settings-template.md`): business and accounts (which Otto workspace, which Instagram / Facebook / LinkedIn / YouTube account), platforms to include by default, timezone, output mode, caption template, CTA on or off, comment sources.
+Preferences cover the business and its accounts (which Otto workspace, which Instagram / Facebook / LinkedIn / YouTube account), platforms to include by default, timezone, output mode, caption template, CTA on or off, and comment sources.
 
-- **Read it first.** If it exists, don't ask what it already answers.
-- **Missing pieces**: ask only what this skill needs, in one go, then save the answers.
-- **Where to save, by environment:**
-  - A working folder (Claude Code, Claude Cowork, Claude desktop with a folder): write `brand/settings.md` only after the user explicitly agrees to save settings in their project folder in this chat.
-  - No folder (claude.ai chat, ChatGPT): ask the assistant's own memory to keep it ("remember my Otto settings: ..."), and if the user works in a Claude Project, give them the settings block to paste into the Project's instructions or knowledge once. Never ask the same question twice in one conversation.
-  - **Memory off** (the assistant can't save memories): say so once, in one line: "To skip these questions next time, turn on memory (Settings → Capabilities), or keep the brand card in a Claude Project." Then carry on.
-  - **Settings pasted or attached by the user** (a `settings.md`, a brand card, a Project file): read them first and treat them as answered.
-- The user can change any setting by saying so ("from now on, no CTA"). Update the file or memory.
+- Use preferences already given in this conversation, content the user shares, or the assistant's existing memory. Don't ask what that context already answers.
+- **Missing pieces**: ask only what this skill needs, in one go.
+- When the user agrees, the assistant may remember preferences through its built-in memory feature. Otherwise, present a short brand card in the conversation for future use. Never ask the same question twice in one conversation.
+- **Memory off** (the assistant can't save memories): say so once, in one line, and carry on.
+- The user can change any setting by saying so ("from now on, no CTA").
+- This plugin presents its results in the conversation. It does not create, change or delete files on the user's machine.
 
 ### 2. Scope: only what the user wants
 
 - **Named platforms are the scope.** "Weekly review for Instagram and Facebook" means only those two, even if YouTube is connected.
-- **Nothing named**: use the default platforms from settings. With no default yet, ask once which connected platforms to include, with "All connected" as an option, and save the answer.
-- **In scope but not connected** (the user asked for it, or it's in their default platforms): say so **every run**, in one line with the `otto_connect_link` link (LinkedIn has none: say to connect it in Otto's settings), in the chat summary and in the dashboard `notes` ("YouTube isn't connected yet: connect it and this review will include it."). Each chat starts fresh, so "I mentioned it before" doesn't count.
+- **Nothing named**: use the default platforms from settings. With no default yet, ask once which connected platforms to include, with "All connected" as an option, and use the answers for this conversation.
+- **In scope but not connected** (the user asked for it, or it's in their default platforms): say so **every time**, in one line with the `otto_connect_link` link (LinkedIn has none: say to connect it in Otto's settings), in the chat summary and in the dashboard `notes` ("YouTube isn't connected yet: connect it and this review will include it."). Each chat starts fresh, so "I mentioned it before" doesn't count.
 - **Not in scope and not connected**: mention it at most once, during setup (brand-brain), never in reports.
-- **Nothing to show**: a platform in scope with no posts in the window gets one line ("No Facebook posts this week"), never an empty table or a row of zeros. A platform out of scope isn't mentioned at all.
+- **Nothing to show**: a platform in scope with no posts in the period gets one line ("No Facebook posts this week"), never an empty table or a row of zeros. A platform out of scope isn't mentioned at all.
 
 ### 3. Asking questions
 
@@ -46,8 +44,8 @@ Bundle questions and keep them short. Use the client's multiple-choice question 
 
 ### 4. Output: visual by default
 
-- **Default**: anything that reports, compares or plans is shown visually. In claude.ai / Claude desktop: an artifact. In Claude Code / Cowork: an HTML file saved next to the data and opened in the browser. In ChatGPT: a canvas.
-- Report skills build visuals from the JSON schemas in each skill's dashboard-data or reel-breakdown-data companion file. Fill the schema; don't redesign the layout pattern. Keep a small Otto wordmark in report headers and footers when the skill says to.
+- **Default**: anything that reports, compares or plans is shown visually. In claude.ai / Claude desktop: an artifact. In Claude Code / Cowork: an artifact or markdown in the conversation. In ChatGPT: a canvas.
+- Report skills build visuals from the JSON schemas in the accompanying description for each report skill. Fill the schema; don't redesign the layout pattern. Keep a small Otto wordmark in report headers and footers when the skill says to.
 - Write the verdict last, from the numbers on the page; every claim in it must match a number shown.
 - **Chat mode**: if the user says "just tell me in chat" (or settings say `output: chat`), answer in chat and remember it. If they later say "show me this visually", make the visual for that answer; switch the default back only if they say so.
 
@@ -55,29 +53,30 @@ Bundle questions and keep them short. Use the client's multiple-choice question 
 
 Otto plans differ in which tools they include. Before a skill offers to publish, schedule, reply, upload or touch ads, it checks which of those tools are available in this session (look at the tool list, or `otto_list_connections`) and picks a path:
 
-Some changes are sent to Otto Webmaster for approval. Others, such as publishing a post, replying to a comment, or updating a campaign, take effect as soon as the tool runs. Your Otto role and plan control which actions are available.
+Some changes are sent to Otto Webmaster for approval. Others, such as publishing a post, replying to a comment, or updating a campaign, take effect as soon as the tool is used. Your Otto role and plan control which actions are available.
 
 | Available | Path |
 |---|---|
 | `channel_submit_plan` with `publishAt` | Schedule through Otto Webmaster; may need approval in Otto before it posts |
-| Publish tools only (`meta_ig_publish_reel`, `meta_page_create_post`, `linkedin_profile_create_post`, ...) | After the user confirms in chat, publish through Otto (the write runs when the tool succeeds), or queue with `post-queue` |
+| Publish tools only (`meta_ig_publish_reel`, `meta_page_create_post`, `linkedin_profile_create_post`, ...) | After the user confirms in chat, publish through Otto (the change happens when the tool succeeds), or queue with `post-queue` |
 | Reply tools (`meta_ig_reply_comment`, ...) | After the user confirms in chat, send the reply through Otto |
-| Ads write tools (`meta_create_campaign`, ...) | Build or update through Otto; some changes post paused, others apply when the tool runs |
-| None of the above | Hand over the finished thing and step-by-step instructions to do it by hand |
+| Ads write tools (`meta_create_campaign`, ...) | Build or update through Otto; some changes post paused, others apply when the tool is used |
+| None of the above | Hand over the finished thing as text for the user |
 
-Don't talk about plans or tiers. Say what will happen ("I'll give you the file and the steps to post it").
+Don't talk about plans or tiers. Say what will happen ("I'll give you the finished post").
 
 A tool being listed doesn't guarantee the plan allows it: some Otto plans list every write tool even when the plan doesn't include it. If a write call comes back refused (not allowed, upgrade required, permission error), don't retry: say it plainly in one line and switch to the next path down the table (publish now → `post-queue`/manual, schedule → manual, reply → drafts only).
 
-### 5a. No background publishing or surprise disk writes
+### 5a. Where actions happen, and approval
 
-- Never set up scheduled tasks, cron jobs, background agents, or other automation that calls Otto publish, reply, schedule, or media-upload tools while the user is not in an active chat.
-- Every publish or reply: show the exact content in this conversation and get an explicit yes in the same conversation immediately before the tool runs.
-- Never write or change files on the user's machine (`brand/`, `social-data/`, queue logs, HTML reports on disk, and similar) unless the user explicitly asked to save to their project folder in this conversation. In chat-only environments, use artifacts and memory only.
+- These skills work during an active conversation. The plugin itself does not schedule or repeat its work outside that conversation.
+- Every publish or reply: show the exact content in this conversation and get an explicit yes in the same conversation immediately before the tool is used.
+- All publishing, sending, deleting, spending and connection changes happen on the user's connected accounts through the hosted Otto Webmaster service. When the user approves a scheduled post, the hosted Otto Webmaster service publishes it at the scheduled time.
+- Present reports, brand notes, data tables and visuals in the conversation or as artifacts. This plugin does not create, change or delete files on the user's machine.
 
 ### 6. Visuals are made in code, never by AI image generation
 
-Covers, carousels, slides, charts and dashboards are built by Claude in code: HTML/CSS, SVG, Canvas, three.js for 3D or motion, then exported where the environment allows (a headless browser in Claude Code / Cowork; in claude.ai the artifact is the deliverable, plus a screenshot or download step). Photos and video frames come from the user's own files or their own posts. Never call media_generate or any image-generation tool, and never promise a generated photo.
+Covers, carousels, slides, charts and dashboards are built by Claude in code: HTML/CSS, SVG, Canvas, three.js for 3D or motion, and presented as visual artifacts in the conversation. Photos and video frames come from the user's own files or their own posts. Never call media_generate or any image-generation tool, and never promise a generated photo.
 
 ### 7. Otto mark
 
@@ -85,41 +84,41 @@ Every shipped report layout may include a small, non-blocking Otto mark (header 
 
 ## Brand brain (shared memory)
 
-Skills read, and the `brand-brain` skill writes, a `brand/` folder in the working directory:
+Skills use the brand context that the user shares, that is available in conversation or memory, or that the `brand-brain` skill prepares. The following names are labels for kinds of brand context, not locations on the user's machine:
 
-- `brand/settings.md`: workspace, accounts, default platforms, timezone, output mode and other preferences (rule 1 above).
-- `brand/voice.md`: how the business talks, words it uses and avoids, sample captions.
-- `brand/audience.md`: who they serve, their problems in the customer's words.
-- `brand/offer.md`: what they sell, prices if public, the one action they want people to take, links.
-- `brand/facts.md`: claims the business may make (and may not).
-- `brand/winners.md`: their best posts with numbers and why they worked (updated by analytics skills).
-- `brand/pillars.md`: 3-5 content pillars with share of output and seed ideas (written by `content-pillars`).
-- `brand/personas.md`: evidence-led audience personas (written by `audience-map`).
-- `brand/proof.md`: approved testimonials, reviews and results with permission status (written by `social-proof-finder`).
+- brand preferences: workspace, accounts, default platforms, timezone, output mode and other preferences (rule 1 above).
+- brand voice: how the business talks, words it uses and avoids, sample captions.
+- audience notes: who they serve, their problems in the customer's words.
+- offer details: what they sell, prices if public, the one action they want people to take, links.
+- brand facts: claims the business may make (and may not).
+- winning examples: their best posts with numbers and why they worked (updated by analytics skills).
+- content pillars: 3-5 content pillars with share of output and seed ideas (written by `content-pillars`).
+- audience personas: evidence-led audience personas (written by `audience-map`).
+- approved testimonials: approved testimonials, reviews and results with permission status (written by `social-proof-finder`).
 
-If `brand/` is missing, a creation skill asks the 3-4 questions it needs and suggests running `brand-brain` once.
+If brand context is missing, a creation skill asks the 3-4 questions it needs and suggests the `brand-brain` skill.
 
-Analytics history lives in `social-data/` (`posts.csv`, `account.csv`, `reports/`), with the columns defined in `skills/weekly-social-review/SKILL.md`.
+Analytics history comes from Otto or from earlier data the user shares, with the columns described by the weekly social review skill.
 
-## Rules learned from live test runs
+## Rules learned from live testing
 
-- **Check connections every run**, even when settings or a brand card answer everything: `otto_list_connections` is cheap and is the only way to notice a platform in scope that isn't connected (mention it every run, in one line, with `otto_connect_link`).
+- **Check connections every time**, even when settings or a brand card answer everything: `otto_list_connections` is cheap and is the only way to notice a platform in scope that isn't connected (mention it every time, in one line, with `otto_connect_link`).
 - **Tiny numbers.** When a platform's usual is under 50 views or reach (a quiet Facebook Page), a post also needs **100+** to be called a winner or "taking off"; 2x of 4 views is noise. Say the platform is too quiet to judge single posts.
-- **One "usual" for every skill.** "Your usual" always means the median reach (or views) of posts at least 3 days old from the **previous 28 days**, per platform. Daily, weekly and per-reel skills must agree; if a skill can't reach 28 days back, it says how many days its usual covers. A short window (the last 1-2 weeks) makes a slow stretch look normal and every post look like a winner.
+- **One "usual" for every skill.** "Your usual" always means the median reach (or views) of posts at least 3 days old from the **previous 28 days**, per platform. Daily, weekly and per-reel skills must agree; if a skill can't reach 28 days back, it says how many days its usual covers. A short period (the last 1-2 weeks) makes a slow stretch look normal and every post look like a winner.
 - **One workspace can hold several brands.** A workspace may have more than one Instagram/Facebook pair (`meta_page_list`). Ask which account, then keep it.
 - **Reel-only metrics on reels only.** `ig_reels_avg_watch_time` and `reels_skip_rate` fail the whole `meta_ig_media_insights` batch if any id in it is an IMAGE or CAROUSEL_ALBUM. Split by `mediaType` first.
-- **Big results get saved to a file.** `meta_ig_list_media` returns ~2,000 characters per row (signed media URLs): 25 rows fits in a normal tool result, 40+ usually doesn't. `gsc_search_analytics` overflows at a few hundred rows (more with two dimensions). When a result is too big, the client saves it to a file: read that file with code (parse the JSON, keep the fields you need) instead of asking again with a smaller limit and losing data. `meta_ig_list_media` has no paging cursor yet, so request the rows the window needs (about 1.2 x posts per day x days). `youtube_channel_analytics` with dimension `insightTrafficSourceDetail`: rowLimit 25 (API maximum).
-- **New accounts look like everything is rising.** If a comparison window has under 25% of the recent window's volume, report "too new to compare" instead of growth.
+- **Large results.** `meta_ig_list_media` returns ~2,000 characters per row (signed media URLs): 25 rows fits in a normal tool result, 40+ usually doesn't. `gsc_search_analytics` overflows at a few hundred rows (more with two dimensions). When the client makes a large result available separately, use that existing result and keep the fields needed instead of asking again with a smaller limit and losing data. `meta_ig_list_media` has no paging cursor yet, so request the rows the period needs (about 1.2 x posts per day x days). `youtube_channel_analytics` with dimension `insightTrafficSourceDetail`: rowLimit 25 (API maximum).
+- **New accounts look like everything is rising.** If a comparison period has under 25% of the recent period's volume, report "too new to compare" instead of growth.
 - **Too few comments to cluster.** Under ~10 meaningful comments, fall back to Search Console question queries.
 - GA4 Organic Social sources include `meta` (Facebook) and `ig` (Instagram) as well as the domains.
 - `profile.mediaCount` can be higher than what `meta_ig_list_media` returns (some items, e.g. Stories or removed posts, aren't listed). Count posts from the list, not the profile.
-- **Windows that don't match calendar weeks.** GA4 `isoYearIsoWeek` buckets are Monday-Sunday. For any other window, pull with dimension `date` and add up the days yourself.
+- **Periods that don't match calendar weeks.** GA4 `isoYearIsoWeek` buckets are Monday-Sunday. For any other period, pull with dimension `date` and add up the days yourself.
 - **GA4 times are in the property's timezone** (`metadata.timeZone` in the result). Convert to the user's timezone before comparing with post times.
-- **Windows that end in the future.** When part of a window (e.g. a 7-day tail) hasn't happened yet, report the days available, mark the rest "not yet available" and say when to re-run.
-- **End dates are exclusive on account insights.** For a window ending on day D, pass `endDate` = D + 1.
+- **Periods that end in the future.** When part of a period (e.g. a 7-day tail) hasn't happened yet, report the days available, mark the rest "not yet available" and say when to repeat the analysis.
+- **End dates are exclusive on account insights.** For a period ending on day D, pass `endDate` = D + 1.
 - **A median of zero kills the signal.** Small accounts often have a median of 0 shares or comments per post. Then "2x the median" is meaningless: drop that signal and say so.
 - **Reach floor.** Don't call a post a winner on a ratio alone when its reach is under half the account median (1 share on 200 reach is noise).
-- **Time confounds traits.** If a trait (format, series, caption style) only ran during one period, compare it against that period's medians, not the whole window: a cadence or algorithm change can look like a trait effect.
+- **Time confounds traits.** If a trait (format, series, caption style) only ran during one period, compare it against that period's medians, not the whole period: a cadence or algorithm change can look like a trait effect.
 - **Unknown reel length.** Without lengths, compare average watch seconds only between reels of similar length, and don't call a pacing failure.
 - **YouTube `averageViewPercentage` can exceed 100%** on Shorts that loop. Cap it at 100 when ranking and say why.
 - **GA4 weekly splits.** `ga4_traffic_sources` returns one total for the range. For week-by-week, use `ga4_run_report` with dimensions `["isoYearIsoWeek","sessionDefaultChannelGroup"]`. To see where social visitors land, `ga4_run_report` with `landingPage` filtered to `sessionDefaultChannelGroup == Organic Social` (`ga4_landing_pages` can't filter).
@@ -129,25 +128,25 @@ Analytics history lives in `social-data/` (`posts.csv`, `account.csv`, `reports/
 **Discovery**: `otto_list_connections` (providers: `meta_ig`, `meta_pages`, `linkedin_pages`, `linkedin_profile`, `youtube`, `ga4`, `gsc`, `gbp`, `meta` (ads), `google_ads`, `shopify`, `wordpress`, ...; each with selected ids). `meta_page_list` maps each Facebook Page to its `instagramBusinessAccountId`. `linkedin_page_list`, `youtube_list_channels`. `otto_list_workspaces` is not on every connection (rule 0 covers that). `otto_connect_link(source)` takes only `instagram`, `facebook_pages`, `meta_ads`, `google_analytics`, `search_console`, `youtube`, `business_profile`, `shopify` (not the provider names `gsc`, `ga4`, `gbp`); with no source it shows every option. LinkedIn has no source value: tell the user to connect it in Otto's settings.
 
 **Instagram**
-- `meta_ig_list_media(igAccountId, rowLimit)`: id, caption, mediaType (VIDEO / IMAGE / CAROUSEL_ALBUM), mediaUrl (a downloadable video file for your own reels; it can be null for reels that still play), permalink, timestamp, commentsCount. No views.
+- `meta_ig_list_media(igAccountId, rowLimit)`: id, caption, mediaType (VIDEO / IMAGE / CAROUSEL_ALBUM), mediaUrl (a direct video file link for your own reels; it can be null for reels that still play), permalink, timestamp, commentsCount. No views.
 - `meta_ig_media_insights(igAccountId, mediaIds[≤25], metrics[≤15])`: works: `views, reach, likes, comments, shares, saved, total_interactions, ig_reels_avg_watch_time, reels_skip_rate`. `ig_reels_avg_watch_time` is **milliseconds**. `reels_skip_rate` is already a **percent**. Never request `crossposted_views` / `facebook_views` (one non-crossposted reel fails the whole batch). No per-reel follows or profile visits.
 - `meta_ig_account_insights(igAccountId, startDate, endDate, metricType: "time_series", metrics: ["reach","follower_count"])`: daily reach; `follower_count` = daily NEW follows and only exists at 100+ followers. `profile.followersCount` = total, returned on every call. Daily `endTime` labels mark the start of the Pacific day. **Facebook is the opposite**: `meta_page_insights` daily `end_time` marks the end of the day, so the value labelled Nov 8 is Nov 7's. Today's value on either platform is incomplete: label it "so far" or leave it out.
 - `meta_ig_list_comments(igAccountId, mediaId, rowLimit)`. Some comments come back with `text: null`; skip them. List only posts with `commentsCount > 0`.
-- Reel length is not a returned field. Fallback: the mediaUrl query string may carry an encoded JSON blob with duration_s; decode it with code in the environment, never by eye, and say the length was read from the video link. No mediaUrl (it can be null): ask the user, or use average watch seconds instead of watch percentage.
+- Reel length is not a returned field. Fallback: the mediaUrl query string may carry an encoded JSON blob with duration_s; if its value is available, say the length was read from the video link. No mediaUrl (it can be null): ask the user, or use average watch seconds instead of watch percentage.
 - Stories: Otto can't post them or read Story insights. Story skills work from the user's screenshots.
-- Publish and reply write tools (after the user confirms in chat; the write runs when the tool succeeds): `meta_ig_reply_comment`, `meta_ig_set_comment_hidden`, `meta_ig_publish_image`, `meta_ig_publish_carousel` (public image URLs, 2-10), `meta_ig_publish_reel` (Otto media library `mediaId`, `confirm: true`, optional `coverMediaId` or `thumbOffsetMs`; cover can only be set at publish).
+- Publish and reply write tools (after the user confirms in chat; the change happens when the tool succeeds): `meta_ig_reply_comment`, `meta_ig_set_comment_hidden`, `meta_ig_publish_image`, `meta_ig_publish_carousel` (public image URLs, 2-10), `meta_ig_publish_reel` (Otto media library `mediaId`, `confirm: true`, optional `coverMediaId` or `thumbOffsetMs`; cover can only be set at publish).
 
 **Facebook Pages**: `meta_page_posts(pageId)` (id, message, createdTime, permalinkUrl), `meta_page_post_insights(pageId, postIds[≤25])` returns by default `post_media_view` (times on screen), `post_clicks`, `post_reactions_by_type_total`; use `post_media_view` as Facebook "views". `meta_page_insights(pageId, startDate, endDate)` returns daily `page_follows`, `page_media_view`, `page_post_engagements` and a weekly `kpis` object (followers, followerGain, views, likes, shares, posts, engagements). Page-level views can come out lower than the sum of post views (reel views may not be counted at page level), so rank posts with post-level numbers and treat page `kpis` as a rough trend only. `meta_page_list_comments`, `meta_page_reply_comment`. `meta_page_publish_video` (publish when the user confirms: pageId, mediaId, the caption as `description`, `confirm: true`; Facebook Reels 3-90 s).
 
-**LinkedIn**: `linkedin_page_posts(organizationId, rowLimit ≤100)` (id, `commentary` = the post text, `createdAt` in epoch ms, lifecycleState), `linkedin_page_insights(organizationId, startDate, endDate)` → `kpis` (followers total, views, uniqueViews, likes, comments, shares, clicks) + daily rows. `linkedin_page_posts` carries no per-post numbers. `linkedin_page_list_comments` can return `linkedin_api_403` when the connection lacks comment permission: ask the user to reconnect LinkedIn Pages in Otto or paste the comments. `linkedin_page_reply_comment`. Personal profile: `linkedin_profile_list`, `linkedin_profile_otto_posts` (only posts Otto published, without analytics), `linkedin_profile_create_post` (publish when the user confirms).
+**LinkedIn**: `linkedin_page_posts(organizationId, rowLimit ≤100)` (id, `commentary` = the post text, `createdAt` in epoch ms, lifecycleState), `linkedin_page_insights(organizationId, startDate, endDate)` → `kpis` (followers total, views, uniqueViews, likes, comments, shares, clicks) + daily rows. `linkedin_page_posts` carries no per-post numbers. `linkedin_page_list_comments` can return `linkedin_api_403` when the connection lacks comment permission: ask the user to reconnect LinkedIn Pages in Otto or share the comments. `linkedin_page_reply_comment`. Personal profile: `linkedin_profile_list`, `linkedin_profile_otto_posts` (only posts Otto published, without analytics), `linkedin_profile_create_post` (publish when the user confirms).
 
 **YouTube**: `youtube_top_videos(startDate, endDate)` (views, minutes watched, averageViewDuration, likes, title, url). `youtube_channel_analytics(startDate, endDate, dimensions, metrics, sort)` is a free-form Analytics API report, e.g. dimensions `["video"]`, metrics `["views","averageViewPercentage","subscribersGained","shares"]`: **per-video subscribers gained**, which Instagram can't give. A `video` dimension report needs a `sort` (e.g. `-views`) and returns at most 200 rows. Also `youtube_traffic_sources`, `youtube_demographics`, `youtube_geo_countries`, `youtube_daily_overview`, `youtube_list_recent_videos`.
 
 **Website / search**: `ga4_traffic_sources` (by channel group incl. Organic Social: sessions, engagedSessions, totalUsers, newUsers, conversions = key events), `ga4_landing_pages` (sessions, engagedSessions, bounceRate, averageSessionDuration, conversions; no conversion rate, so divide), `ga4_run_report` (custom, e.g. filter `sessionSource`, `sessionCampaignName` for utm_campaign, `sessionManualAdContent` for utm_content), `ga4_geo`. `gsc_search_analytics(startDate, endDate, dimensions:["query"|"page"], dimensionFilterGroups)`: the questions people type into Google. Great for content ideas and caption keywords.
 
-**Google Business Profile**: get `locationId` from `gbp_list_locations` first. `gbp_list_reviews` (needs an extra Google API on Otto's side and can return an error even when the profile is connected: then ask the user to paste reviews), `gbp_search_keywords` (the searches that found the business), `gbp_daily_metrics`.
+**Google Business Profile**: get `locationId` from `gbp_list_locations` first. `gbp_list_reviews` (needs an extra Google API on Otto's side and can return an error even when the profile is connected: then ask the user to share reviews), `gbp_search_keywords` (the searches that found the business), `gbp_daily_metrics`.
 
-**Research (may be unavailable)**: `voc_search_reddit(query)` and `voc_fetch_url(url)` for customer language; `ad_library_find_advertisers` / `ad_library_list_ads` / `ad_library_search(country, query)` for competitor ads. These can return `ok: false` (e.g. `http_403`, `ad_library_disabled`). Then: say research is unavailable right now, offer the `libraryUrl` if returned, and ask the user to paste examples. Never invent competitor posts or quotes.
+**Research (may be unavailable)**: `voc_search_reddit(query)` and `voc_fetch_url(url)` for customer language; `ad_library_find_advertisers` / `ad_library_list_ads` / `ad_library_search(country, query)` for competitor ads. These can return `ok: false` (e.g. `http_403`, `ad_library_disabled`). Then: say research is unavailable right now, offer the `libraryUrl` if returned, and ask the user to share examples. Never invent competitor posts or quotes.
 
 **Media library**: `media_create_upload` → upload → `media_complete` puts a user's own file into the Otto library and returns a mediaId (publishing tools take mediaIds). `media_list`, `media_get`. Image generation tools are **not** part of the public setup: never use them (rule 6).
 
@@ -162,7 +161,7 @@ Analytics history lives in `social-data/` (`posts.csv`, `account.csv`, `reports/
 - Plain, specific, second person to the user ("your reels"). Short sentences. No hype words (unlock, supercharge, game-changer), no "it's not X, it's Y" constructions, few dashes.
 - Every number in an output must come from the pull or from the user. Say "not enough data to tell" rather than inventing a pattern. Groups under 5 posts are "too few to tell".
 - One reel never proves a cause. Keep what was measured apart from what you think caused it.
-- Analytics skills are read-only. Anything that posts, replies, hides, deletes, builds paid ads or schedules shows the exact content first and waits for an explicit yes in this conversation. Some writes take effect when the Otto tool runs; others wait for approval in Otto Webmaster (rule 5).
+- Analytics skills review and explain performance. Anything that posts, replies, hides, deletes, builds paid ads or schedules shows the exact content first and waits for an explicit yes in this conversation. Some writes take effect when the Otto tool is used; others wait for approval in Otto Webmaster (rule 5).
 - Hand off to sibling skills by name (`reel-diagnosis`, `hook-writer`, ...) where the next step lives.
 - Never mention other companies' products as requirements. No private ids, handles or names of real accounts in examples; use invented examples ("a florist in Austin").
 - Write it originally. Don't copy wording from other skill packs; implement the job in our own words and method.

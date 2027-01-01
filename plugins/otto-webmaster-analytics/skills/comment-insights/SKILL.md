@@ -9,29 +9,28 @@ license: MIT
 
 Your audience writes your content plan in the comments. This skill reads them at scale, counts what repeats, and keeps their exact words so hooks and captions sound like the customer, not the brand. Every idea it returns traces back to real comments.
 
-Read-only on every platform. It never replies, hides or deletes. For replying to buyers, use `comment-to-lead`.
+This skill does not change connected platforms. It never replies, hides or deletes. For replying to buyers, use `comment-to-lead`.
 
-## 0. Setup
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing brand preferences from the conversation or the assistant's memory: workspace, accounts, output mode, `Comment sources`. Ask only what's missing and use the answers for this conversation. If the workspace has more than one Instagram or Facebook account (`meta_page_list`), ask which one.
+- **Sources (first use, or when `Comment sources` isn't set)**: check `otto_list_connections`, then ask one multiple-choice question listing only the sources this connection can read: Instagram (`meta_ig`), Facebook (`meta_pages`), LinkedIn (`linkedin_pages`), Google reviews (`gbp`), Reddit (only if `voc_search_reddit` is in the tool list), plus "All connected" first. Save the answer as `Comment sources`. If the user names sources in the request, use those for this use.
+- A source with nothing in the period gets one line ("No Facebook comments in this period"), never an empty table or a zero row. Out-of-scope sources aren't mentioned.
 
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or your memory of the user's Otto settings) first: workspace, accounts, output mode, `Comment sources`. Ask only what's missing and save the answers. If the workspace has more than one Instagram or Facebook account (`meta_page_list`), ask which one.
-- **Sources (first run, or when `Comment sources` isn't set)**: check `otto_list_connections`, then ask one multiple-choice question listing only the sources this connection can read: Instagram (`meta_ig`), Facebook (`meta_pages`), LinkedIn (`linkedin_pages`), Google reviews (`gbp`), Reddit (only if `voc_search_reddit` is in the tool list), plus "All connected" first. Save the answer as `Comment sources`. If the user names sources in the request, use those for this run.
-- A source with nothing in the window gets one line ("No Facebook comments in this window"), never an empty table or a zero row. Out-of-scope sources aren't mentioned.
-
-Read `brand/audience.md` and `brand/offer.md` if present. Window: the last 90 days of posts, or the last 50 posts per platform, whichever is more. Ask whether to include DMs or sales-call notes the user can paste (Otto can't read DMs).
+Use audience notes and offer details if present. Period: the last 90 days of posts, or the last 50 posts per platform, whichever is more. Ask whether to include DMs or sales-call notes the user can share (Otto can't read DMs).
 
 ## 1. Pull (only the sources in `Comment sources`)
 
 **Instagram**
-1. `meta_ig_list_media` (rowLimit about 1.2 x posts per day x 90; if the result is saved to a file, read it with code). Keep posts with `commentsCount` > 0; sort by `commentsCount` descending so the busiest threads come first.
+1. `meta_ig_list_media` (rowLimit about 1.2 x posts per day x 90; if the client makes a large result available separately, use that existing result). Keep posts with `commentsCount` > 0; sort by `commentsCount` descending so the busiest threads come first.
 2. `meta_ig_list_comments(mediaId, rowLimit 100)` for each. Fields: `text, username, timestamp, likeCount` (and `hidden`, if the result includes it).
 3. `text` can come back `null` (Meta withholds some comment text). Count those as "unreadable" and report how many; ask for a screenshot if a busy thread is mostly unreadable.
 
 **Facebook Page**: `meta_page_posts` (rowLimit about 1.2 x posts per day x 90, up to 100), then `meta_page_list_comments(postId)` on each post (the post list has no comment counts). Includes replies.
 
-**LinkedIn Page**: `linkedin_page_posts`, then `linkedin_page_list_comments(postId)`. This can fail with `linkedin_api_403` (the connection lacks comment permission). Then say so and ask the user to paste comments from their top 5 LinkedIn posts.
+**LinkedIn Page**: `linkedin_page_posts`, then `linkedin_page_list_comments(postId)`. This can fail with `linkedin_api_403` (the connection lacks comment permission). Then say so and ask the user to share comments from their top 5 LinkedIn posts.
 
-**Google reviews**: `gbp_list_reviews` (rowLimit 200). If the user wants reviews but `gbp` isn't connected, mention it every run, with `otto_connect_link` for `business_profile`. Reviews are the best source of objections that got resolved.
+**Google reviews**: `gbp_list_reviews` (rowLimit 200). If the user wants reviews but `gbp` isn't connected, mention it every time, with `otto_connect_link` for `business_profile`. Reviews are the best source of objections that got resolved.
 
 **Reddit (optional)**: `voc_search_reddit(query)` with 2-3 phrases a customer would use about the problem (not your brand name). Often returns `http_403`; then say Reddit is unavailable and continue. Keep Reddit apart: it's the wider market, not your audience.
 
@@ -51,7 +50,7 @@ Read `brand/audience.md` and `brand/offer.md` if present. Window: the last 90 da
 | Misread | they understood the post wrong |
 | Noise | tags of friends with no text, emojis, spam |
 
-**Too few to cluster?** Under 10 meaningful comments (after dropping noise) across all sources: say so, list them as-is, and switch the main source to Search Console question queries (`gsc_search_analytics`, dimension `query`, `includingRegex` on `^(how|what|why|can|does|is|where|when|which|who) `) and, if connected, Google reviews. Re-run once there are more comments.
+**Too few to cluster?** Under 10 meaningful comments (after dropping noise) across all sources: say so, list them as-is, and switch the main source to Search Console question queries (`gsc_search_analytics`, dimension `query`, `includingRegex` on `^(how|what|why|can|does|is|where|when|which|who) `) and, if connected, Google reviews. Repeat the analysis once there are more comments.
 
 **Step 2. Cluster** questions, objections and requests by the underlying need, not by wording. Name each cluster in the customer's words, not yours.
 
@@ -77,7 +76,7 @@ Rank by: confirmed > recurring > emerging, then by count.
 
 ## 3. Output
 
-**Visual (default):** build a visual report from the JSON in `dashboard-data.md`. `kpis`: comments read per source in scope, meaningful comments, clusters found. `blocks`: `bars` of clusters by count (note = recurring / emerging), `cards` for the top clusters (tag Recurring, Emerging or Confirmed; evidence = 2-3 verbatim phrases), and a `list` of FAQ drafts or post ideas. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual report from the JSON in the accompanying dashboard description. `kpis`: comments read per source in scope, meaningful comments, clusters found. `blocks`: `bars` of clusters by count (note = recurring / emerging), `cards` for the top clusters (tag Recurring, Emerging or Confirmed; evidence = 2-3 verbatim phrases), and a `list` of FAQ drafts or post ideas. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 
 ```markdown
@@ -92,16 +91,16 @@ Read: <n> comments on <n> posts, by source (only sources in scope that returned 
 
 ## FAQ draft
 **<question in their words>**
-<answer from brand/offer.md or facts; "[needs answer from you]" if unknown>
+<answer from offer details or facts; "[needs answer from you]" if unknown>
 
 ## Buying signals to answer
-<count and post links; run `comment-to-lead`>
+<count and post links; use `comment-to-lead`>
 
 ## Proof spotted
-<count; run `social-proof-finder`>
+<count; use `social-proof-finder`>
 ```
 
-**Update `brand/audience.md`**: show the user a short diff (new questions, objections and phrases, each with its count and date range) and append it only after they say yes. Keep it dated so old clusters can age out.
+**Suggested audience notes**: show the user a short summary of new questions, objections and phrases, each with its count and date range, and include the approved notes in the updated brand context in the conversation only after they say yes.
 
 ## Never
 

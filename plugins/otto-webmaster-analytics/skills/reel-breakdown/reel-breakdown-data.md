@@ -1,9 +1,9 @@
 # Reel breakdown visual data format
 
-Build the breakdown page yourself from the JSON schema below (HTML artifact on claude.ai, markdown in chat, or a one-off HTML file the user saves outside this plugin). This folder does not ship an HTML template file.
+Build the breakdown page yourself from the JSON schema below (HTML artifact or markdown in the conversation).
 
 1. Structure the payload as JSON matching the schema below. Leave out keys you do not have.
-2. Show it as an artifact (claude.ai / Claude desktop), a user-saved report file in Claude Code / Cowork when allowed, or markdown in chat.
+2. Show it as an artifact (claude.ai / Claude desktop), or markdown in the conversation.
 
 **Frames.** One still per shot (from the middle of the shot) and hook stills at 0, 0.5, 1, 2, and 3 seconds. Store each as a compact inline thumbnail string in the frame field (about 200 px wide for shot rows, 240 px for hook stills; keep the whole payload near one megabyte, or use 160 px widths when there are many shots). When the user supplied screenshots only, use those for the hook section and leave frame off the shot rows; the timeline still shows the text.
 
@@ -49,7 +49,7 @@ Build the breakdown page yourself from the JSON schema below (HTML artifact on c
   "change": "One change to try next, changing one thing only.",
   "borrow": ["what's worth copying (other people's reels: structure, never their words)"],
   "leave": ["what not to copy"],
-  "notes": ["caveats: no audio transcript, baseline window, etc."]
+  "notes": ["caveats: no audio transcript, baseline period, etc."]
 }
 ```
 

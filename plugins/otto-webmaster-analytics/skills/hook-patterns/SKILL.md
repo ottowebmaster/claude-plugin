@@ -7,16 +7,15 @@ license: MIT
 
 # Hook patterns
 
-Your best hooks already exist; they're sitting in your own feed with numbers attached. This skill finds them, works out which **pattern** they share, and writes new hooks on the same skeleton. It never invents hooks from nothing (that's `hook-writer`) and never reuses someone else's line word for word. Read-only on every platform.
+Your best hooks already exist; they're sitting in your own feed with numbers attached. This skill finds them, works out which **pattern** they share, and writes new hooks on the same skeleton. It never invents hooks from nothing (that's `hook-writer`) and never reuses someone else's line word for word. This skill does not change connected platforms.
 
-## 0. Setup
-
-Follow the settings, scope and capability rules ("How every skill talks to the user" in this folder's `otto-rules.md`). In short:
-- Read `brand/settings.md` (or your memory of the user's Otto settings) first: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and save the answers.
-- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the window gets one line, never an empty table.
+## 0. Initial context
+Follow the settings, scope and capability rules ("How every skill talks to the user" in the shared Otto Webmaster rules). In short:
+- Use existing brand preferences from the conversation or the assistant's memory: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and use the answers for this conversation.
+- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the period gets one line, never an empty table.
 
 Then:
-- Read `brand/voice.md` (words to use and avoid) and `brand/winners.md` if they exist.
+- Use brand voice (words to use and avoid) and winning examples if they exist.
 - Ask: is the first spoken line usually different from the first caption line? If yes, ask for the spoken lines of the top and bottom 10 reels (or a transcript). Without them, rank caption hooks only and say so.
 - Optional: a CSV of other hooks (a competitor's, a swipe file). It's used only for pattern ideas, never ranked against your own numbers, and never copied.
 
@@ -27,7 +26,7 @@ Then:
 - **LinkedIn**: `linkedin_page_posts` has no per-post numbers. Its hooks (the text before "see more") are sorted into patterns but not ranked; say so.
 - **YouTube**: `youtube_channel_analytics` dimensions `["video"]`, metrics `["views","averageViewPercentage","shares"]`, sort `-views`, rowLimit 200; the title is the hook (titles from `youtube_top_videos` or `youtube_list_recent_videos`).
 
-Window: the last 90 days (or the 60 rows pulled), posts at least 3 days old. `ok: false` on a platform: say so and mine the rest.
+Period: the last 90 days (or the 60 rows pulled), posts at least 3 days old. `ok: false` on a platform: say so and mine the rest.
 
 ## 2. Extract the hook
 
@@ -66,7 +65,7 @@ If a hooks CSV was supplied, bucket it the same way and list which patterns appe
 
 For each of the top 5 proven hooks write 3 new versions. Rule: **keep the skeleton, change the words.**
 
-Keep from the original: its pattern, the order its clauses come in, any number (swapped only for another number that's true for this business, from `brand/facts.md` or the owner), roughly the same length and rhythm, the open question stays open (the payoff comes after the hook), the point of view.
+Keep from the original: its pattern, the order its clauses come in, any number (swapped only for another number that's true for this business, from brand facts or the owner), roughly the same length and rhythm, the open question stays open (the payoff comes after the hook), the point of view.
 
 Change: the topic noun, the verb, the emotional word, the specific detail.
 
@@ -79,11 +78,11 @@ proven:  "my client's poodle hadn't been brushed in 6 months. here's what we fou
  bad:    the original line again   (a repeat, not a remix)
 ```
 
-Check each remix against `brand/voice.md`. Flag any claim that needs a fact the person must confirm.
+Check each remix against brand voice. Flag any claim that needs a fact the person must confirm.
 
 ## 6. Output
 
-**Visual (default):** build a visual report from the JSON in `dashboard-data.md` (structure documented there). Show it as an artifact on claude.ai, markdown tables in chat, or a canvas on ChatGPT. Write the verdict last. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual report from the JSON in the accompanying dashboard description (structure documented there). Show it as an artifact on claude.ai, markdown tables in chat, or a canvas on ChatGPT. Write the verdict last. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 
 ```
@@ -112,4 +111,4 @@ Then: which remix to use first, and which pattern to stop using. Hand remixes to
 - Never ship someone else's hook verbatim, and never present the CSV's numbers as yours.
 - Never put a number in a remix that the business can't back up.
 - Never remix a hook that didn't perform; rank first.
-- Read-only: never publish, edit or schedule from this skill.
+- Scope of this skill: never publish, edit or schedule from this skill.

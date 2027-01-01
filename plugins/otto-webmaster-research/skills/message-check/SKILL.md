@@ -9,17 +9,16 @@ license: MIT
 
 Compares three things that should match and usually don't: **what you say** (site, bio, captions), **what people find you for** (search queries), and **what you can prove** (reviews, results). The output is one sentence you can defend, the proof behind it, and a list of phrases to drop. It does not invent a new identity; when proof is missing it stops at a diagnosis.
 
-Read-only. Proposed copy is shown, never published.
+This skill presents its results in the conversation. Proposed copy is shown, never published.
 
-## 0. Setup
-
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or your memory of the user's Otto settings) first: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and save the answers.
-- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the window gets one line, never an empty table.
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing brand preferences from the conversation or the assistant's memory: workspace, accounts, default platforms, timezone, output mode. Ask only what's missing, as one multiple-choice question, and use the answers for this conversation.
+- Scope is the platforms the user names; otherwise the default from settings; otherwise ask once, listing connected platforms plus "All connected". A platform in scope with nothing in the period gets one line, never an empty table.
 
 Then:
 - If the workspace has more than one Instagram or Facebook account (`meta_page_list`), ask which one.
-- Read `brand/offer.md`, `brand/audience.md`, `brand/facts.md` if present.
+- Use offer details, audience notes, brand facts if present.
 - Ask: the website URL, the action a stranger should take (book, call, buy, DM), and the 1-3 rivals a customer would compare you with. Ask for the current Instagram/LinkedIn bio text if you can't see it (Otto doesn't return bios).
 
 ## 1. Pull
@@ -34,7 +33,7 @@ Then:
 - If GSC isn't connected: `otto_connect_link` with source `search_console`, and continue without the "found for" column. Say the audit is weaker without it.
 
 **What you can prove**
-- `gbp_list_reviews` (often not connected; then skip), testimonials found on your site in the fetch above, and `brand/facts.md`. Or run `social-proof-finder` first.
+- `gbp_list_reviews` (often not connected; then skip), testimonials found on your site in the fetch above, and brand facts. Or use `social-proof-finder` first.
 
 **Rivals (light)**: `voc_fetch_url` on each rival's homepage only. For a deep look, use `competitor-watch`.
 
@@ -64,19 +63,19 @@ Then compare: the promise on your homepage vs the group that brings the most non
 
 **Step 3. Find the one thing.** Pick the claim that passes all four:
 1. Your audience uses words for it (in search queries or reviews).
-2. You can prove it (a review, a number in `brand/facts.md`, a visible result).
+2. You can prove it (a review, a number in brand facts, a visible result).
 3. At least one rival doesn't say it, or says it without proof.
 4. It leads naturally to the next action you want.
 
 Write it as: **For [who], [business] [does what outcome], because [proof].** Brackets you can't fill from evidence stay as `[needs proof: ...]`.
 
-**Step 4. Stress-test.** Could a rival paste it unchanged? Does a stranger understand every word? Is the proof real? Would the next action make sense right after reading it? Any "no" → revise or downgrade to a hypothesis.
+**Step 4. Stress-test.** Could a rival reuse it unchanged? Does a stranger understand every word? Is the proof real? Would the next action make sense right after reading it? Any "no" → revise or downgrade to a hypothesis.
 
 **Step 5. What to stop saying.** List phrases from your own copy that are: empty ("quality service", "passionate"), shared word-for-word with rivals, aimed at an audience search and reviews show you don't get, or claims you can't prove.
 
 ## 3. Output
 
-Default is visual: an artifact (claude.ai / Claude desktop), a user-saved HTML report in Claude Code / Cowork when file writes are allowed, or a canvas (ChatGPT), built in code with the sections below. If settings say `output: chat` or the user asks for chat, give the same content as markdown in chat.
+Default is visual: an artifact (claude.ai / Claude desktop), an artifact in Claude Code / Cowork, or a canvas (ChatGPT), built in code with the sections below. If settings say `output: chat` or the user asks for chat, give the same content as markdown in chat.
 
 ```markdown
 # Message check: <business> (<date>)
@@ -101,7 +100,7 @@ Confidence: high / medium / hypothesis. Why: <one sentence>.
 <claims you want to make but can't yet, and how to get the proof>
 ```
 
-Hand the line to `profile-check` (bio and link), `brand-brain` (save to `brand/offer.md` after the user agrees), and `content-pillars`.
+Hand the line to `profile-check` (bio and link), `brand-brain` (include in updated brand context after the user agrees), and `content-pillars`.
 
 ## Never
 

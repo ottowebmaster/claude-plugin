@@ -5,28 +5,35 @@
     "name": "Otto Webmaster",
     "url": "https://ottowebmaster.com"
   },
+  "metadata": {
+    "version": "0.2.5"
+  },
   "plugins": [
     {
       "name": "otto-webmaster-social",
       "source": "./plugins/otto-webmaster-social",
+      "version": "0.2.5",
       "description": "Create and plan social content: captions, carousels, reels, LinkedIn, posting plans.",
       "category": "marketing"
     },
     {
       "name": "otto-webmaster-analytics",
       "source": "./plugins/otto-webmaster-analytics",
+      "version": "0.2.5",
       "description": "Reviews, diagnostics, hooks, comments, and posting-time analysis.",
       "category": "marketing"
     },
     {
       "name": "otto-webmaster-research",
       "source": "./plugins/otto-webmaster-research",
+      "version": "0.2.5",
       "description": "Audience, topics, search demand, competitors, and the content-engine workflow.",
       "category": "marketing"
     },
     {
       "name": "otto-webmaster-campaigns",
       "source": "./plugins/otto-webmaster-campaigns",
+      "version": "0.2.5",
       "description": "Campaign briefs, retros, creator collabs, and UTM tracking.",
       "category": "marketing"
     }

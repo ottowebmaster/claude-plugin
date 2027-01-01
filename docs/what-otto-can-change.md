@@ -6,7 +6,7 @@ Otto Webmaster MCP tools read connected marketing accounts and can change live d
 
 **Roles:** Most customer-visible writes need org **reviewer** or **admin**. Blog volume and calendar tools need **admin**. OAuth connectors and bearer tokens are approved or created by an org **admin** only.
 
-**Tiers (workspace subscription):** On Otto Starter, tools can read data and publish organic social posts (Facebook, Instagram, LinkedIn organic, GBP local posts, saved post drafts). Other mutating tools return an upgrade notice. Comment and review replies from chat, ad edits, `channel_submit_plan`, scheduling moves, and AI image generation need higher tiers (Pro/Enterprise/Agency depending on the action). GBP review replies are **not** behind the Ads/Socials write lock—only read-and-post-only workspaces are refused from chat.
+**Tiers (workspace subscription):** On Otto Starter, tools can read data and publish organic social posts (Facebook, Instagram, LinkedIn organic, GBP local posts, saved post drafts). Other mutating tools return an upgrade notice. Comment and review replies from chat, ad edits, `channel_submit_plan`, scheduling moves, and AI image generation need higher tiers (Pro/Enterprise/Agency depending on the action). GBP review replies from chat are refused only on read-and-post-only workspaces.
 
 ### Publishing and posting
 
@@ -21,7 +21,7 @@ Otto Webmaster MCP tools read connected marketing accounts and can change live d
 
 - **Public comment replies:** Facebook, Instagram, and LinkedIn Page comment replies post immediately (`meta_page_reply_comment`, `meta_ig_reply_comment`, `linkedin_page_reply_comment`); no `confirm` parameter. They may be refused from chat on read-and-post-only workspaces; Facebook, Instagram, and LinkedIn Page replies also need expanded entitlements when social/ads writes are locked from chat.
 - **Comment hide/show:** Facebook and Instagram hide or unhide comments immediately (`meta_page_set_comment_hidden`, `meta_ig_set_comment_hidden`); no `confirm` parameter, with the same chat entitlement rules as public comment replies on those networks.
-- **Google Business Profile review replies:** Owner replies publish immediately (`gbp_reply_review`); no `confirm` parameter. Only read-and-post-only workspaces are refused from chat (GBP is not in the Ads/Socials write lock).
+- **Google Business Profile review replies:** Owner replies publish immediately (`gbp_reply_review`); no `confirm` parameter. Only read-and-post-only workspaces are refused from chat.
 - **Private Meta DMs:** One private reply per comment requires `confirm` (`meta_page_private_reply_comment`, `meta_ig_private_reply_comment`). `comment_automation_approve_reply` sends drafted public and/or private replies and requires `confirm`.
 - **Website forms:** `otto_forms_create_hook` creates a public form URL. Submissions forward to a Google Sheet or send a configured **email to the person who submitted** (`gmail_warmup` destination). Otto does not return submission bodies to the chat. `otto_forms_test_submit` sends a marked test row (not for email destinations).
 - There are **no** MCP tools to send arbitrary email campaigns or SMS.

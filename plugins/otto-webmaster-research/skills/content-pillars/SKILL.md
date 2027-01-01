@@ -7,29 +7,28 @@ license: MIT
 
 # Content pillars
 
-Decides the 3-5 themes the account posts about, using what people search for, what they ask in comments, what already performs and what the business sells. A pillar is a recurring subject the business has a clear stance on, one that leads viewers toward what it sells. Read-only; saves the result to `brand/pillars.md` for `posting-plan` and other skills.
+Decides the 3-5 themes the account posts about, using what people search for, what they ask in comments, what already performs and what the business sells. A pillar is a recurring subject the business has a clear stance on, one that leads viewers toward what it sells. It presents the result in the conversation for `posting-plan` and other skills.
 
-## 0. Setup
-
-Follow the settings, scope and capability rules ("How every skill talks to the user" in this folder's `otto-rules.md`). In short:
+## 0. Initial context
+Follow the settings, scope and capability rules ("How every skill talks to the user" in the shared Otto Webmaster rules). In short:
 - Call `otto_list_workspaces` if available. With several workspaces, ask which business, then keep it. If the workspace has more than one Instagram or Facebook account (`meta_page_list`), ask which one.
-- Read `brand/settings.md` (or memory) for workspace, accounts, default platforms and output mode. Ask only what's missing, in one multiple-choice message, and save the answers.
+- Use existing brand preferences (or memory) for workspace, accounts, default platforms and output mode. Ask only what's missing, in one multiple-choice message, and use the answers for this conversation.
 - Scope is the platforms the user names, else the defaults from settings. `otto_list_connections` to see what's connected.
-- Output is visual by default (artifact / HTML file / canvas) unless settings or the user say chat. `brand/pillars.md` is written either way.
-- Read `brand/offer.md`, `brand/audience.md`, `brand/winners.md` if they exist. Without `brand/offer.md`, ask: what you sell, who buys it, and what a viewer should do next.
-- If `brand/pillars.md` exists, this run is an update: compare against it.
+- Output is visual by default (artifact / markdown in the conversation / canvas) unless settings or the user say chat.
+- Use offer details, audience notes, winning examples if they exist. Without offer details, ask: what you sell, who buys it, and what a viewer should do next.
+- If existing content pillars are available, compare the new suggestions against them.
 
 ## 1. Pull the evidence (last 90 days unless told otherwise)
 
 | Signal | Pull |
 |---|---|
-| What strangers search | `gsc_search_analytics` dimensions `["query"]`, rowLimit 500 (if the result is saved to a file, parse it with code) |
+| What strangers search | `gsc_search_analytics` dimensions `["query"]`, rowLimit 500 (if the client makes a large result available separately, use that existing result) |
 | What locals search | `gbp_search_keywords` (rowLimit 200), local businesses only |
 | What performs | `meta_ig_list_media` (rowLimit about 1.2 x posts per day x 90; it has no paging, so say how many days it covered) → `meta_ig_media_insights` (batches of 25: `reach, views, shares, saved, comments, likes`); `meta_page_posts` → `meta_page_post_insights`; `linkedin_page_posts` (topics only: no per-post numbers); `youtube_top_videos` |
 | What people ask | `meta_ig_list_comments` on the top 10 posts; `meta_page_list_comments`; `linkedin_page_list_comments`; `gbp_list_reviews` for local businesses |
-| What sells | `brand/offer.md`, or `ga4_landing_pages` to see which offer pages get visits |
+| What sells | offer details, or `ga4_landing_pages` to see which offer pages get visits |
 
-Fallbacks: any source not connected or returning `ok: false` is listed as "missing" in the output, and the pillars rest on what's left. With fewer than two evidence types, say the pillars are a draft and suggest running `comment-insights` or connecting GSC (`otto_connect_link`). Never invent queries, comments or numbers.
+Fallbacks: any source not connected or returning `ok: false` is listed as "missing" in the output, and the pillars rest on what's left. With fewer than two evidence types, say the pillars are a draft and suggest using `comment-insights` or connecting GSC (`otto_connect_link`). Never invent queries, comments or numbers.
 
 ## 2. Cluster
 
@@ -61,10 +60,10 @@ Then write **out of scope**: 3-5 things the account will stop posting about, wit
 
 ## Output
 
-Save to `brand/pillars.md` (create `brand/` if missing) and show it:
+Present the content pillars in the conversation:
 
 ```
-# Content pillars (<date>, evidence window <dates>)
+# Content pillars (<date>, evidence period <dates>)
 Position: after ten posts, people should say "<one sentence>".
 Evidence used: GSC ✓/missing | GBP ✓/missing | IG ✓/missing | FB | LinkedIn | YouTube | comments | reviews
 
@@ -88,4 +87,4 @@ Hand off: `posting-plan` turns the pillars into dated posts and recurring series
 
 - Keep more than 5 pillars. If everything fits, the pillars aren't choosing anything.
 - Use invented search data or comments as evidence.
-- Quote a commenter by name or handle in `brand/pillars.md`; paraphrase.
+- Quote a commenter by name or handle in content pillars; paraphrase.

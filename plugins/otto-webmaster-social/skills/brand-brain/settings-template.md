@@ -1,6 +1,6 @@
-# brand/settings.md template
+# brand preferences template
 
-Copy this into `brand/settings.md` (or, with no folder, into the assistant's memory or a Claude Project's instructions). Fill only what the user told you; leave a line blank rather than guessing. Every skill reads it first and asks only for what's missing.
+This template describes preferences presented in the conversation. Fill only what the user told you; leave a line blank rather than guessing. Every skill reads it first and asks only for what's missing.
 
 ```markdown
 # Settings
@@ -21,7 +21,7 @@ Website (Search Console / GA4): <domain>
 ## Defaults
 Default platforms: <e.g. Instagram, Facebook / All connected>
 Timezone: <IANA name, e.g. Europe/London>
-Output: <visual | chat>          # visual = artifact / HTML file / canvas
+Output: <visual | chat>          # visual = artifact / canvas
 Caption template: <none, or the template below>
 CTA: <on | off | ask>             # ask = ask each time
 Account goal: <reach | followers | enquiries | site visits>

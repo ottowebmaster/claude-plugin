@@ -9,17 +9,16 @@ license: MIT
 
 A campaign is one outcome, one promise, one action, run across channels for a fixed time. This skill writes the brief everyone works from, with targets taken from what your accounts actually do, so nobody argues about made-up benchmarks later.
 
-The brief is always produced and is read-only work. Building ads is a separate, optional step (step 4): only if this Otto connection has Meta ads write tools, only paused, and only after an explicit yes. Otherwise the paid plan comes with step-by-step instructions for Meta Ads Manager.
+Preparing the brief does not change any connected account. Building ads is a separate, optional step (step 4): only if this Otto connection has Meta ads write tools, only paused, and only after an explicit yes. Otherwise the paid plan comes with step-by-step instructions for Meta Ads Manager.
 
-## 0. Setup
-
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or the assistant's memory) for workspace, accounts, default platforms and output mode. Ask only what's missing, in one bundled multiple-choice question, and save the answers.
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing brand preferences (or the assistant's memory) for workspace, accounts, default platforms and output mode. Ask only what's missing, in one bundled multiple-choice question, and use the answers for this conversation.
 - Plan only the channels the user named, else the defaults. `otto_list_connections` shows which of `meta_ig`, `meta_pages`, `linkedin_pages`, `ga4`, `meta` (ads; lists `selectedAdAccountIds`) are connected.
 - **Capability check** (for step 4 only): does this session have Meta ads write tools (`meta_create_campaign`, `meta_create_adset`, `meta_create_ad`, ...)?
-- Output is visual by default (artifact / HTML file / canvas) unless settings or the user say chat.
+- Output is visual by default (artifact / markdown in the conversation / canvas) unless settings or the user say chat.
 
-Also read `brand/offer.md`, `brand/audience.md`, `brand/facts.md`, `brand/voice.md`; if missing, ask and suggest `brand-brain`.
+Also use offer details, audience notes, brand facts, brand voice; if missing, ask and suggest `brand-brain`.
 
 Skill questions (only what data can't tell you): **what must change, by when** (e.g. 40 consultation bookings by 15 Dec), the offer and its deadline, the landing page, budget range for ads (or "none"), and anything legal or brand-sensitive.
 
@@ -29,7 +28,7 @@ Skill questions (only what data can't tell you): **what must change, by when** (
 - Instagram: `meta_ig_list_media` (rowLimit 60) + `meta_ig_media_insights` (batches of 25: `reach, views, shares, saved, comments, total_interactions`). Median reach per format (reel, carousel, image), median shares and saves per 1,000 reach, posts per week.
 - Facebook: `meta_page_posts` + `meta_page_post_insights`; `meta_page_insights` for weekly `kpis`.
 - LinkedIn: `linkedin_page_posts` + `linkedin_page_insights` (`kpis` and daily views; posts carry no per-post numbers).
-- `social-data/posts.csv` if it exists saves most of these calls.
+- Earlier post data shared by the user can replace most of these calls.
 
 **Website**: `ga4_list_key_events` (what counts as a conversion), then `ga4_traffic_sources` for sessions and key events by channel; `ga4_landing_pages` for the campaign page's sessions and conversions (conversion rate = conversions ÷ sessions; the tool doesn't return the rate).
 
@@ -45,8 +44,8 @@ Fallback: any `ok: false` is named in the brief under "Missing data" and the bri
 ## 2. Decide
 
 1. **One outcome, one number, one source.** "Bookings counted as GA4 key event X." If it can't be measured, change the goal or set up tracking first (`utm-builder`).
-2. **Work back from the target.** Using the baselines: conversions needed ÷ landing page conversion rate = sessions needed. Split sessions between organic (what your channels usually send per week × campaign weeks) and paid (the rest). Paid sessions × your cost per landing page view or CPC = paid budget implied. If the implied budget is above the user's range, say so plainly and offer a smaller target or a longer window.
-3. **Message.** Audience situation (in their words, from `brand/audience.md` or `comment-insights`) → the promise → the proof you're allowed to use (`brand/facts.md`, `social-proof-finder`) → the one action. Write 3 message angles; each becomes a creative test.
+2. **Work back from the target.** Using the baselines: conversions needed ÷ landing page conversion rate = sessions needed. Split sessions between organic (what your channels usually send per week × campaign weeks) and paid (the rest). Paid sessions × your cost per landing page view or CPC = paid budget implied. If the implied budget is above the user's range, say so plainly and offer a smaller target or a longer period.
+3. **Message.** Audience situation (in their words, from audience notes or `comment-insights`) → the promise → the proof you're allowed to use (brand facts, `social-proof-finder`) → the one action. Write 3 message angles; each becomes a creative test.
 4. **Channel roles.** Give each connected channel a job, not a copy of the same post:
 
 | Channel | Job in this campaign | Format that works for you (from data) | Posts |
@@ -57,7 +56,7 @@ Fallback: any `ok: false` is named in the brief under "Missing data" and the bri
 
 ## 3. Output: the brief
 
-Default is visual (artifact / HTML file / canvas) unless settings or the user say chat. Content:
+Default is visual (artifact / markdown in the conversation / canvas) unless settings or the user say chat. Content:
 
 ```
 CAMPAIGN: <name>   Dates: <start-end>   Owner: <name>
@@ -82,7 +81,7 @@ REVIEW DATES: day 3 (delivery), day 7 (first read), end (campaign-retro)
 MISSING DATA / OPEN QUESTIONS: <owner for each>
 ```
 
-In a working folder, save it as `campaigns/<yyyy-mm>-<name>.md`; without one, give it as a download. After the campaign, run `campaign-retro` against this file.
+Present the brief in the conversation or as an artifact the user can save. After the campaign, `campaign-retro` can use that brief.
 
 ## 4. Optional: set up the paid plan
 

@@ -13,22 +13,21 @@ Covers for Reels and Shorts only. Long-form YouTube thumbnails (16:9) are out of
 
 Never AI-generates an image. The picture is always a frame of the user's own footage, or a photo they supply.
 
-## 1. Setup
-
-Follow the settings, scope and capability rules ("How every skill talks to the user" in this folder's `otto-rules.md`). In short:
-- Read `brand/settings.md` (or memory) for workspace, Instagram account and output mode; ask only what's missing, in one multiple-choice message, and save it.
-- Output is visual by default (artifact / HTML file / canvas) unless settings say chat.
+## 1. Initial context
+Follow the settings, scope and capability rules ("How every skill talks to the user" in the shared Otto Webmaster rules). In short:
+- Use existing brand preferences (or memory) for workspace, Instagram account and output mode; ask only what's missing, in one multiple-choice message, and use the answers for this conversation.
+- Output is visual by default (artifact / markdown in the conversation / canvas) unless settings say chat.
 - Before offering to publish, check which tools this session has (rule 5). No publish tool: hand over the exported still and the steps.
 
 Skill-specific:
-- Read `brand/voice.md`, `brand/offer.md`, `brand/facts.md`. Brand colours and fonts: from Brand look in `brand/settings.md` (or the brand card); if missing, offer to read them from the user's site and confirm, or ask (hex codes and font names; "not sure" is fine, use a clean sans-serif and high contrast).
+- Use brand voice, offer details, brand facts. Brand colours and fonts: from Brand look in brand preferences (or the brand card); if missing, offer to read them from the user's site and confirm, or ask (hex codes and font names; "not sure" is fine, use a clean sans-serif and high contrast).
 - Ask for the reel's topic and hook (weak hook? `hook-writer` first) and whether they have **reference covers** they like (their own or examples). Use references for layout and type style, never copy text or design outright.
 
 ## 2. Get the video and a clean frame
 
 **Source of the video**
-- The user's file (upload or a path in the folder), or
-- For their own published reels: `meta_ig_list_media` (rowLimit 60 or less) returns `mediaUrl`, a downloadable video file. It can be null for some reels; then ask for the file. In claude.ai, frames from that link may not export from an artifact (the video sits on Instagram's servers and the link expires): ask for an upload of the video or a screenshot of the frame.
+- The user's file shared in the conversation, or
+- For their own published reels: `meta_ig_list_media` (rowLimit 60 or less) returns `mediaUrl`, a direct video file link. It can be null for some reels; then ask for the file. In claude.ai, frames from that link may not export from an artifact (the video sits on Instagram's servers and the link expires): ask for an upload of the video or a screenshot of the frame.
 
 **Pick candidate frames**
 - Usually in the first 3 seconds, where the hook sits. Also check the payoff moment.
@@ -36,7 +35,7 @@ Skill-specific:
 - Good frame: subject large and sharp, face visible or the product clear, not mid-blink or motion-blurred.
 
 **Critical: the frame must be clean.** Use a frame of the actual footage with no burned-in captions, title text or on-screen graphics. Text baked into the frame will clash with the cover text and can't be removed cleanly.
-- Video made in code or in a project folder: first look in the project's output folder for a caption-free render or a saved cover still; many pipelines keep one. Otherwise re-render that exact frame from the project (HyperFrames, Remotion, HTML, three.js, and similar) with the caption and title layers turned off.
+- For a video designed in code: use a caption-free frame or cover image that the user shares, or ask for the frame.
 - Otherwise: pick a frame where no text is on screen.
 - No clean frame exists: ask the user for a clean frame or the raw footage. Don't paint over burned-in text.
 
@@ -47,8 +46,8 @@ Build it as HTML/CSS (SVG where useful) over the frame:
 - **Safe area**: all important text and the subject's face inside the centre **1080 x 1350** (the 4:5 feed crop; also safe for the 3:4 profile grid). Also check the **1:1** centre crop (1080 x 1080), which some grid and share views use.
 - **Text**: 2-5 words, the promise of the reel, not the hook word for word. Large enough to read on a grid tile about 3 cm wide: check at 120 px wide.
 - **Readability**: a scrim, gradient or solid band behind text when the frame is busy. Contrast ratio 4.5:1 or better.
-- **Brand**: colours and fonts from `brand/` (web fonts loaded in the HTML). Same text position and type style across covers so the grid looks like a set; vary the frame.
-- **Claims**: only what `brand/facts.md` allows.
+- **Brand**: colours and fonts from brand profile (web fonts loaded in the HTML). Same text position and type style across covers so the grid looks like a set; vary the frame.
+- **Claims**: only what brand facts allows.
 - Make **3 text options** on the same frame (or 2 frames x 2 texts), ranked.
 
 Check against the grid: if `meta_ig_list_media` shows recent reels and the user shares a profile screenshot, note whether the new cover fits the last 9 (type, position, colour) and say so.
@@ -57,9 +56,9 @@ Check against the grid: if `meta_ig_list_media` shows recent reels and the user 
 
 | Environment | How |
 |---|---|
-| Claude Code / Cowork | Headless browser (Playwright or similar): screenshot the 1080x1920 element to a raster file. Also export 4:5 and 1:1 preview crops |
-| claude.ai / Claude desktop without a folder | An artifact showing each option at full size plus the crop previews, with a download control per option |
-| ChatGPT | Canvas with the HTML; the user screenshots or downloads |
+| Claude Code / Cowork | An artifact or visual preview showing each option and its 4:5 and 1:1 preview crops |
+| claude.ai / Claude desktop | An artifact showing each option at full size plus the crop previews, with a save option for each |
+| ChatGPT | Canvas with the HTML; the user screenshots or saves it |
 
 Show all options side by side with the 4:5 and 1:1 crops outlined.
 
@@ -84,4 +83,4 @@ Upload: Instagram app at posting (or coverMediaId via Otto if available) | YouTu
 - Generate or AI-edit an image, or promise a generated photo. Frames and photos come from the user.
 - Use a frame with burned-in captions or titles, or paint over them.
 - Publish or schedule the reel; that's a separate approved step.
-- Put a claim on the cover that `brand/facts.md` doesn't allow.
+- Put a claim on the cover that brand facts doesn't allow.

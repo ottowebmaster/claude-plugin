@@ -7,16 +7,15 @@ license: MIT
 
 # Repurpose
 
-Gets more from something that already worked. The source is picked from your own numbers, then broken into parts, and each part is rebuilt for the platform it goes to. A straight copy-paste across platforms is not repurposing. Writes drafts only; posting goes through `posting-plan` (Otto scheduling if your connection has it, else `post-queue` or by hand).
+Gets more from something that already worked. The source is picked from your own numbers, then broken into parts, and each part is rebuilt for the platform it goes to. A straight identical copy across platforms is not repurposing. Writes drafts only; posting goes through `posting-plan` (Otto scheduling if your connection has it, else `post-queue` or by hand).
 
-## 0. Setup
-
-Follow the settings, scope and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short:
-- Read `brand/settings.md` (or the assistant's memory) for workspace, accounts, default platforms and output mode. Ask only what's missing, in one bundled multiple-choice question, and save the answers.
+## 0. Initial context
+Follow the settings, scope and capability rules in the shared Otto Webmaster rules ("How every skill talks to the user"). In short:
+- Use existing brand preferences (or the assistant's memory) for workspace, accounts, default platforms and output mode. Ask only what's missing, in one bundled multiple-choice question, and use the answers for this conversation.
 - Make outputs only for the platforms the user named, else the defaults; ask once if there are none ("All connected" as an option). Don't write for a platform the business doesn't use unless asked.
-- Output is visual by default (artifact / HTML file / canvas) unless settings or the user say chat.
+- Output is visual by default (artifact / markdown in the conversation / canvas) unless settings or the user say chat.
 
-Also read `brand/voice.md`, `brand/offer.md`, `brand/facts.md` if they exist. If the user already named a source, skip to step 2.
+Also use brand voice, offer details, brand facts if they exist. If the user already named a source, skip to step 2.
 
 ## 1. Pick the source (from data)
 
@@ -34,10 +33,10 @@ Request `ig_reels_avg_watch_time` and `reels_skip_rate` only for `mediaType: VID
 Prefer a source that won on **shares, saves, watch % or search clicks** over raw views: those show the idea itself landed. Fewer than 5 posts on a platform = no median; say so and let the user pick.
 
 **Getting the content**
-- YouTube: Otto returns numbers and titles, not transcripts, and `voc_fetch_url` on a YouTube page returns nothing useful. Ask the user to paste the transcript (YouTube Studio > Subtitles) or a summary.
-- Reel: caption comes from `meta_ig_list_media`; mediaUrl is a downloadable video file the user can watch. Ask for the spoken script if it isn't in the caption.
+- YouTube: Otto returns numbers and titles, not transcripts, and `voc_fetch_url` on a YouTube page returns nothing useful. Ask the user to share the transcript (YouTube Studio > Subtitles) or a summary.
+- Reel: caption comes from `meta_ig_list_media`; mediaUrl is a direct video file link the user can watch. Ask for the spoken script if it isn't in the caption.
 - Blog: `voc_fetch_url(url)` returns the page text (maxChars up to 8000). If WordPress isn't connected (or the call returns `ok: false`), find the post URL via the GSC `page` report and fetch it that way.
-- Any failed call: say so, ask the user to paste the content. Never reconstruct a source from its title.
+- Any failed call: say so, ask the user to share the content. Never reconstruct a source from its title.
 
 ## 2. Break it into parts
 
@@ -45,7 +44,7 @@ List every usable part, one line each, with where it appears (timestamp, paragra
 - **Claims** (a point of view someone could disagree with)
 - **Steps** (a how-to sequence)
 - **Story** (a moment with a before and after)
-- **Numbers** (only ones in the source or `brand/facts.md`)
+- **Numbers** (only ones in the source or brand facts)
 - **Mistakes / myths**
 - **Quotable lines** (said well enough to stand alone)
 - **Questions** the source answers (check against GSC queries; a match means search demand)
@@ -75,11 +74,11 @@ Links to the website get UTM tags (`utm-builder`) so `ga4_run_report` with `sess
 
 ## Output
 
-Default is visual (artifact / HTML file / canvas) unless settings or the user say chat. Content:
+Default is visual (artifact / markdown in the conversation / canvas) unless settings or the user say chat. Content:
 
 ```
 ## Repurpose: <source title>
-Why this source: <metric> = <value> vs median <value> (<platform>, <window>)
+Why this source: <metric> = <value> vs median <value> (<platform>, <period>)
 
 ### Parts
 | # | Type | Part | Where in source |
@@ -94,6 +93,6 @@ Then each draft in full (or the hand-off skill named).
 
 ## Never
 
-- Paste the same text on every platform.
-- Add numbers, quotes or claims that aren't in the source or `brand/facts.md`.
+- Use the same text on every platform.
+- Add numbers, quotes or claims that aren't in the source or brand facts.
 - Publish or schedule from this skill.

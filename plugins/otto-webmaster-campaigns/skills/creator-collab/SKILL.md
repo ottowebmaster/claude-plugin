@@ -7,18 +7,17 @@ license: MIT
 
 # Creator collab
 
-One skill, five modes. Run the one the user needs, or all five in order for a new partnership. A creator is a test with a cost, so every collab gets a measurable goal before anyone is contacted.
+One skill, five modes. Use the one the user needs, or all five in order for a new partnership. A creator is a test with a cost, so every collab gets a measurable goal before anyone is contacted.
 
 Otto can't read another account's numbers. Evidence about the creator comes from the user (links, screenshots of their insights, a media kit). **This skill only drafts.** It never contacts a creator, sends a message, DM or email, or follows up. You send every message yourself, from your own account or inbox.
 
-## 0. Setup
-
-Follow the settings, scope and capability rules ("How every skill talks to the user" in this folder's `otto-rules.md`). In short:
-- Read `brand/settings.md` (or the assistant's memory) for workspace, accounts and output mode. Ask only what's missing, in one bundled multiple-choice question, and save the answers.
+## 0. Initial context
+Follow the settings, scope and capability rules ("How every skill talks to the user" in the shared Otto Webmaster rules). In short:
+- Use existing brand preferences (or the assistant's memory) for workspace, accounts and output mode. Ask only what's missing, in one bundled multiple-choice question, and use the answers for this conversation.
 - Measure only the platforms the collab runs on.
-- Output is visual by default (artifact / HTML file / canvas) unless settings or the user say chat. Message drafts are also given as plain text to copy.
+- Output is visual by default (artifact / markdown in the conversation / canvas) unless settings or the user say chat. Message drafts are also given as plain text to copy.
 
-Also read `brand/offer.md`, `brand/audience.md`, `brand/voice.md`, `brand/facts.md`; if missing, ask what you sell, who buys, and what you can and can't claim, and suggest `brand-brain`.
+Also use offer details, audience notes, brand voice, brand facts; if missing, ask what you sell, who buys, and what you can and can't claim, and suggest `brand-brain`.
 
 Skill questions: the goal (sales, leads, followers, content to reuse in ads), budget or what you can offer (fee, product, commission), and the creator's handle or links.
 

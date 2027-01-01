@@ -9,50 +9,42 @@ license: MIT
 
 Turns a reel into a timeline you can learn from: what is on screen and what is said at each moment, where the cuts fall, and how the first three seconds earn the rest. For your own reels it lines that timeline up with Instagram's numbers, so "the hook felt slow" becomes "skip rate 41% against your usual 30%, and the first cut lands at 2.5 s".
 
-Read-only. It works on a temporary copy of the video only to look at it, and deletes it afterwards. It never reposts anything.
+It uses the video, transcript or screenshots that the user shares in the conversation, together with available statistics. It never reposts anything.
 
-## 0. Setup
-
-Follow the settings and capability rules in `otto-rules.md` at the plugin root (next to the `skills/` folder) ("How every skill talks to the user"). In short: read `brand/settings.md` (or your memory of the user's Otto settings) first for workspace, accounts and output mode; ask only what's missing, as one multiple-choice question, and save the answers.
+## 0. Initial context
+Follow the shared Otto Webmaster rules ("How every skill talks to the user"). In short: use existing brand preferences from the conversation or the assistant's memory for workspace, accounts and output mode; ask only what's missing, as one multiple-choice question, and use the answers for this conversation.
 
 Then:
 - If the workspace has more than one Instagram account (`meta_page_list`), ask which one.
-- Ask which reel: your own (caption, date or link) or someone else's. **Someone else's reel comes only from the user**: a file they supply, or a link plus the file or screenshots they took. This skill never downloads other people's videos.
+- Ask which reel: your own (caption, date or link) or someone else's. **Someone else's reel comes only from the user**: a file they supply, or a link plus the file or screenshots they took. This skill never fetches other people's videos.
 - **Pick the path for this environment:**
 
-| Environment | Frames | Words |
+| Material | Frames | Words |
 |---|---|---|
-| Claude Code / Cowork (a local machine) | a local video tool the user already has, if any; own reels from a file they saved or uploaded after Otto returns mediaUrl in an MCP call | local speech-to-text they already use, else the caption and on-screen text |
-| claude.ai chat | the user uploads the video; extract stills in the code-execution sandbox when that environment can read video | the user pastes the caption and script; or read on-screen text from the stills |
-| No local video tool | ask for 5-8 screenshots at 0, 0.5, 1, 2, 3 s and then every few seconds | the caption and script, pasted |
-
-This skill never bundles or adds video or speech-to-text tools for the user.
+| Video shared by the user | still images, if the conversation environment can view the video | the caption, a transcript the user shares, or on-screen text |
+| Screenshots shared by the user | 5-8 screenshots at 0, 0.5, 1, 2, 3 s and then every few seconds | the caption and script shared by the user |
 
 ## 1. Get the video and the numbers
 
 **Your own reel (Otto)**
-1. `meta_ig_list_media` (rowLimit 60). Find the reel. Its mediaUrl is a downloadable video file (use it on a local machine). It can be null even for a reel that plays, and in claude.ai chat the sandbox may not reach it; in both cases ask the user to save the video from the app and upload it.
+1. `meta_ig_list_media` (rowLimit 60). Find the reel. Its mediaUrl identifies the video, but it can be null even for a reel that plays. Ask the user to share the video or screenshots in the conversation.
 2. `meta_ig_media_insights([id], metrics: views, reach, likes, comments, shares, saved, ig_reels_avg_watch_time, reels_skip_rate)`. Watch time is **milliseconds**; skip rate is already a **percent**. Request `ig_reels_avg_watch_time` and `reels_skip_rate` only for `mediaType: VIDEO` ids (one image in the batch fails the whole call).
-3. Baseline ("your usual"): use the one shared definition (see `otto-rules.md`): the median of your reels at least 3 days old from the **previous 28 days**. Take it from the brand card, settings or last weekly review if they state it; otherwise compute it from this pull and say how many days it covers. Never from just the last week or two. If the reel belongs to a series or period that runs well above or below that usual, show that comparison too, as a second line.
+3. Baseline ("your usual"): use the one shared definition (see the shared Otto Webmaster rules): the median of your reels at least 3 days old from the **previous 28 days**. Take it from the brand card, settings or last weekly review if they state it; otherwise compute it from this pull and say how many days it covers. Never from just the last week or two. If the reel belongs to a series or period that runs well above or below that usual, show that comparison too, as a second line.
 
 **Someone else's reel**: the user supplies the file (or screenshots) and, if they want, the link. No numbers except what's visible on the post; write those down with the date seen.
 
-## 2. Extract (when local video tools are available)
+## 2. Review the shared material
 
-Work in a disposable folder in the user's project, not inside this plugin.
+The analysis below uses still images and words from the material the user shared, or from the viewing capabilities of the current conversation. If those are unavailable, ask the user for screenshots.
 
-1. **Video file:** For your own reel, use the downloadable URL from Otto's mediaUrl only inside an Otto MCP tool call the user has already authorized, or ask the user to upload the file. For someone else's reel, use only a file the user supplied.
-2. **Duration:** Read length in seconds from the local copy with whatever video metadata tool the environment provides.
-3. **Hook stills:** Capture stills at 0, 0.5, 1, 2, and 3 seconds (about 240 px wide).
-4. **Scan stills:** One still every 2.5 seconds for review (about 360 px wide).
-5. **Contact sheet:** Optional single sheet of thumbnails (one frame every 2 seconds) for a quick read.
-6. **Cuts:** Detect scene changes with threshold about 0.3 when the tool supports it; count cuts for pacing. Otherwise infer cuts from how the stills change.
-7. **Shot stills:** One still from the middle of each shot (about 200 px wide).
-8. **Words:** Transcribe with local speech-to-text if the user has it; otherwise use the caption and on-screen text from the stills.
+1. **Video:** Use only a video the user supplied. For someone else's reel, the same rule applies.
+2. **Duration:** Use the length shown by Otto or the user.
+3. **Hook stills:** Consider frames at 0, 0.5, 1, 2, and 3 seconds.
+4. **Later stills:** Consider roughly one frame every 2.5 seconds.
+5. **Cuts:** Infer cuts from changes between frames and scenes. With screenshots only, pacing is an estimate, and say so.
+6. **Words:** Use a transcript the user shares; otherwise use the caption and on-screen text.
 
-A mid-high scene threshold catches hard cuts; for animated or slow-zoom footage, check the stills by eye and use a lower threshold if cuts are missed. Small speech models mishear names and numbers: correct them against the caption or the on-screen text and say you did.
-
-Look at every still (or every screenshot on the screenshots-only path; pacing is then an estimate from what changes between screenshots, and you say so). Read the on-screen text from the stills, not from memory.
+Transcripts may mishear names and numbers: correct them against the caption or the on-screen text and say so. Read the on-screen text from the images, not from memory.
 
 ## 3. Do
 
@@ -83,7 +75,7 @@ Avg watch in seconds ÷ length × 100 = watch % (cap it at 100: replays can push
 
 ## 4. Output
 
-**Visual (default):** build a visual breakdown from the JSON in `reel-breakdown-data.md`: the shots with a frame from each and its on-screen text, the sections (setup, tension, turn, payoff...), a `leave` marker at the average watch time and a `payoff` marker, the hook frames at 0, 0.5, 1, 2 and 3 s with pass/fail checks, structure, CTA, the key finding and one change. For your own reels add the KPIs against your usual. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
+**Visual (default):** build a visual breakdown from the JSON in the accompanying Reel breakdown description: the shots with a frame from each and its on-screen text, the sections (setup, tension, turn, payoff...), a `leave` marker at the average watch time and a `payoff` marker, the hook frames at 0, 0.5, 1, 2 and 3 s with pass/fail checks, structure, CTA, the key finding and one change. For your own reels add the KPIs against your usual. Show it as an artifact (claude.ai / Claude desktop), or a canvas (ChatGPT). Write the verdict last, from the numbers on the page. **Chat** (settings `output: chat`, or the user asks): use the format below instead.
 
 ```markdown
 # Reel breakdown: <reel link> (<length> s, <date>)
@@ -112,11 +104,9 @@ Payoff at <t> s. CTA: <type, where, when>. Avg viewer leaves around <t> s (own r
 <single variable>; hand to `hook-writer` or `reel-script`.
 ```
 
-Then delete the temporary working folder in the user's project and say so.
-
 ## Never
 
 - Repost, re-upload or reuse someone else's footage, audio, script or on-screen text.
 - Claim why a reel worked from one reel. Say "this suggests".
-- Keep video copies after the breakdown, or download from accounts the user doesn't own. Other people's videos come only as files or screenshots the user supplies.
+- Fetch videos from accounts the user doesn't own. Other people's videos come only as files or screenshots the user supplies.
 - Invent numbers for someone else's reel.
